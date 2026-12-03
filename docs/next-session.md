@@ -4,7 +4,11 @@
 
 ## 当前结论与下一动作
 
-**当前单owner hostUI活动：22:22:32 controller28380/600秒/SourceCatalog/ExperimentalSingleOwnerUi。** [组件](../core/reports/host-ui-candidate-verification.json)/[独立review](../reports/host-ui-candidate-independent-review.json)通过1024组合/完整AST-CFG-context/byteexact，仅两PBP guard36B，loader/人物/诊断与f3fd一致；[22:20:50部署](../reports/host-ui-candidate-deployment.json)/[启动](../reports/admin-host-ui-uac-launch.json)hash`0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c`。UIClient静态共享/重复StartMatch幂等未证，非产品remote安全guard，只当前1owner smoke私有对照；[账号只读check](../host/check-single-owner.py)与wrapper每秒核scope，越界精确finally清理。实际room/阶段/可玩HUD/任务计时/持续UDP与原包save清理待runtime，不能仅因无a213或InMatch通过。
+**单owner hostUI轮已完整失败/清理，无游戏或observer实例。** [简报](../reports/host-ui-runtime-summary.json)/[raw](../reports/admin-ordinary-20261203-222232-697.json)/[stop](../reports/owned-stop-admin-ordinary-20261203-222232-697.json)：22:23:38map540 start、43正控260/NM2/guardLocal0，22:26:38 -232/-233均2→41统计423d/52markhalo；越过190s无a213，但7777于22:27:16已释放、47回原普通房，**无playHUD/任务计时**。22:29:03held stop/08finally/23独立全空，395.188s/357样本，strict1owner/1start持续成立、原save原包未变。UI只改失败呈现，底层约180s回退未解，不是人物/联网修复。
+
+下一仅[静态nativePing研究](../core/reports/pingds-endpoint-static.json)+**localhost65008无回复observer方案**会诊，先证原广告端点真实活动，不新跑GUI、不伪握手/响应、不抓系统流量、不改port/timeout；只能精确本机单端点有限观察、来源归属held游戏、len/hash/安全分类不留密钥payload。runtime实现/core独立review后才提出明确运行方案，当前无observer运行/新功能候选，用户不必操作。
+
+[22:20:50部署](../reports/host-ui-candidate-deployment.json)/[22:22:32启动](../reports/admin-host-ui-uac-launch.json)hash0baba…64627c，[组件](../core/reports/host-ui-candidate-verification.json)/[review](../reports/host-ui-candidate-independent-review.json)仅证明两guard36B/1024+ASTCFG/context/其余同f3fd。sharedUI/重复StartMatch幂等未证，非产品remote安全guard；wrapper持续single-owner scope最终状态/清理/原包save待简报，不能无a213或InMatch就通过。
 
 **有效probe-v3 run220518-913已受控清理，无活动实例。** [重起记录](../reports/admin-zone-probes-v3-uac-relaunch.json)22:05:18 controller8132→entry38240→game36868/窗口1050898 held/mapping核验；原[31856启动](../reports/admin-zone-probes-v3-uac-launch.json)未进engine/无报告、原因未得，不是功能失败。22:06:20 map540 start、26 -229260/-2302/-2390（guard紧前）各一次；**22:09:20 -232=2普通/nonchallenge人物timer分支、21 -233=2 RealCharacter回调晚到**。不能把早期缺失延续为人物未执行，也不能把localfalse单项定根因。
 
@@ -22,7 +26,7 @@ probe-v2受控中止历史/真实信号保留：[最终简报](../reports/zone-p
 
 最新 [v3运行简报](../reports/local-host-v3-runtime-summary.json)、[原报告](../reports/admin-ordinary-20261203-211333-335.json)、[精确stop](../reports/owned-stop-admin-ordinary-20261203-211333-335.json)：Map540/mode260/sub4097，21:14:49真实start；21:17:52统计423d、21:17:59失败a213与v2 body相同。owned7777仅21:15:52/21:17:22见、21:18:22释放，21:19:15回房，target55108全334样本0。10Warn前缀/native abslog未观测，**不等函数未执行**，实际人物初始化阶段仍不可见。367.601s后held game退出/归属明确/cleanup0，独立进程/TCP/UDP全空，原save/原包未变。
 
-1. 当前0baba单ownerUI轮已起：核只1账号/1owner/1member/smoke/1game的持续scope，收Map540 start/阶段-229/-230/-239/-232/-233、真实可玩HUD/任务时钟与所有ownedUDP，不能以UI in-match/无a213就通过。结束后精确清理/独立残留/原包save；sharedUI/幂等及产品host identity后续独立解决，不泛PC、不强制loading/不UIbypass。
+1. 当前完整hostUI失败节点先Git；下一只准备localhost65008 noresponse observer并core独立review，明确绑定/时限/归属/不发包不响应/不系统抓流量/不留payload-key，先区分旧endpoint活动及时间与PBP/晚Char对应。GetDSDirectPing消费原SAP/nativeEcho字符串不等已知transport或7777兼容，180配置非因果证明；无新GUI或功能候选调度，不改timeout/压ping/伪握手ready。
 2. 结合原包/v2/v3同图对照，使OnlineDS/PlayerController/GRI/加载阶段可观测。NetMode2不走原本地初始化而走DSPing、loader缺OnlineDS是静态强线索，**未证根因、未修复**；告警不可见不能排除函数执行。
 3. 新GUI必须先向root/runtime取得实时调度与唯一实例状态。主机正常进图/持续监听与NetMode有证据后，才进入真实双客户端；非smoke成员/token问题仍独立待解，不能关smoke就宣称多人。
 

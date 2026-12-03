@@ -1,0 +1,37 @@
+{
+  "project": "COOP26",
+  "date": "2026-12-03",
+  "level": "Read-only script/config and native string evidence; no ping protocol or timeout cause established",
+  "script_source_sha256": "3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b",
+  "script_evidence": [
+    "PBP NM2 enters GetDSDirectPing at VM849 and retains its existing repeat timer; NM0/NM1 do not enter this branch",
+    "GetDSDirectPing fully decodes (storage261/VM385), obtains TGClientPingDS net handler, chooses RoomInfo.GameServerInfo.SAP when CurMatchType==0 and OnlineGameServerInfo.SAP otherwise, then calls StartPingDS with that string",
+    "Current native StartPingDS serialized script is only parameter PingAndPort plus noop/end; it does not reveal transport, packet format or timeout",
+    "Embedded TGClientPingDS source declares native class extends TGNetHandler, float DirectDSPing and native StartPingDS(string PingAndPort); C++ body is stripped. Embedded source is corroboration only, not authoritative implementation."
+  ],
+  "native_binary": "sandbox/host-pve-01/Client/Binaries/Win64/TGame.exe",
+  "native_binary_sha256": "20e5bf31a57437c4df36d1e84994e41b6725362fb41043ea9dd5c1ea02401fe6",
+  "native_selected_strings": [
+    {"file_offset": "0x2fe0468", "encoding": "ascii", "text": "UTGClientPingDSexecStartPingDS"},
+    {"file_offset": "0x30c3ab8", "encoding": "utf16", "text": "UTGClientPingDS"},
+    {"file_offset": "0x30c3b2e", "encoding": "ascii", "text": "TGClientPingDS.cpp"},
+    {"file_offset": "0x30c3b60", "encoding": "utf16", "text": "[easyhong: ] ***MaxPingTime1(%fs) expired"},
+    {"file_offset": "0x30c3bc0", "encoding": "utf16", "text": "SendEchoCheck() to %s failed tgclientpingds"}
+  ],
+  "reference_search_limits": "The registration/class/source strings yielded no direct RIP-relative LEA references using inspect_native_xrefs.py, and no exact 64-bit VA or 32-bit RVA data pointers. These bounded searches do not locate the native implementation or prove no indirect references. No live memory read, unwrapping or protection bypass was attempted.",
+  "configuration": [
+    {"source": "Client/Engine/Config/BaseEngine.ini", "sha256": "39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7", "line":12, "section":"URL", "text":"Port=7777"},
+    {"source": "Client/Engine/Config/BaseEngine.ini", "line":17, "section":"Engine.Engine", "text":"NetworkDevice=IpDrv.TcpNetDriver"},
+    {"source": "Client/Engine/Config/BaseEngine.ini", "line":403, "section":"IpDrv.TcpNetDriver", "text":"InitialConnectTimeout=180.0"},
+    {"source": "Client/TGame/Config/DefaultEngine.ini", "sha256":"92f31eabbbc0da067746968c43dc9728aa2dcd25f8ef021a1bb160fa99fa1f96", "line":500, "section":"UTGame.TGOnlineSubsystem", "text":"bMultiThreadPing=true"}
+  ],
+  "assessment": "EchoCheck and multithread-ping evidence suggests a distinct measurement path, but neither proves a separate socket nor compatibility with UE3 game UDP7777. An advertised65008-to7777 change currently lacks a confirmed packet/protocol premise.",
+  "next_minimum_experiment": "Prepare a bounded loopback65008 observer with no responses and no broad system capture. Attribute every observed source endpoint to the held owned game PID; record timing, transport, length, safe minimal protocol classification and payload hash without retaining keys or full payload. Compare first ping/connection attempts with PBP/character/180s timing before selecting an endpoint-alignment experiment.",
+  "not_proven": [
+    "Whether StartPingDS is UDP, TCP or an independent native service",
+    "Whether UE3 game UDP7777 can answer its EchoCheck",
+    "Whether the native pending connection uses advertised65008 outside this script path",
+    "Whether InitialConnectTimeout180 causes the observed EndMatch",
+    "Any playable listen world or two-client PVE success"
+  ]
+}

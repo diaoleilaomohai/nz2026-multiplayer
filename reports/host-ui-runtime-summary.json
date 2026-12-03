@@ -1,0 +1,332 @@
+{
+  "Project": "COOP26",
+  "AtUtc": "2026-12-03T14:35:31.633315+00:00",
+  "Level": "Real strictly one-owner UI initialization experiment; failure report changed but no playable PVE",
+  "Candidate": "host-ui-v1",
+  "CandidateSha256": "0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c",
+  "Run": "admin-ordinary-20261203-222232-697",
+  "experimentalSingleOwnerUi": true,
+  "ControllerPid": 28380,
+  "EntryPid": 4176,
+  "Game": {
+    "process_handle_held": true,
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "image_path_visible": true,
+    "parent_pid": 4176,
+    "created": "2026-12-03T22:22:33.7910500+08:00",
+    "pid": 19608,
+    "mapping_verified": true
+  },
+  "WindowId": 3215136,
+  "Room": {
+    "Created": "22:23:30",
+    "Start": "22:23:38",
+    "MapName": "AD43-Europe_AD43_PBR_Main",
+    "Map": 540,
+    "Mode": 260,
+    "SubMode": 4097,
+    "Members": 1,
+    "OwnerUin": 100001,
+    "SmokeEndpoint": "127.0.0.1:65008"
+  },
+  "SingleOwnerScope": {
+    "experimentalSingleOwnerUi": true,
+    "authenticated_uins": [
+      "100001"
+    ],
+    "start_count": 1,
+    "single_member_smoke_owner_verified": true,
+    "checked_utc": "2026-12-03T14:29:06.3975953Z"
+  },
+  "Preflight": {
+    "experimentalSingleOwnerUi": true,
+    "account_count": 1,
+    "uin": 100001,
+    "credential_columns_read": false,
+    "database_modified": false
+  },
+  "ProbeObservations": [
+    {
+      "time": "22:23:43",
+      "uin": 100001,
+      "item": 540,
+      "key": -220,
+      "value": -1
+    },
+    {
+      "time": "22:23:43",
+      "uin": 100001,
+      "item": 540,
+      "key": -229,
+      "value": 260
+    },
+    {
+      "time": "22:23:43",
+      "uin": 100001,
+      "item": 540,
+      "key": -222,
+      "value": 4097
+    },
+    {
+      "time": "22:23:43",
+      "uin": 100001,
+      "item": 540,
+      "key": -230,
+      "value": 2
+    },
+    {
+      "time": "22:23:43",
+      "uin": 100001,
+      "item": 540,
+      "key": -239,
+      "value": 0
+    },
+    {
+      "time": "22:26:38",
+      "uin": 100001,
+      "item": 540,
+      "key": -232,
+      "value": 2
+    },
+    {
+      "time": "22:26:38",
+      "uin": 100001,
+      "item": 540,
+      "key": -233,
+      "value": 2
+    }
+  ],
+  "ProbeCounts": {
+    "-229": 1,
+    "-230": 1,
+    "-239": 1,
+    "-231": 0,
+    "-232": 1,
+    "-233": 1
+  },
+  "Protocol": [
+    {
+      "time": "22:26:41",
+      "command": "0x423d",
+      "body_len": 92,
+      "body_sha256": "7a646d9175946b392789d071fa309dd980642951a739662e944f731d6b287568"
+    }
+  ],
+  "A213Observed": false,
+  "RuntimeEvidence": {
+    "EarlyLoadingObserved": true,
+    "ReturnToRoomObservedAt": "22:27:47 approximately",
+    "ReturnedRoomMap540Ordinary": true,
+    "PlayableHudObserved": false,
+    "GameplayTimerAdvanceObserved": false,
+    "Owned7777ObservedAt": [
+      "22:23:53",
+      "22:25:45",
+      "22:26:26"
+    ],
+    "Owned7777AbsentAt": "22:27:16",
+    "SelectedIndependentUdpSnapshots": [
+      {
+        "At": "2026-12-03T22:25:45.9289126+08:00",
+        "GamePid": 19608,
+        "Udp": [
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 63115,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 63114,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 62210,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 62209,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 62001,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 61655,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 50214,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 50213,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 9989,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 7777,
+            "OwningProcess": 19608
+          }
+        ]
+      },
+      {
+        "At": "2026-12-03T22:26:26.1456090+08:00",
+        "GamePid": 19608,
+        "Udp": [
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 63115,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 63114,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 62210,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 62209,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 62001,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 61655,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 50214,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 50213,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 9989,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 7777,
+            "OwningProcess": 19608
+          }
+        ]
+      },
+      {
+        "At": "2026-12-03T22:27:16.0588814+08:00",
+        "GamePid": 19608,
+        "Udp": [
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 62210,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 62209,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 62001,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 61655,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 61203,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 50214,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 50213,
+            "OwningProcess": 19608
+          },
+          {
+            "LocalAddress": "0.0.0.0",
+            "LocalPort": 9989,
+            "OwningProcess": 19608
+          }
+        ]
+      }
+    ],
+    "Target55108Samples": 0,
+    "TotalSamples": 357,
+    "NativeAbslogPresent": false,
+    "ScreenshotsPrivate": [
+      "returned-room-no-playable-pve.png"
+    ],
+    "OccludedIntermediateScreenshot": "ui-only-loading-before-timeout.png contains foreground Codex; not used for game progress inference"
+  },
+  "Stop": {
+    "At": "22:29:03",
+    "Cause": "Returned to room and owned7777 released without playable PVE; exact held cleanup",
+    "Controlled": true,
+    "ControllerFinished": "22:29:08",
+    "ElapsedSeconds": 395.188
+  },
+  "Cleanup": {
+    "GameExited": true,
+    "EntryExited": true,
+    "OwnershipUnresolved": false,
+    "ResidualInstanceGames": 0,
+    "TcpAfterStop": 0,
+    "Errors": [],
+    "IndependentAt": "22:29:23+08:00",
+    "IndependentRuntimeProcesses": 0,
+    "IndependentObservedUdp7777_55108_55181_65008": 0,
+    "ControllerExited": true
+  },
+  "SourceSaveSha256": "dd125005bbae5f124acfe8bea5ec5172ac5ca50036f8618a72c4a4521d17aded",
+  "SourceSaveUnchanged": true,
+  "SourcePackageSha256": "3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b",
+  "Interpretation": [
+    "Actual InitGame/PBP still reports NM2 and localPCfalse immediately before the reviewed guard. The one-owner candidate adds the existing UI StartMatch/OnlineSetInMatch block for this NM2 path while leaving all character/loader bytes equal to probe-v3.",
+    "At180s after start, CharacterProcessingComplete ordinary/nonChallenge key-232 and RealCharacterProcessingComplete key-233 both reported NM2. ClientMatchStat423d followed at183s, matching prior load-return timing.",
+    "No a213 was observed before controlled stop, but owned7777 was released and the game visibly returned to the same room. Changing the UI in-match/reporting path did not yield a playable map or persistent listener.",
+    "The absence of a213 is consistent with the existing UI StartMatch→SetPlayerInMatch state changing EndMatch reporting. It does not establish a fix for the underlying ~180s load termination.",
+    "No-231 was received. It is the OnlineDS None or QueryPlayerInfo failure point, not function entry; absence cannot prove successful character initialization.",
+    "UIRoot.GetSceneClient is process-global and duplicate UI StartMatch idempotence is unproved. This candidate remains strictly a one-owner private experiment, not a product remote-controller identity rule."
+  ],
+  "Limitations": [
+    "No native failure trigger or actual NetDriver timeout was observed directly.180s timing and configured timeout are association, not causality.",
+    "No new raw payload/key published; concise protocol evidence uses length and hash only. No original install/save writes, protection bypass or watchdog suppression."
+  ],
+  "Next": "Focus read-only endpoint/ping and actual native connection/driver failure reporting. Do not broaden loader/player guards or suppress timers based solely on disappearance of a213.",
+  "TwoClientPveVerified": false
+}
