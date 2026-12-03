@@ -269,6 +269,32 @@ serialized property types and exact whole-package reconstruction in
 `../../reports/object-state-independent-review.json`. The candidate is eligible
 for the bounded diagnostic run; actual engine results remain pending.
 
+The object-state run actually received early item0/mask24 (PRI/GRI only) and,
+at180seconds, UIN100001/PlayerID257/mask27 (Player and LocalPlayer now present,
+PRI/GRI present, Pawn absent, first-player absent or GRI castfailed, initial flag
+sampled before its original true write). The early zero identity cannot prove
+that both observations are the same controller. A second LocalPlayer is not
+supported by these observations.
+
+The specific character watchdog has now been found in current script/CDO:
+MaxSetCharTime is a typed FloatProperty180.0; an unfinished local character with
+missing FirstPersonArmMesh can schedule ForceReturnRoom. This is a stronger
+timing candidate than the unproved driver timer, though the exact branch hit
+has not been directly observed. The installed ProcessCharacterCreation fallback
+already dynamically loads the requested ArmMeshName only for NM0/local PRI or
+demo. The next candidate
+`7c6cac68a70dc5d28cc14eaff59dbd47e49954e8dfd9cb51b8fd30ea06974d57`
+extends only that fallback to NM0/NM2 while retaining the original local-PRI
+check, real resource load/setter, two preload gates and watchdog. It changes
+one5069-byte/6937-VM body, consumes four existing root NOPs and relocates original
+jumps;1315 differing bytes reflect the internal four-byte shift. Core512 mode/local
+and1024 demo/local resource-route cases pass, including original call arguments,
+all other AST/coordinates, context spans and exact package scope. The runtime
+owner's independent exact-package reconstruction and1024 route cases also pass
+in `../../reports/arm-fallback-independent-review.json`. The stopped physical
+overlay was deployed at23:52:53 with original180 config and unchanged source;
+actual world result is pending. Non-null arms alone will not count as success.
+
 Keys identify InitGame positive control (-229), PBP NetMode (-230), PBP actual
 local-controller state (-239), ServerLoad query failure (-231), ordinary
 CharacterProcessing timer branch (-232), and RealCharacterProcessing (-233).

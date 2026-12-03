@@ -1,0 +1,14 @@
+{
+  "At": "2026-12-03T23:52:53.4362089+08:00",
+  "Candidate": "arm-fallback-v1",
+  "CandidateSha256": "7C6CAC68A70DC5D28CC14EAFF59DBD47E49954E8DFD9CB51B8FD30EA06974D57",
+  "OverlayPhysical": true,
+  "RuntimeCount": 0,
+  "BaseEngineOriginal180Sha256": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+  "OriginalPackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SingleOwnerRequired": true,
+  "EndpointObserverDisabled": true,
+  "Rollback": "sandbox/object-state-probes-v1/UTGame.object-state.u",
+  "IndependentReview": "reports/arm-fallback-independent-review.json",
+  "RuntimeVerified": false
+}

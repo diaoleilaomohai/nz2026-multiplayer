@@ -219,3 +219,12 @@ while InitGame's map540 positive control is unchanged. Zero/mismatched identity
 must not be combined across observations. Only three scripts change, with safe
 null contexts and Return before reference padding; no object or gameplay state
 is created or forced. See `reports/object-state-diagnostics-verification.json`.
+
+`build_arm_fallback_candidate.py` extends one installed local-PRI arm resource
+fallback from standalone to standalone/listen. When the requested ArmMeshName
+is absent from loaded objects, the original DynamicLoadObject and mesh setter
+can run for the listen host's local PRI. Demo/local identity, replication/cache
+gates and the original180-second character watchdog stay intact. Full byte-mode
+and local/demo route checks are in `reports/arm-fallback-candidate-verification.json`;
+the actual watchdog evidence is `reports/character-processing-watchdog-static.json`.
+Only a playable target PVE world satisfies this experiment.

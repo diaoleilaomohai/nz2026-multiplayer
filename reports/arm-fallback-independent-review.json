@@ -1,0 +1,135 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-03T15:52:17.218848+00:00",
+  "passed": true,
+  "level": "Independent exact one-function resource fallback review; engine runtime pending",
+  "candidate_sha256": "7c6cac68a70dc5d28cc14eaff59dbd47e49954e8dfd9cb51b8fd30ea06974d57",
+  "base_state_sha256": "b18d0d6b85cffc3d04aa8fd1a577094daee9ae5f272f3a710c718938bcb59e17",
+  "changed_bytes": 1315,
+  "full_package_independent_reconstruction": true,
+  "script_bytes": 5069,
+  "vm": 6937,
+  "source_nop_storage": [
+    3515,
+    3519
+  ],
+  "new_mode_guard_vm": 6825,
+  "unchanged_local_guard_vm": 6870,
+  "native_route_cases": 1024,
+  "jump_relocations": [
+    {
+      "old_vm": 398,
+      "old_target": 5543,
+      "new_target": 5539
+    },
+    {
+      "old_vm": 1567,
+      "old_target": 5529,
+      "new_target": 5525
+    },
+    {
+      "old_vm": 2251,
+      "old_target": 5529,
+      "new_target": 5525
+    },
+    {
+      "old_vm": 4046,
+      "old_target": 5387,
+      "new_target": 5383
+    },
+    {
+      "old_vm": 4881,
+      "old_target": 5041,
+      "new_target": 5037
+    },
+    {
+      "old_vm": 4896,
+      "old_target": 6792,
+      "new_target": 6788
+    },
+    {
+      "old_vm": 4978,
+      "old_target": 5041,
+      "new_target": 5037
+    },
+    {
+      "old_vm": 5041,
+      "old_target": 5108,
+      "new_target": 5104
+    },
+    {
+      "old_vm": 5526,
+      "old_target": 5543,
+      "new_target": 5539
+    },
+    {
+      "old_vm": 5634,
+      "old_target": 6790,
+      "new_target": 6786
+    },
+    {
+      "old_vm": 5807,
+      "old_target": 6790,
+      "new_target": 6786
+    },
+    {
+      "old_vm": 5833,
+      "old_target": 6790,
+      "new_target": 6786
+    },
+    {
+      "old_vm": 5895,
+      "old_target": 6776,
+      "new_target": 6772
+    },
+    {
+      "old_vm": 6156,
+      "old_target": 6776,
+      "new_target": 6772
+    },
+    {
+      "old_vm": 6581,
+      "old_target": 6776,
+      "new_target": 6772
+    },
+    {
+      "old_vm": 6787,
+      "old_target": 5833,
+      "new_target": 5829
+    },
+    {
+      "old_vm": 6792,
+      "old_target": 6829,
+      "new_target": 6825
+    },
+    {
+      "old_vm": 6826,
+      "old_target": 4930,
+      "new_target": 4926
+    },
+    {
+      "old_vm": 6829,
+      "old_target": 4978,
+      "new_target": 4974
+    },
+    {
+      "old_vm": 6870,
+      "old_target": 4978,
+      "new_target": 4974
+    },
+    {
+      "old_vm": 6933,
+      "old_target": 4930,
+      "new_target": 4926
+    }
+  ],
+  "guards": "Only native NM0 permission extends to NM0/NM2; current PRI.IsLocalPlayerPRI and demo behavior preserved. All byte modes tested, DS1/remote3 denied except existing demo route.",
+  "unchanged": "Both earlier cache/replication readiness guards, local-PRI predicate, DynamicLoadObject ArmMeshName/SkeletalMesh arguments, original setter, watchdog, diagnostics, package headers/tables and all other functions are unchanged.",
+  "effect": "A missing requested arm resource may use the existing engine DynamicLoadObject for local listen host. No forced mesh, Pawn, GRI, loading flag or ready state.",
+  "limitations": [
+    "Actual reachability of this fallback has not been observed. Earlier readiness gates remain and may prevent it.",
+    "An arm mesh or missing failure report alone does not establish playable PVE; retain one-owner runtime and actual HUD/scene/listener validation."
+  ],
+  "runtime_verified": false,
+  "two_client_pve_verified": false
+}

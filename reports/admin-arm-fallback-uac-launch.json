@@ -1,0 +1,16 @@
+{
+  "At": "2026-12-03T23:56:09.0363876+08:00",
+  "ControllerPid": 26736,
+  "ControllerCreated": "2026-12-03T23:56:09.0039308+08:00",
+  "Seconds": 600,
+  "SourceCatalog": true,
+  "experimentalSingleOwnerUi": true,
+  "observeOldDsUdp": false,
+  "timeoutCausalityProbe": false,
+  "objectStateDiagnostics": true,
+  "armFallbackExperiment": true,
+  "BaseEngineInitialConnectTimeout": 180,
+  "CandidateSha256": "7c6cac68a70dc5d28cc14eaff59dbd47e49954e8dfd9cb51b8fd30ea06974d57",
+  "AdminLaunch": "Normal RunAs",
+  "RuntimeVerified": false
+}
