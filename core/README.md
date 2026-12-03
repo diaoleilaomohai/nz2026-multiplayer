@@ -200,3 +200,13 @@ before all reference-width padding. See `reports/zone-diagnostics-v3-verificatio
 for exact limits and retained earlier defects. Both earlier listen candidates failed to reach a playable
 world, while the same-map original control succeeded; no two-client result
 has been validated.
+
+`build_host_ui_candidate.py` tests one further narrow hypothesis after probe v3
+confirmed NetMode2/guard-adjacent LocalPC0: execute the original UI StartMatch
+and SetInMatch block on this strictly single-owner graphical listen host. Only
+two guard envelopes change (36 differing bytes); loader/local-character gates
+and all probes remain unchanged. `test_host_ui_candidate.py` checks 1024 guard
+cases and exact AST/CFG/context/mutation scope. This is a private one-owner
+experiment: UIRoot's shared UI object cannot isolate future remote controllers,
+so its gate is not a product multiplayer identity rule. See
+`reports/host-ui-experiment-rationale.json`; UI InMatch alone is not world success.

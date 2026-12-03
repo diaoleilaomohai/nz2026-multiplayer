@@ -48,7 +48,9 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 ## 当前继续工作入口
 
-**有效probe-v3 run220518-913已清理闭环，无活动实例**（[简报](reports/zone-probes-v3-runtime-summary.json)）。8132→38240→TGame36868：22:06:20 map540 start，26 -229260/-2302/-2390 guard紧前各一次；**22:09:20 -232=2普通timer、21 -233=2 RealCharacter晚到**，人物阶段未执行/localfalse单项根因均不能成立。23统计423d/30失败a213同default0/65008；22:10:35 7777释放仍65%loading，无HUD/未观察回房。22:11:37held stop/42finally，383.327s/348样本独立全空/原save原包未变；31856首次未进engine原因未得非功能失败。下一root已批准**单owner私有hostUI实验**：保diag/loader不变，只两PBP UIguard NM2/3走既有StartMatch+SetInMatch；static UIRoot共享对象不隔离remote，仅本次1owner smoke实验，后续产品需严格host identity。候选生成中/未ready/未修功能，不新增全体PC或UIbypass。
+**当前单owner私有hostUI实验活动**：[22:20:50停机部署](reports/host-ui-candidate-deployment.json)物理overlay hash0baba…64627c/原包未变，[22:22:32启动](reports/admin-host-ui-uac-launch.json)controller28380/600秒/SourceCatalog/ExperimentalSingleOwnerUi。候选只两PBP guard36B，loader/character/diag全部同f3fd，core/runtime1024组合/全AST/CFG/context/byteexact通过。wrapper只读私DB恰1账号100001并每秒核uin/建房owner/单member smoke/无第二game；UIRoot仍共享/重复UIStartMatch幂等未证，**仅1owner私有实验非产品remote安全guard**。真实start/阶段/HUD/持续端口/清理待报告，勿另起GUI/不抢完成。
+
+**有效probe-v3 run220518-913已清理闭环，无活动实例**（[简报](reports/zone-probes-v3-runtime-summary.json)）。8132→38240→TGame36868：22:06:20 map540 start，26 -229260/-2302/-2390 guard紧前各一次；**22:09:20 -232=2普通timer、21 -233=2 RealCharacter晚到**，人物阶段未执行/localfalse单项根因均不能成立。23统计423d/30失败a213同default0/65008；22:10:35 7777释放仍65%loading，无HUD/未观察回房。22:11:37held stop/42finally，383.327s/348样本独立全空/原save原包未变；31856首次未进engine原因未得非功能失败。下一root已批准**单owner私有hostUI实验**：保diag/loader不变，只两PBP UIguard NM2/3走既有StartMatch+SetInMatch；static UIRoot共享对象不隔离remote，仅本次1owner smoke实验，后续产品需严格host identity。候选静态review/部署已完成并活动测试（见上），实际功能未验，不新增全体PC或UIbypass。
 
 本轮-239已在真正guard紧前（Super/setup之后），因此可证**此PC在该次guard处不满足IsLocalPC条件**；仍不能推“无LocalPlayer”或所有PC/全部时间点。旧probe-v2入口false在Super前的限制继续保留，不与新位置混用。
 

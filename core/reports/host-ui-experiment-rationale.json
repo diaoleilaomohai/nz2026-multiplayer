@@ -1,0 +1,34 @@
+{
+  "project": "COOP26",
+  "date": "2026-12-03",
+  "candidate_sha256": "0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c",
+  "base_probe_v3_sha256": "f3fd30688770467f2d2cf9ea3279bb8e229e84700ba988b527594fac75c31a8c",
+  "observed_run": "sandbox/host-pve-01/Logs/admin-ordinary-20261203-220518-913",
+  "observations": [
+    "22:06:20 real room start map540/mode260/sub4097",
+    "22:06:26 authenticated -229=260, -230=2, moved guard-adjacent -239=0",
+    "The -239 path follows Super/setup and requires UIClient!=None, so this exact PBP guard evaluated (2|0)==3 false",
+    "22:09:20 -232=2; 22:09:21 -233=2; 22:09:23 ClientMatchStat; 22:09:30 StartMatchFail reason0",
+    "No -231 query-failure marker; this absence does not prove ServerLoad was unexecuted",
+    "No playable PVE HUD/world was verified"
+  ],
+  "static_causal_evidence": [
+    "PBP obtains UIClient by static UIRoot.GetSceneClient and casts to TGUISceneClient, independently of this PC.Player",
+    "The excluded original block calls UIClient.StartMatch then existing OnlineRequest_SetInMatch; all original call ordering is preserved",
+    "Actual compressed TGGfxUISceneClient.StartMatch override calls SetPlayerInMatch at VM590; it contains no Travel/ConsoleCommand/StartStandaloneGame/NetMode operations",
+    "Actual TGUISceneClient.SetPlayerInMatch saves PrePlayerStatus, writes PlayerStatus=5, and clears bSendQuitMatchMessage",
+    "Actual TGUISceneClient.IsPlayerInMatch returns PlayerStatus==5; EndMatch's !IsPlayerInMatch branch schedules the connection-failed path",
+    "CharacterProcessingComplete and RealCharacterProcessingComplete late markers are real but do not establish a ready Pawn, GRI.bFindFirstPlayer or playable world"
+  ],
+  "change": "Only two PBP UI guard expressions change to (int(NetMode)|1)==3, true only for NM2/NM3. Replace twelve-byte BoolToInt(LocalPC) with two-byte integer1 and ten root NOPs after the complete guard. Every other statement address, false target, loader guard and probe is unchanged.",
+  "scope": "Strictly one owner/member private graphical host experiment using existing local-match-smoke enforcement; not approved as a general multiplayer controller identity gate",
+  "shared_ui_limitation": "UIRoot is process-global. A future remote controller on a listen host can also observe non-null UIClient; this condition does not isolate the host. Product routing must identify the exact host/controller and avoid duplicate UI StartMatch side effects.",
+  "acceptance": "Real playable target PVE world and independent engine/socket evidence. Suppressing a213 or marking UI InMatch alone is not success.",
+  "validation": "core/reports/host-ui-candidate-verification.json: 1024 byte-NetMode/local-state cases, complete AST/CFG/context extent, original calls/addresses, exact two-guard mutation scope; reports/host-ui-candidate-independent-review.json independently passed exact whole-package reconstruction and 1024 cases",
+  "deployment": "Runtime owner deployed the exact candidate into the stopped physical overlay at 22:20:50, with no source package change. ExperimentalSingleOwnerUi run guard validates private sole account100001, one room owner/member, no second game, and polls for violations; next engine result pending.",
+  "unresolved": [
+    "The native IsLocalPlayerController implementation and current PC.Player association were not inferred from the noop native function script",
+    "The approximately 180-second delay before Character callbacks and return is correlated with native connection timeout but not causally proven",
+    "No two-client same-world, AI, damage or objective synchronization evidence"
+  ]
+}

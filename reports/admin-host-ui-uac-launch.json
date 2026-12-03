@@ -1,0 +1,13 @@
+{
+  "At": "2026-12-03T22:22:32.3637774+08:00",
+  "ControllerPid": 28380,
+  "ControllerCreated": "2026-12-03T22:22:32.3324342+08:00",
+  "Mode": "Ordinary",
+  "Seconds": 600,
+  "SourceCatalog": true,
+  "experimentalSingleOwnerUi": true,
+  "Candidate": "host-ui-v1",
+  "CandidateSha256": "0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c",
+  "AdminLaunch": "Normal RunAs",
+  "RuntimeVerified": false
+}

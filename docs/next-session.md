@@ -4,11 +4,13 @@
 
 ## 当前结论与下一动作
 
+**当前单owner hostUI活动：22:22:32 controller28380/600秒/SourceCatalog/ExperimentalSingleOwnerUi。** [组件](../core/reports/host-ui-candidate-verification.json)/[独立review](../reports/host-ui-candidate-independent-review.json)通过1024组合/完整AST-CFG-context/byteexact，仅两PBP guard36B，loader/人物/诊断与f3fd一致；[22:20:50部署](../reports/host-ui-candidate-deployment.json)/[启动](../reports/admin-host-ui-uac-launch.json)hash`0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c`。UIClient静态共享/重复StartMatch幂等未证，非产品remote安全guard，只当前1owner smoke私有对照；[账号只读check](../host/check-single-owner.py)与wrapper每秒核scope，越界精确finally清理。实际room/阶段/可玩HUD/任务计时/持续UDP与原包save清理待runtime，不能仅因无a213或InMatch通过。
+
 **有效probe-v3 run220518-913已受控清理，无活动实例。** [重起记录](../reports/admin-zone-probes-v3-uac-relaunch.json)22:05:18 controller8132→entry38240→game36868/窗口1050898 held/mapping核验；原[31856启动](../reports/admin-zone-probes-v3-uac-launch.json)未进engine/无报告、原因未得，不是功能失败。22:06:20 map540 start、26 -229260/-2302/-2390（guard紧前）各一次；**22:09:20 -232=2普通/nonchallenge人物timer分支、21 -233=2 RealCharacter回调晚到**。不能把早期缺失延续为人物未执行，也不能把localfalse单项定根因。
 
 22:09:23统计423d、30失败a213同default0/127.0.0.1:65008；22:10:35 owned7777已释放，仍约65%加载，**无可玩HUD/未观察实际回房，本轮不能抄旧回房**。[简报](../reports/zone-probes-v3-runtime-summary.json)/[raw](../reports/admin-ordinary-20261203-220518-913.json)/[stop](../reports/owned-stop-admin-ordinary-20261203-220518-913.json)确认22:11:37held stop/42finally，383.327s/348样本、独立全空、原save/原包未变。协议简报仅len/hash+必要非敏感字段，不发布完整payload/会话key；晚到180秒/配置180不证明native根因。
 
-下一root已批准**单owner私有hostUI实验**：保现诊断+loader完全不变，仅两个PBP UIguard将NM2/3带入原StartMatch+OnlineRequest_SetInMatch；候选构建中未ready。UIClient为static UIRoot共享对象，不隔离remote，所以仅当前1owner/smoke私有实验，不能称产品remote安全guard，后续多人必须严格host identity/成员endpoint。最小源码/组件/独立review稳定再root调度，不强制loading/不泛全PC/不UIbypass。
+下一root已批准**单owner私有hostUI实验**：保现诊断+loader完全不变，仅两个PBP UIguard将NM2/3带入原StartMatch+OnlineRequest_SetInMatch；候选已完整review/部署并22:22:32活动测试，实际功能未验。UIClient为static UIRoot共享对象，不隔离remote，所以仅当前1owner/smoke私有实验，不能称产品remote安全guard，后续多人必须严格host identity/成员endpoint。最小源码/组件/独立review稳定再root调度，不强制loading/不泛全PC/不UIbypass。
 
 f3fd…31a8c的[组件](../core/reports/zone-diagnostics-v3-verification.json)/[独立review](../reports/zone-probes-v3-independent-review.json)/[部署](../reports/zone-probes-v3-deployment.json)已全闭环，Return/padding不可达、-239VM278紧邻guard288/UIClient非None、9scripts1093B/VMjump/四坐标/4096cases，无新功能guard，原包未改；当前guard邻近local0只该次事件，不泛全部PC或扩大guard。PVE功能/加载结果/结束清理未验，勿另起GUI/UAC或热改，不凭标记/7777抢成功。
 
@@ -20,7 +22,7 @@ probe-v2受控中止历史/真实信号保留：[最终简报](../reports/zone-p
 
 最新 [v3运行简报](../reports/local-host-v3-runtime-summary.json)、[原报告](../reports/admin-ordinary-20261203-211333-335.json)、[精确stop](../reports/owned-stop-admin-ordinary-20261203-211333-335.json)：Map540/mode260/sub4097，21:14:49真实start；21:17:52统计423d、21:17:59失败a213与v2 body相同。owned7777仅21:15:52/21:17:22见、21:18:22释放，21:19:15回房，target55108全334样本0。10Warn前缀/native abslog未观测，**不等函数未执行**，实际人物初始化阶段仍不可见。367.601s后held game退出/归属明确/cleanup0，独立进程/TCP/UDP全空，原save/原包未变。
 
-1. 完整probe-v3结果/清理先Git；下一单owner私有hostUI候选只改两PBP UIguard NM2/3，保diag/loader，不扩大到所有初始化。收组件/独立review/host限制/回滚后root调度；UIRoot共享无remote隔离、非产品安全guard，后续另严格host identity。不得再称人物未执行/localfalse唯一根因，不强制loading/不UIbypass，同Map540/账号/sourcecatalog控制变量，不等全功能才保存证据。
+1. 当前0baba单ownerUI轮已起：核只1账号/1owner/1member/smoke/1game的持续scope，收Map540 start/阶段-229/-230/-239/-232/-233、真实可玩HUD/任务时钟与所有ownedUDP，不能以UI in-match/无a213就通过。结束后精确清理/独立残留/原包save；sharedUI/幂等及产品host identity后续独立解决，不泛PC、不强制loading/不UIbypass。
 2. 结合原包/v2/v3同图对照，使OnlineDS/PlayerController/GRI/加载阶段可观测。NetMode2不走原本地初始化而走DSPing、loader缺OnlineDS是静态强线索，**未证根因、未修复**；告警不可见不能排除函数执行。
 3. 新GUI必须先向root/runtime取得实时调度与唯一实例状态。主机正常进图/持续监听与NetMode有证据后，才进入真实双客户端；非smoke成员/token问题仍独立待解，不能关smoke就宣称多人。
 
@@ -34,7 +36,7 @@ probe-v2受控中止历史/真实信号保留：[最终简报](../reports/zone-p
 
 ## 当前物理状态与回滚
 
-- 运行壳：`sandbox/host-pve-01`。实体overlay当前 **zone-probes-v3**，hash`f3fd30688770467f2d2cf9ea3279bb8e229e84700ba988b527594fac75c31a8c`，22:02:31活动运行不可替换；前local-host-v3回滚`28b0bf46…5262c4`仅sandbox/local-host-candidate-v1，替换只停机，不热改。禁止回退部署旧ac9f/9887探针。
+- 运行壳：`sandbox/host-pve-01`。实体overlay当前 **single-owner-host-ui-v1**，hash`0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c`，22:22:32活动运行不可替换；回滚为sandbox/zone-probes-v3的f3fd…31a8c，替换只停机。禁止回退部署旧ac9f/9887探针。
 - 原包hash `3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b`，位于原安装 `E:\夸克\NZ2026\本体\NZ26`；从未用实验覆盖原包/个人save。工作区`CookedPC`指向物理overlay，原源junction保留`CookedPC.source-link`，其他素材仍只读联接。
 - [overlay脚本](../host/prepare-cooked-overlay.ps1)仅在停机下操作精确工作区junction；Restore只移除junction本身/还原source-link，**禁止递归删除或写穿资源目标**。脚本Prepare默认v2，是历史准备入口，当前v3部署以[专门部署记录](../reports/local-host-v3-deployment.json)为准，勿为查状态重跑Prepare。
 - 测试账号`COOP26_baseline`当前隔离UIN100001；preflight历史100003不可硬编码复用。workspace `player_level`曾插入一行level100/exp9574910作成熟进度对照，备份仅sandbox，[工具](../host/set-test-account-level.py)/[记录](../reports/mature-level-comparison.json)可精确恢复。本轮越过练习门槛，不证明等级是唯一原因；原个人档案未改，不让用户刷练习。

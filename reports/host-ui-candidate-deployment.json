@@ -1,0 +1,17 @@
+{
+  "At": "2026-12-03T22:20:50.7819084+08:00",
+  "Candidate": "single-owner-host-ui-v1",
+  "CandidatePath": "D:\\work\\nz2026-multiplayer\\sandbox\\host-ui-candidate-v1\\UTGame.host-ui.u",
+  "CandidateSha256": "0BABA026A48C8AF157DD02AD2978DC2012FE8F82597BBA79BEC2439B0A64627C",
+  "OverlayPath": "D:\\work\\nz2026-multiplayer\\sandbox\\asset-overlay-listen-v1\\UTGame.u",
+  "OverlayPhysical": true,
+  "StoppedRuntimeCount": 0,
+  "BeforeOverlaySha256": "F3FD30688770467F2D2CF9EA3279BB8E229E84700BA988B527594FAC75C31A8C",
+  "SourceSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SourceUnchanged": true,
+  "IndependentReview": "reports/host-ui-candidate-independent-review.json",
+  "CoreVerification": "core/reports/host-ui-candidate-verification.json",
+  "Rollback": "sandbox/zone-probes-v3/UTGame.zone-probes.u",
+  "experimentalSingleOwnerUi": true,
+  "RuntimeVerified": false
+}

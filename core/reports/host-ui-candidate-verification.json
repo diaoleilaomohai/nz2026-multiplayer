@@ -1,0 +1,100 @@
+{
+  "project": "COOP26",
+  "level": "Strictly one-owner private host UI experiment; runtime pending",
+  "source_sha256": "3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b",
+  "base_probe_v3_sha256": "f3fd30688770467f2d2cf9ea3279bb8e229e84700ba988b527594fac75c31a8c",
+  "candidate_sha256": "0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c",
+  "bytes": 115973244,
+  "different_bytes_from_probe_v3": 36,
+  "changes": [
+    {
+      "function": "TGPlayerController.PostBeginPlay",
+      "script_offset": 103973921,
+      "guard_storage": [
+        224,
+        267
+      ],
+      "guard_memory": [
+        288,
+        343
+      ],
+      "old_operand_storage": [
+        249,
+        261
+      ],
+      "nop_bytes_after_expression": 10,
+      "meaning": "(int(NetMode) | 1) == 3; only NM2 and NM3",
+      "all_other_statement_addresses_unchanged": true,
+      "false_target_unchanged": 542
+    },
+    {
+      "function": "TGPlayerController.PostBeginPlay",
+      "script_offset": 115969515,
+      "guard_storage": [
+        224,
+        267
+      ],
+      "guard_memory": [
+        288,
+        343
+      ],
+      "old_operand_storage": [
+        249,
+        261
+      ],
+      "nop_bytes_after_expression": 10,
+      "meaning": "(int(NetMode) | 1) == 3; only NM2 and NM3",
+      "all_other_statement_addresses_unchanged": true,
+      "false_target_unchanged": 542
+    }
+  ],
+  "required_runtime_constraints": [
+    "Existing local-match-smoke path enforces exactly one room owner/member",
+    "Only this owned graphical host instance runs the candidate; no peer/remote controller test",
+    "Map540/Mode260/Sub4097 real room trigger; keep authenticated probes and independent process/UDP observation"
+  ],
+  "all_character_and_loader_bytes_unchanged": true,
+  "all_probe_sites_retained": true,
+  "native_localpc_report_retained": true,
+  "identity_limitation": "UIRoot.GetSceneClient is shared process UI, so UIClient!=None does not isolate future remote controllers. This NM2 UI gate is experimental and must not become the product multiplayer identity guard.",
+  "success_requires": "Actual playable target PVE world; absence of a213 alone is insufficient",
+  "native_world_verified": false,
+  "two_client_pve_verified": false,
+  "probe_keys": {
+    "-229": "InitGame positive control ModeId",
+    "-230": "PBP entered: actual NetMode",
+    "-231": "ServerLoad QueryInfo failure: actual NetMode",
+    "-232": "CharacterProcessingComplete ordinary/non-challenge 0.1-second timer branch: actual NetMode",
+    "-233": "RealCharacterProcessingComplete: actual NetMode",
+    "-239": "PBP actual localPC immediately before the real guard, after Super/setup; only UIClient!=None path"
+  },
+  "passed": true,
+  "at_utc": "2026-12-03T14:17:58.089818+00:00",
+  "runner": "core/test_host_ui_candidate.py",
+  "guard_cases_checked": 1024,
+  "precise_package_difference_allowlist_verified": true,
+  "package_headers_tables_and_other_scripts_unchanged": true,
+  "full_ast_cfg_and_native_context_checks": [
+    {
+      "script_offset": 103973921,
+      "guard_vm": [
+        288,
+        333
+      ],
+      "original_start_match_call_vm": 364,
+      "all_other_ast_nodes_identical": true,
+      "all_context_skips_exact": true
+    },
+    {
+      "script_offset": 115969515,
+      "guard_vm": [
+        288,
+        333
+      ],
+      "original_start_match_call_vm": 364,
+      "all_other_ast_nodes_identical": true,
+      "all_context_skips_exact": true
+    }
+  ],
+  "original_source_unchanged": true
+}

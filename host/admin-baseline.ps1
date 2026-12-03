@@ -6,6 +6,8 @@ param(
     [uint32]$Uin=0,
     [string]$ImageSamplePython,
     [switch]$SourceCatalog,
+    [switch]$ExperimentalSingleOwnerUi,
+    [string]$SingleOwnerPython,
     [switch]$DryRun,
     [switch]$ValidateOnly
 )
@@ -18,6 +20,7 @@ $entry=Join-Path $instance 'client-entry.exe'
 $game=Join-Path $client 'Binaries\Win64\TGame.exe'
 $catalogRoot=if($SourceCatalog){Join-Path ((Get-Content -LiteralPath (Join-Path $instance 'instance.json') -Raw | ConvertFrom-Json).source_root) 'Client'}else{$client}
 if($SourceCatalog -and $Mode -ne 'Ordinary'){throw 'SourceCatalog is only supported for the ordinary client with native-disabled smoke infrastructure.'}
+if($ExperimentalSingleOwnerUi -and ($Mode -ne 'Ordinary' -or -not $SourceCatalog -or $Uin -notin @(0,100001))) { throw 'Private UI experiment requires Ordinary, SourceCatalog and the dedicated owner UIN.' }
 $stamp=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $run=Join-Path $instance "Logs\admin-$($Mode.ToLower())-$stamp"
 $nativeLog=Join-Path $run 'native.log'
@@ -38,6 +41,7 @@ $plan=[ordered]@{
     ports=@{role_tcp=55105;zone_tcp=55106;panel_tcp=55180;native_probe_udp=55108}
     effects=@('Uses only copied runtime, dedicated Data and task-owned processes.','Read-only use of CookedPC/Movies/Splash resource junctions.','No original Data, system settings, firewall or existing VM changes.','Stops its own engine, entry and host when the bounded probe finishes.')
     native_multiplayer_verified=$false
+    experimentalSingleOwnerUi=[bool]$ExperimentalSingleOwnerUi
     lifecycle_controls=@('A candidate process is assigned ownership only after mapping, parent, name and held-handle creation-time checks.','Game, entry, descendants and host cleanup are independent error-handled steps.','Unknown ownership is reported as unresolved; invisible image paths are not counted as zero.','No preexisting game/entry/managed host is reused or terminated.')
 }
 if($ImageSamplePython) {
@@ -65,6 +69,12 @@ if(Test-Path -LiteralPath $statePath) {
     if($previousProcess -and $previousProcess.Path -eq $previous.executable -and $previousProcess.StartTime.ToUniversalTime().Ticks -eq ([datetime]$previous.started_utc).ToUniversalTime().Ticks) {
         throw 'A managed host already exists. This baseline run will not reuse or stop it.'
     }
+}
+if($ExperimentalSingleOwnerUi) {
+    if(-not $SingleOwnerPython -or -not (Test-Path -LiteralPath $SingleOwnerPython -PathType Leaf)) { throw 'Explicit Python runtime is required for read-only owner-count preflight.' }
+    $ownerCheck=& $SingleOwnerPython -B (Join-Path $PSScriptRoot 'check-single-owner.py')
+    if($LASTEXITCODE -ne 0){throw 'Private UI owner-account preflight failed.'}
+    $plan.single_owner_preflight=($ownerCheck | ConvertFrom-Json)
 }
 if($ValidateOnly) { $plan.validation_passed=$true; $plan | ConvertTo-Json -Depth 6; exit 0 }
 $principal=[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
@@ -117,6 +127,22 @@ try {
             $report.image_sample.completed_utc=[DateTime]::UtcNow.ToString('o')
         }
         $udp=@(Get-NetUDPEndpoint -LocalPort 55108 -ErrorAction SilentlyContinue | Select-Object LocalAddress,LocalPort,OwningProcess)
+        if($ExperimentalSingleOwnerUi) {
+            # SourceCatalog uses loopback-only, native-disabled single-owner smoke.
+            # Stop through the same held finally lifecycle on any scope expansion.
+            $scopeText=Read-CoopLiveText (Join-Path $instance 'Logs\host-stderr.log')
+            $scopeUins=@([regex]::Matches($scopeText,'\[zone\].*?uin=(\d+)') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
+            if(@($scopeUins | Where-Object { $_ -ne '100001' }).Count){throw 'Single-owner UI experiment observed an unrelated authenticated UIN.'}
+            $scopeStarts=@([regex]::Matches($scopeText,'room (\d+) start match by uin=(\d+).*?members=(\d+) local-smoke=(true|false)'))
+            foreach($scopeStart in $scopeStarts) {
+                if($scopeStart.Groups[2].Value -ne '100001' -or $scopeStart.Groups[3].Value -ne '1' -or $scopeStart.Groups[4].Value -ne 'true') {throw 'Single-owner UI experiment requires exactly one owner member and smoke mode.'}
+                $scopeCreated='room '+[regex]::Escape($scopeStart.Groups[1].Value)+' created by uin=100001 '
+                if($scopeText -notmatch $scopeCreated){throw 'Started room does not have the attested dedicated owner.'}
+            }
+            $scopeGames=@(Get-Process -Name 'TGame','client-entry' -ErrorAction SilentlyContinue)
+            if($scopeGames.Count -gt 2){throw 'A second game/entry was observed; single-owner UI experiment aborted.'}
+            $report.single_owner_scope=[ordered]@{experimentalSingleOwnerUi=$true;authenticated_uins=$scopeUins;start_count=$scopeStarts.Count;single_member_smoke_owner_verified=($scopeStarts.Count -gt 0);checked_utc=[DateTime]::UtcNow.ToString('o')}
+        }
         $report.samples+=@{at_utc=[DateTime]::UtcNow.ToString('o');entry_alive=(-not $entryProcess.HasExited);game_pid=if($ownedGame){$ownedGame.ProcessId}else{$null};udp=$udp}
         $progress=@{at_utc=[DateTime]::UtcNow.ToString('o');mode=$Mode;entry_pid=$entryProcess.Id;owned_game=$report.owned_game_identity;latest_sample=$report.samples[-1];native_multiplayer_verified=$false}
         try{[IO.File]::WriteAllText((Join-Path $run 'progress.json'),($progress | ConvertTo-Json -Depth 6))}catch [IO.IOException]{$report.monitoring_warnings+=$_.Exception.Message}

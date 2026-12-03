@@ -215,6 +215,23 @@ independent artifact review also passed in
 `../../reports/zone-probes-v3-independent-review.json`. See `zone-padding-correction.json` for the retained
 v2 defect, runtime evidence, exact correction and observation limits.
 
+The probe v3 run at 22:05:18 confirmed a real room start at 22:06:20, then
+NetMode2/guard-adjacent LocalPC0 at 22:06:26. The PBP UI block was excluded even
+after Super/setup. Character callbacks arrived only at 22:09:20/21, followed by
+ClientMatchStat and StartMatchFail at 22:09:23/30. This is not absent character
+execution or successful world readiness. The next private one-owner host UI
+candidate `0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c`
+changes only two PBP guard envelopes (36 bytes) to execute existing UI StartMatch
+and SetInMatch in NM2/NM3. Loader's local-controller restriction and all probes
+stay byte-identical. Core's 1024 cases/AST/CFG/context checks and runtime's
+independent exact-package review passed. Runtime deployed the stopped physical
+overlay at 22:20:50, with an ExperimentalSingleOwnerUi run guard for the sole
+account, one owner/member and no second game; engine result is pending.
+Shared UIRoot UI does not isolate remote
+PCs, so this is strictly an existing smoke-one-owner experiment, not a product
+identity gate. See `host-ui-experiment-rationale.json` and
+`host-ui-candidate-verification.json`; absence of failure alone is insufficient.
+
 Keys identify InitGame positive control (-229), PBP NetMode (-230), PBP actual
 local-controller state (-239), ServerLoad query failure (-231), ordinary
 CharacterProcessing timer branch (-232), and RealCharacterProcessing (-233).

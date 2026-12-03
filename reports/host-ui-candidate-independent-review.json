@@ -1,0 +1,61 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-03T14:20:18.955630+00:00",
+  "passed": true,
+  "level": "Independent exact one-owner UI candidate review; runtime pending",
+  "candidate_sha256": "0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c",
+  "base_probe_v3_sha256": "f3fd30688770467f2d2cf9ea3279bb8e229e84700ba988b527594fac75c31a8c",
+  "bytes": 115973244,
+  "changed_bytes": 36,
+  "cases": 1024,
+  "functions": [
+    {
+      "function": "TGPlayerController.PostBeginPlay",
+      "script_offset": 103973921,
+      "exact_guard_replacement": true,
+      "guard_vm": [
+        288,
+        333
+      ],
+      "nop_vm": [
+        333,
+        343
+      ],
+      "original_false_target": 542,
+      "original_ui_call_vm": 364,
+      "original_all_other_nodes_and_targets_equal": true,
+      "actual_local_probe_vm": [
+        278,
+        288
+      ]
+    },
+    {
+      "function": "TGPlayerController.PostBeginPlay",
+      "script_offset": 115969515,
+      "exact_guard_replacement": true,
+      "guard_vm": [
+        288,
+        333
+      ],
+      "nop_vm": [
+        333,
+        343
+      ],
+      "original_false_target": 542,
+      "original_ui_call_vm": 364,
+      "original_all_other_nodes_and_targets_equal": true,
+      "actual_local_probe_vm": [
+        278,
+        288
+      ]
+    }
+  ],
+  "loader_character_all_diagnostics_and_other_bytes_identical": true,
+  "no_header_table_function_length_or_vm_size_changes": true,
+  "inheritance": "All other bytecode, including authenticated no-store probes, valid Context skips, immediate void Returns and unreachable padding, is byte-identical to independently reviewed probe-v3.",
+  "ui_identity": "PBP assigns UIClient from static UIRoot.GetSceneClient, a shared process UI. UIClient non-null is not remote-controller isolation.",
+  "ui_side_effects": "Actual override fully decoded previously: calls SetPlayerInMatch, registers leave-room delegate, closes room movies, clears task buffers, resets match stats and records metadata. No travel or NetMode write. Duplicate-call idempotence is unproved.",
+  "required_scope": "Only dedicated loopback smoke account100001, one owner/member, one owned game instance; no peer or remote controller. Runtime controller enforces account count and observes UIN/member/owner scope.",
+  "interpretation": "Only NM2 enters the pre-existing UI block in addition to NM3; DS1/Standalone0 and all character/loader routing are preserved. An in-match flag or missing a213 alone does not establish playable PVE.",
+  "two_client_pve_verified": false
+}
