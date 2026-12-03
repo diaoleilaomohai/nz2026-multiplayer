@@ -27,6 +27,8 @@
 | D21 | 等大小listen候选只在实体overlay中对照，Git只存源码/精简证据 | 115973244B同大小/306B四体、31B URL使用NOP空间/NZ选项保留，包表/offset/size不变；v1原“<=2”语义已由D22撤销，当前正确guard为NZLocalRoom opt-in且NetMode<3、不写NetMode。独立review/overlay隔离先行，正常房间开局再验监听；禁止写穿原CookedPC，静态候选不称联网，成熟账号门槛待实测 |
 | D22 | v1整数比较误标立即阻断，精确停服后更正v2，保留旧错 | core从真实IsFinishTrain循环证实native150/0x96为<，旧<=2/evaluator错误，实际<2排除Listen2。v1刚起43716后静态阻断，精确held stop/226.352s清理通过/独立无残留，未有效开局功能结论。v2改<3/6项含真实循环交叉通过，20:15停服物理overlay替换/原包未改，旧包/报告保留审计；v2独立review/新功能实验另验，不热改 |
 | D23 | 真实房间Start后遇地图漏索引，分离只读catalog根与候选客户端根 | v2 room1 mode260/map540/sub4097/Start0xa113已证，练习门槛本轮越过但level100因果未隔离。WalkDir不follow overlay Maps根Junction使catalog报missing，原AD43/AD34存在，先停机；下一仅server catalog读原Client资产、smoke=true禁native allocator，entry仍workspace候选、DB/log仍workspace，不以改原游戏来解决索引问题。SourceCatalog修订与运行验证另记，不拖延已稳定Git节点 |
+| D24 | 临时ownedUDP7777及释放/回大厅的完整时间线保留，不凭占口通过 | SourceCatalog真room/start/local参数后约40%加载，20:31:52/20:33:02见7777、20:34:38释放、20:35:56回大厅，非持续到清理；地图从未完成/NetMode未核。Port未SetPort→默认7777仅静态解释，cmd423d/a213映射中不猜确定超时；下一只读查listen加载/玩家Init guard，限时精确清理，不强改进度 |
+| D25 | 明确客户端开局失败后，先同图原包对照/最小日志诊断，避免泛改guard | 423d已映射ClientMatchStat，a213为ReqStartMatchFail且独立42B解析指向smoke65008/ReqCmda11a/FailReason0，精确机制未证。下一只撤候选overlay UTGame、保留账号/sourcecatalog做Map540原包真实房间；core仅Log→Warn诊断人物OnlineDS/PC/GRI，不UI bypass。NetMode2未本地Init而DSPing/缺OnlineDS是强静态线索，不能先写根因或修复完成 |
 
 ## 当前待验证假设
 

@@ -1,0 +1,287 @@
+{
+  "level": "Static TDR mappings; opaque wire fields not decoded",
+  "commands": {
+    "0x423d": {
+      "constants": [
+        "TRADINGCENTER_ERR_AUCTION_LOCKING",
+        "ID_C2ZN_NTF_CLIENTMATCHSTAT"
+      ],
+      "possible_types": {
+        "C2ZN_NtfClientMatchStat": [
+          {
+            "name": "Uin",
+            "type_id": 12,
+            "memory_bytes": 8,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "GameTime",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "ModeId",
+            "type_id": 7,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "SubModeId",
+            "type_id": 7,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "MapId",
+            "type_id": 7,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "LoadingTime",
+            "type_id": 7,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "StatTimesPerFrameOver1s",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "StatTimesPerFrameOver5s",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "MaxTimePerFrameGap",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "Count",
+            "type_id": 7,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "ResourceLoadSpendTimeOver1s",
+            "type_id": 21,
+            "memory_bytes": 8192,
+            "array_capacity": 64,
+            "nested_type": null
+          },
+          {
+            "name": "DragDistance10",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "DragDistance10To25",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "DragDistance25To50",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "DragDistance50To100",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "DragDistance100",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "PingValue",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "RoomId",
+            "type_id": 12,
+            "memory_bytes": 8,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "MemUseBeforeLoadMap",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "MemUseAfterEndMatch",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "MemBlocksBeforeLoadMap",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "MemBlocksAfterEndMatch",
+            "type_id": 8,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          }
+        ]
+      }
+    },
+    "0xa213": {
+      "constants": [
+        "ID_C2ZN_NTF_STARTMATCH_FAIL"
+      ],
+      "possible_types": {
+        "C2ZN_ReqStartMatchFail": [
+          {
+            "name": "DSInfo",
+            "type_id": 1,
+            "memory_bytes": 153,
+            "array_capacity": 1,
+            "nested_type": "GameServerInfo"
+          },
+          {
+            "name": "ReqCmd",
+            "type_id": 7,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "FailReason",
+            "type_id": 7,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "TeamMemberNum",
+            "type_id": 7,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "TeamMemberUins",
+            "type_id": 12,
+            "memory_bytes": 256,
+            "array_capacity": 32,
+            "nested_type": null
+          }
+        ],
+        "GameServerInfo": [
+          {
+            "name": "Ip",
+            "type_id": 19,
+            "memory_bytes": 4,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "Port",
+            "type_id": 5,
+            "memory_bytes": 2,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "DSKeyCnt",
+            "type_id": 5,
+            "memory_bytes": 2,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "DSKey",
+            "type_id": 3,
+            "memory_bytes": 16,
+            "array_capacity": 16,
+            "nested_type": null
+          },
+          {
+            "name": "Domain",
+            "type_id": 21,
+            "memory_bytes": 128,
+            "array_capacity": 1,
+            "nested_type": null
+          },
+          {
+            "name": "IsUseDomain",
+            "type_id": 3,
+            "memory_bytes": 1,
+            "array_capacity": 1,
+            "nested_type": null
+          }
+        ]
+      }
+    },
+    "0xab92": {
+      "constants": [
+        "ID_C2ZN_REQ_FORBID_TALK"
+      ],
+      "possible_types": {
+        "C2ZN_ReqForbidTalk": [
+          {
+            "name": "Uin",
+            "type_id": 12,
+            "memory_bytes": 8,
+            "array_capacity": 1,
+            "nested_type": null
+          }
+        ]
+      }
+    }
+  },
+  "runtime_evidence": {
+    "423d_at": "2026-12-03T20:33:55+08:00",
+    "a213_at": "2026-12-03T20:34:02+08:00",
+    "a213_core_independent_decode": {
+      "ip": "127.0.0.1",
+      "port": 65008,
+      "ReqCmd": "0xa11a",
+      "FailReason": 0,
+      "TeamMemberNum": 0
+    },
+    "meaning": "Client explicitly reported start-match failure; exact failure mechanism not yet proved.",
+    "opaque_body_parsed_by_core": true,
+    "memory_bytes_are_not_wire_offsets": true
+  }
+}

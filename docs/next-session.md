@@ -4,7 +4,11 @@
 
 **最新里程碑：真实room1已创建并收到Start0xa113，索引阻塞后已受控停止。** [v2启动](../reports/admin-listen-v2-uac-launch.json)、[358.532秒原报告](../reports/admin-ordinary-20261203-201642-654.json)、[精确stop](../reports/owned-stop-admin-ordinary-20261203-201642-654.json)：本轮房间mode260/map540/sub4097，强制练习门槛越过；不把level100对照当唯一原因。runtime/root确认Go localmatch catalog的WalkDir不follow overlay `Maps`根Junction，造成假missing；原AD43/AD34文件实际存在，不能写资产缺失已实锤。20:22:35精确提前停/全清，正常进图/监听仍未验。
 
-**当前新活动：20:26:47启动controller31472，600秒SourceCatalog对照运行中**（[启动记录](../reports/admin-listen-v2-sourcecatalog-uac-launch.json)）。经core最终review，仅分离服务端`CatalogGameRoot`和客户端`ClientGameRoot`：server只读原Client资产建立索引，限制Ordinary/smoke=true禁native allocator；entry仍workspace v2候选，DB/config/log仍workspace。`SourceCatalog`代码稳定并纳本节点，真实索引/正常开局/地图/listen与最终清理尚待本轮报告。勿另起GUI/UAC、不热改。
+**SourceCatalog轮已完整清理，无活动游戏实例；未有PVE就绪结论。** [最终简报](../reports/listen-v2-room-runtime-summary.json)、[545样本原报告](../reports/admin-ordinary-20261203-202647-884.json)：controller31472→entry30084→TGame28240，run`admin-ordinary-20261203-202647-884`。20:30:49 room1 mode260/map540/sub4097，20:30:52 realStart members1 smoke（广告端口65008非真实DS），20:30:58客户端local参数，影溯加载页约40%。**准确端口时间线**：20:31:52本次ownedUDP7777阳性、20:33:02仍有、20:34:38释放；20:35:56回大厅/房间背景。target55108全545样本0，临时7777不是持续到清理。
+
+**地图从未确认完成、NetMode未核、无双端**，临时UDP不是listen/联网通过。Port未SetPort→默认7777仍只静态解释；[TDR与core独立解析补证](../reports/room-load-return-tdr.json)确认20:33:55的423d为ClientMatchStat，20:34:02的a213为ReqStartMatchFail，42B解析指向127.0.0.1:65008/ReqCmd0xa11a/FailReason0/TeamMemberNum0。客户端明确报开局失败，**准确机制仍未证，不猜确定超时**；memory_bytes不是wire offset。605.893s后held退出/归属明确/cleanup0，独立game/entry/server/controller/TCP/7777/55108/65008全空，原save/原包hash未变。
+
+索引根分离已让真实开局到达：仅server只读原Client资产，Ordinary/smoke=true禁native allocator；entry仍workspace v2候选，DB/config/log仍workspace。`SourceCatalog`代码在80bfb5a，未改原包/原save。勿另起GUI/UAC、不热改，先取runtime实时状态。
 
 core20:10:43用真实IsFinishTrain循环确认native150/0x96为整数`<`；旧v1“<=2”与旧evaluator误标，实际`NetMode<2`排除ListenServer2，guard通过结论撤销。v1于20:10:42刚起controller43716/entry36984/TGame43324后静态阻断，[精确held stop](../reports/interrupted-candidate-owned-stop.json)让entry退出/原controller finally清理，[226.352秒更正](../reports/listen-overlay-v2-correction.json)确认独立进程/TCP/目标UDP0、原save未变；没有有效房间/功能结论，不是从未运行。
 
@@ -77,7 +81,7 @@ host已抽出 [entry-ownership.ps1](../host/entry-ownership.ps1)，九项[组件
 
 ## 下一验收顺序与常见误判
 
-1. 真实room1/Start0xa113已证（map540，不是原目标457），下一先核验服务端只读catalog根分离后的索引/选图行为；entry/DB/log仍workspace，smoke禁native allocator。确认实际mode/map/sub、Notify/travel、UDP所有权/NetMode/地图完成，停止后精确清理/原save。成熟等级对照本轮越过练习门槛但因果未独立隔离，不再让用户刷练习；旧v1语义错误/stop保留，不把目录索引漏项写成原文件缺失。
+1. root下一计划为**同Map540原包真实房间对照**：仅撤候选overlay UTGame，账号/sourcecatalog保留；停机后恢复实体overlay原包并校验hash，再由runtime正常启动/用户必要UI，功能与清理另记。core并行仅Log→Warn诊断候选，关注人物OnlineDS/PC/GRI，不泛改guard、不UI bypass。当前NetMode2既不本地初始化又走DSPing、ServerLoadPlayerCharacter缺OnlineDS是静态强线索，未证根因/未修复；不自行GUI，先向root/runtime取实时调度。AD34/map457仍后续候选。
 2. 真实房间链路：两个不同身份create/join/ready/start，双方收到同一DS endpoint，再完成真实UE3连接。[核心接口与限制](../core/README.md)、[房间TDR静态表](../core/reports/room-tdr.json)可用；`memory_bytes`不是wire偏移，认证/加密封包不能假定已恢复。
 3. 两端共同观察玩家、敌人、伤害/生命、死亡/复活、波次/目标、结算，随后跨LAN/Radmin再测。验收逐项在[矩阵](validation.md)记录，最后再扩PVE/PVP与人数。
 
@@ -89,6 +93,6 @@ host已抽出 [entry-ownership.ps1](../host/entry-ownership.ps1)，九项[组件
 
 ## Git与治理接力
 
-用户已授权推送上述远端，当前project_docs_v2独占index/commit/push。作者`Codex <codex@openai.com>`使用仓库本地配置。首快照`ca22cc6`、[续快照31fc13d](https://github.com/diaoleilaomohai/nz2026-multiplayer/commit/31fc13d46f9918b905119aad89d601da5e0ec87a)及[真实image/UI节点c363424](https://github.com/diaoleilaomohai/nz2026-multiplayer/commit/c363424d464676e0a56691920725546df9c71e9f)均已push并SSH远端复核；后两次分别22文件/155829B、12文件/123201B。人工PVE与双表研究按完整实质节点再固定稳定清单，实际哈希/push结果以git log及SSH远端复核确认，不把暂存当已上传。
+用户已授权推送上述远端，project_docs_v2独占index/commit/push，作者`Codex <codex@openai.com>`仅仓库本地配置。`ca22cc6`、`31fc13d`、`c363424`及最新[80bfb5a](https://github.com/diaoleilaomohai/nz2026-multiplayer/commit/80bfb5a4c496fa421486853e0a9af35ff2fc276c)均push main并SSH远端复核；最新38文件/354446B，保留人工练习、v1错误/stop、v2更正及SourceCatalog稳定代码，不含候选/DB/沙箱。后续完整功能结果再固定稳定清单，以git log及远端复核为准，不把暂存当已上传。
 
 仅提交源码、项目文档和必要精简证据；不纳入sandbox/资产/存档/依赖/复制或构建EXE/个人全局指令。文档有稳定快照窗口，暂存前与project_docs协同。用户全局开发偏好已在本机用户.codex/AGENTS维护，不入仓库；工程规范见[development.md](development.md)。后续新事项先由模型评估Git价值，成熟工程实践/必要测试review/可靠回滚推进；默认用户不会编码，agents负责执行，遇阻先开相关agent技术讨论，不把困难甩给用户。

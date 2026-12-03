@@ -1,0 +1,103 @@
+{
+  "Project": "COOP26",
+  "At": "2026-12-03T20:37:53.3369544+08:00",
+  "Level": "Real authenticated PVE room start and owned transient UDP listener; load not completed",
+  "Run": "admin-ordinary-20261203-202647-884",
+  "RawReport": "D:\\work\\nz2026-multiplayer\\reports\\admin-ordinary-20261203-202647-884.json",
+  "OwnedGame": {
+    "pid": 28240,
+    "image_path_visible": true,
+    "created": "2026-12-03T20:26:49.061632+08:00",
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "process_handle_held": true,
+    "parent_pid": 30084,
+    "mapping_verified": true
+  },
+  "ClientRoot": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client",
+  "CatalogRootReadOnly": "E:\\夸克\\NZ2026\\本体\\NZ26\\Client",
+  "SmokeInfrastructure": true,
+  "CandidateVersion": "v2",
+  "CandidateSha256": "2AF8C4D175571CA4D91E41A7B76491F03C251D0DB1975FA97B703582257F3D96",
+  "SourcePackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SourcePackageUnchanged": true,
+  "MatureLevelComparison": 100,
+  "Room": {
+    "created_at": "2026-12-03T20:30:49+08:00",
+    "name": "影溯·大都会",
+    "submode": 4097,
+    "mode": 260,
+    "uin": 100001,
+    "start_request_at": "2026-12-03T20:30:52+08:00",
+    "id": 1,
+    "server_advertised_smoke_port": 65008,
+    "package": "AD43-Europe_AD43_PBR_Main",
+    "members": 1,
+    "start_success_log": true,
+    "map": 540
+  },
+  "ClientLocalEvidenceAt": "2026-12-03T20:30:58+08:00",
+  "ClientLocalEvidence": {
+    "item540_key_minus222": 4097,
+    "item540_key_minus221": 260,
+    "item540_key_minus220": -1
+  },
+  "Visual": {
+    "LoadingProgressApproximate": 0.4,
+    "AiOrDamageObserved": false,
+    "PlayableWorldObserved": false,
+    "ReturnedLobbyObservedAt": "2026-12-03T20:35:56.834+08:00",
+    "UserReportedStuckLoading": true,
+    "LoadingPageName": "影溯·大都会",
+    "LoadingPageObservedAt": [
+      "2026-12-03T20:31:53.513+08:00",
+      "2026-12-03T20:33:19.028+08:00"
+    ]
+  },
+  "Listener": {
+    "comment": "Port option is parsed but current InitGame has no SetPort call; default7777 is consistent with listen creation but occupancy alone is not readiness.",
+    "positive_again_at": "2026-12-03T20:33:02.975+08:00",
+    "netmode_runtime_verified": false,
+    "address": "0.0.0.0",
+    "target55108_positive_samples": 0,
+    "absent_lobby_observed_at": "2026-12-03T20:28:12.168+08:00",
+    "port": 7777,
+    "absent_again_at": "2026-12-03T20:34:38.1178567+08:00",
+    "pid": 28240,
+    "first_positive_observed_at": "2026-12-03T20:31:52.7141851+08:00"
+  },
+  "Logs": {
+    "FatalObserved": false,
+    "LastRelevant": "20:33:55 cmd423d,20:34:02 cmda213,20:34:19 mark-halo; no proven return reason",
+    "PlaintextNetModeObserved": false,
+    "MapLoadCompleteObserved": false,
+    "Warnings": "UApexClothingAsset material index out of range; PATHS MAY NOT BE VALID",
+    "NZDIFFTravelObserved": false,
+    "LaterTdrInterpretation": {
+      "ClientStartFailureReported": true,
+      "CompanionStatistics": "0x423d C2ZN_NtfClientMatchStat at20:33:55",
+      "CauseProven": false,
+      "Report": "reports/room-load-return-tdr.json",
+      "At": "2026-12-03T20:34:02+08:00",
+      "CoreIndependentDecode": {
+        "DSInfo": "127.0.0.1:65008",
+        "TeamMemberNum": 0,
+        "FailReason": 0,
+        "ReqCmd": "0xa11a"
+      },
+      "Command": "0xa213 C2ZN_ReqStartMatchFail"
+    }
+  },
+  "ActiveUdpProbeSent": false,
+  "Samples": 545,
+  "OwnedGameExited": true,
+  "OwnershipUnresolved": false,
+  "CleanupErrors": [],
+  "ControllerElapsedSeconds": 605.893,
+  "SourceSaveUnchanged": true,
+  "IndependentResidualProcesses": [],
+  "IndependentTcp": [],
+  "Independent7777_55108_65008": [],
+  "NativeWorldReady": false,
+  "TwoClientPveVerified": false,
+  "Next": "Read actual script authority/loading/PostLogin conditions; compare original same-map room baseline before a real second-client join. Do not classify transient UDP binding or loading page as PVE ready."
+}

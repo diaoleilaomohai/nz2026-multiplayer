@@ -1,0 +1,36 @@
+{
+  "project": "COOP26",
+  "level": "Real authenticated room creation/start request; catalog traversal confound prevents map-start conclusion",
+  "run": "admin-ordinary-20261203-201642-654",
+  "candidate": "v2",
+  "room": {
+    "id": 1,
+    "uin": 100001,
+    "mode": 260,
+    "map": 540,
+    "submode": 4097,
+    "created_at": "2026-12-03T20:18:21+08:00",
+    "start_requests_at": [
+      "2026-12-03T20:18:25+08:00",
+      "2026-12-03T20:19:30+08:00"
+    ]
+  },
+  "start_error": "local room: missing map package AD43-Europe_AD43_PBR_Main (影溯·大都会, MapId=540)",
+  "correction": "The map actually exists. Catalog.New calls filepath.WalkDir at 0x14057c789 on GameRoot/TGame/CookedPC/Maps; overlay Maps is a junction and is not traversed. Missing index is not evidence that the asset is absent.",
+  "direct_workspace_map_exists": true,
+  "notify_start_success_verified": false,
+  "map_load_verified": false,
+  "mature_level_visible": 100,
+  "fresh_account_tutorial_forced_this_run": false,
+  "level_gate_cause_proven": false,
+  "early_stop": "Held attested game stopped; entry exit triggered original controller finally",
+  "controller_elapsed_seconds": 358.532,
+  "owned_game_exited": true,
+  "ownership_unresolved": false,
+  "cleanup_errors": [],
+  "source_save_unchanged": true,
+  "independent_residual_processes": 0,
+  "independent_tcp_listeners": 0,
+  "independent_udp55108": 0,
+  "next_fix": "Ordinary SourceCatalog separates server read-only asset catalog source from isolated candidate client. Native allocator remains disabled and instance DB/log/config stay private."
+}

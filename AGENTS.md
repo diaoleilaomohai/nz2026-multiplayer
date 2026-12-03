@@ -48,7 +48,9 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 ## 当前继续工作入口
 
-**最新里程碑/活动**：v2真实room1 mode260/map540/sub4097及Start0xa113已证，练习门槛越过但level100因果未隔离；WalkDir不follow overlay Maps根Junction造成catalog假missing，AD43/AD34原文件存在。该轮20:22:35已精确停/358.532s全清。core最终review后，**20:26:47新controller31472/600秒SourceCatalog对照运行中**（[启动](reports/admin-listen-v2-sourcecatalog-uac-launch.json)）：仅server只读源Client资产索引，Ordinary/smoke=true禁native allocator，entry候选/DB/config/log仍workspace。代码稳定纳Git，真实索引/进图/listen与清理待报告；勿重复GUI/UAC或提前标功能成功。
+**最新SourceCatalog轮已闭环，无活动游戏实例**（[简报](reports/listen-v2-room-runtime-summary.json)）：真实room1 mode260/map540/sub4097→realStart1 smoke→local参数，影溯加载约40%后回大厅。ownedUDP7777仅20:31:52/20:33:02见、20:34:38释放，20:35:56回大厅；545样本target55108阳性0。605.893s后held exit/归属明确/无清理错误，独立game/entry/server/controller/TCP/7777/55108/65008全空，原save/原包未变。地图完成/NetMode未核/无双端，不凭临时UDP验成功。[TDR补证](reports/room-load-return-tdr.json)：423d=ClientMatchStat，a213=ReqStartMatchFail，core独立42B解析指向127.0.0.1:65008/ReqCmd0xa11a/FailReason0，**客户端明确报开局失败，但确切机制仍未证**。
+
+下一root计划同Map540原包真实房间对照：只撤候选overlay UTGame，账号/sourcecatalog不变，先停机/实体overlay/hash核验；core并行仅Log→Warn诊断候选，关注人物OnlineDS/PC/GRI，不泛改guard/不UI bypass。静态强线索是NetMode2不走本地初始化而走DSPing，ServerLoadPlayerCharacter缺OnlineDS；这不是已证根因或修复完成。下一GUI由root/runtime协调，避免重复实例。
 
 **候选更正：** native150/0x96真实为整数`<`，v1误标`<=2`/实际<2排除Listen2；v1刚启动静态阻断后精确held stop，226秒清理通过/无功能结论。[core更正](core/reports/listen-guard-correction.json)保留旧错，v2`NetMode<3`/hash2af8…3d96的[6项重测](core/reports/listen-candidate-v2-verification.json)含真实循环交叉，[v2独立复现review](reports/listen-v2-independent-review.json)另立（旧v1review不沿用）。20:15停服物理overlay替换/原包未改；后续真实房间遇catalog漏索引尚未验listen，不热改。
 

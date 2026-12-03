@@ -1,0 +1,43 @@
+{
+  "project": "COOP26",
+  "level": "Read-only static catalog traversal evidence; no engine/listen claim",
+  "binary_sha256": "4ab06df2ad48ba515019cb9bdd702f2fb8168f637a42a0c5512e5d97848fe709",
+  "function": "nzserver/internal/localmatch.New",
+  "function_va": "0x14057c5c0",
+  "path_construction": {
+    "address": "0x14057c760",
+    "call": "path/filepath.join",
+    "elements": [
+      "gameRoot",
+      "TGame",
+      "CookedPC",
+      "Maps"
+    ]
+  },
+  "traversal": {
+    "address": "0x14057c789",
+    "call": "path/filepath.WalkDir",
+    "root_overlay_maps_is_junction": true,
+    "walkdir_follows_symbolic_links": false
+  },
+  "map_packages": [
+    {
+      "relative": "Europe_AD43_PBR\\AD43-Europe_AD43_PBR_Main.udk",
+      "exists": true,
+      "bytes": 692871
+    },
+    {
+      "relative": "Capital_340\\AD34-Capital_340_Main.udk",
+      "exists": true,
+      "bytes": 614513
+    }
+  ],
+  "conclusion": "Missing-map errors with the Maps junction do not establish absent assets. Supply a physical Maps root to the smoke catalog while keeping the client executable/package/save/log paths isolated.",
+  "safe_runtime_split": {
+    "mode": "Ordinary client and native-disabled infrastructure smoke only",
+    "catalog_game_root": "original Client resource path read-only",
+    "entry_game_root": "sandbox/host-pve-01/Client",
+    "db_and_logs": "sandbox/host-pve-01",
+    "native_allocator_enabled": false
+  }
+}
