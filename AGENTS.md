@@ -48,7 +48,7 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 ## 当前继续工作入口
 
-**当前实际活动**：[v3部署](reports/local-host-v3-deployment.json)物理overlay hash28b0…5262c4/原包hash不变，[21:13:32启动](reports/admin-local-host-v3-uac-launch.json)controller37704/600秒/SourceCatalog/100级/smoke。实际hallready/房间/HUD/人物日志/UDP/NetMode与结束清理均待runtime，不将已启动当功能成功，勿另起GUI。
+**当前无活动游戏，v3本轮失败/清理闭环**（[简报](reports/local-host-v3-runtime-summary.json)）：同Map540/mode260/sub4097于21:14:49真实start，40%加载；21:17:52 423d/59 a213同v2失败body（smoke127.0.0.1:65008/ReqCmda11a/FailReason0），7777于15:52/17:22阳性、18:22释放、19:15回房。无可玩HUD/地图完成/NetMode/双端；10Warn前缀及abslog未观测，**不等于所选函数未执行**。367.601s/334样本held exit/归属明确/无错，独立进程TCP/UDP全空、原save/原包未变。最小guard适配没解决加载；下一先审阅authenticated ZONE numeric诊断的no-store路径以观测真实初始化，证明不落库后才候选/独立review，不泛guard/不自行GUI。
 
 **最新原包同图对照成功且已清理，无活动实例**（[简报](reports/original-room-control-runtime-summary.json)）：只把workspace物理overlay UTGame从v2换私有原包hash3cb…748b，同账号/Map540/mode260/sub4097/sourcecatalog。20:51:02 room1→20:51:05同smokeStart AD43/65008，20:52:48真实普通PVE场景/人物HUD/任务“穿过下水道区域”/HP及计时28:42，20:54:36计时26:55；无7777、仅9989/动态UDP。319.788s授权精确提前停、288样本/独立进程TCP/UDP全空、原save/原包未变，未验伤害/共享AI/双端。原包可进与v2加载失败形成同图区分，回归收窄到候选listen路径，确切初始化原因未证。core/runtime会诊下一合并**最小host-only初始化适配+诊断**，尚未候选完成/功能未修，避免为纯诊断再多占用户一轮；不泛改guard/不UI bypass。
 

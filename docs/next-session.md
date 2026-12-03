@@ -2,7 +2,9 @@
 
 更新：2026-12-03（Asia/Shanghai）。Project ID `nz2026-multiplayer`，代号 `COOP26`；工作目录 `D:\work\nz2026-multiplayer`，文档 `<projectId>/docs`。先读此页与根 [AGENTS.md](../AGENTS.md)，无需回看全部聊天。
 
-**当前实际活动：v3已21:13:32启动controller37704，600秒Ordinary/SourceCatalog/100级/smoke。** [部署](../reports/local-host-v3-deployment.json)物理overlay hash28b0…5262c4/原包hash不变，[启动](../reports/admin-local-host-v3-uac-launch.json)只证本次运行已起；实际hallready/房间/map540/HUD/人物日志/UDP/NetMode及最终清理待runtime。勿另起GUI/UAC、不热改、不提前标host功能成功。
+**当前无活动游戏：v3失败/清理已闭环，实际初始化仍不可见。** [最终简报](../reports/local-host-v3-runtime-summary.json)、[原报告](../reports/admin-ordinary-20261203-211333-335.json)、[精确stop](../reports/owned-stop-admin-ordinary-20261203-211333-335.json)：controller37704/entry44676/TGame43264，Map540/mode260/sub4097于21:14:49真实start，约40%加载未完成/无可玩HUD。21:17:52统计423d、21:17:59失败a213（与v2 body相同127.0.0.1:65008/ReqCmda11a/FailReason0）；ownedUDP7777仅21:15:52/21:17:22阳性，21:18:22释放，21:19:15回房，target55108全334样本0。
+
+10处选定Warn前缀和native abslog未观测，**不能据此认定函数未执行**；实际初始化步骤未观察到。367.601s授权held提前停，游戏exit/归属明确/cleanup0，独立进程/TCP/UDP全空，原save/原包hash未变。v3窄host guard适配没有解决同图加载；下一先审阅authenticated ZONE numeric no-store诊断路径，让初始化实际阶段可观测，先证不落库/精简字段/独立review再讨论候选，不继续泛guard或重复参数。新GUI先向root/runtime取调度。
 
 **最新原包同Map540普通房间对照已成功进图并清理，无活动实例。** [最终简报](../reports/original-room-control-runtime-summary.json)、[原报告](../reports/admin-ordinary-20261203-204953-200.json)、[精确stop](../reports/owned-stop-admin-ordinary-20261203-204953-200.json)：controller41176/entry43588/TGame43512。仅workspace物理overlay UTGame从v2换私有原包hash3cb…748b，[准备](../reports/original-room-control-preparation.json)和[启动](../reports/admin-original-room-control-uac-launch.json)确认同账号/等级对照/DB/sourcecatalog/Map540 mode260 sub4097，其余不变，原包/原save未动。
 
@@ -95,7 +97,7 @@ host已抽出 [entry-ownership.ps1](../host/entry-ownership.ps1)，九项[组件
 
 ## 下一验收顺序与常见误判
 
-1. v3组件/动态UI阻断已解除，runtime已获600秒同图测试授权。先收实际launch/hallready/精确pid，再记录房间/map540/start、主机人物/HUD/任务时钟、OnlineDS/PC/GRI日志、所有ownedUDP/NetMode（可观测才写）及持续性；不凭warn/占口抢成功。结束后精确退出/独立残留/原save原包核验，回滚保留；非smoke Count1/DSKey共享绑定仍后续窄任务，未到双端完成。
+1. v3运行失败与清理已完整：下一先收authenticated ZONE numeric诊断方案的真实不落库控制流、可观测初始化标记/精简字段与独立review，不能把Warn不可见当函数未执行或继续扩大guard。原包同图可玩、v2/v3失败的对照均保留；候选/测试计划稳定后由root/runtime调度，非smoke Count1/DSKey绑定仍后续，不跳到双端完成。
 2. 真实房间链路：两个不同身份create/join/ready/start，双方收到同一DS endpoint，再完成真实UE3连接。[核心接口与限制](../core/README.md)、[房间TDR静态表](../core/reports/room-tdr.json)可用；`memory_bytes`不是wire偏移，认证/加密封包不能假定已恢复。
 3. 两端共同观察玩家、敌人、伤害/生命、死亡/复活、波次/目标、结算，随后跨LAN/Radmin再测。验收逐项在[矩阵](validation.md)记录，最后再扩PVE/PVP与人数。
 

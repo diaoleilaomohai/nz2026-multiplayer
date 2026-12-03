@@ -1,0 +1,79 @@
+{
+  "Project": "COOP26",
+  "At": "2026-12-03T21:20:25.4522093+08:00",
+  "Level": "Real local-host-v3 authenticated room start; load not completed",
+  "Run": "admin-ordinary-20261203-211333-335",
+  "RawReport": "D:\\work\\nz2026-multiplayer\\reports\\admin-ordinary-20261203-211333-335.json",
+  "OwnedGame": {
+    "process_handle_held": true,
+    "pid": 43264,
+    "image_path_visible": true,
+    "parent_pid": 44676,
+    "mapping_verified": true,
+    "created": "2026-12-03T21:13:34.361391+08:00",
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe"
+  },
+  "Candidate": "local-host-v3",
+  "CandidateSha256": "28B0BF4647048C7237EDDF43D983EFEC5973626729CC69DB4406B6300F5262C4",
+  "SourceCatalogReadOnly": true,
+  "MatureLevel": 100,
+  "Room": {
+    "advertised_smoke_port": 65008,
+    "submode": 4097,
+    "members": 1,
+    "start_at": "2026-12-03T21:14:49+08:00",
+    "package": "AD43-Europe_AD43_PBR_Main",
+    "map": 540,
+    "id": 1,
+    "mode": 260
+  },
+  "Visual": {
+    "LoadingProgressApproximate": 0.4,
+    "ReturnedRoomAt": "2026-12-03T21:19:15.914+08:00",
+    "LoadingMap": "影溯·大都会",
+    "LoadingAt": [
+      "2026-12-03T21:15:22.000+08:00",
+      "2026-12-03T21:17:37.841+08:00"
+    ],
+    "PlayableHudVerified": false
+  },
+  "ClientFailure": {
+    "FailureAt": "2026-12-03T21:17:59+08:00",
+    "StatisticsAt": "2026-12-03T21:17:52+08:00",
+    "CoreDecodedDSInfo": "127.0.0.1:65008",
+    "BodySameAsV2": true,
+    "ReqCmd": "0xa11a",
+    "StatisticsCmd": "0x423d",
+    "FailReason": 0,
+    "FailureCmd": "0xa213 C2ZN_ReqStartMatchFail"
+  },
+  "Listener": {
+    "pid": 43264,
+    "absent_again_at": "2026-12-03T21:18:22.9577428+08:00",
+    "first_positive_at": "2026-12-03T21:15:52.7708773+08:00",
+    "target55108_positive_samples": 0,
+    "positive_again_at": "2026-12-03T21:17:22.322+08:00",
+    "port": 7777
+  },
+  "Diagnostics": {
+    "NativeAbslogProduced": false,
+    "SelectedWarnSites": 10,
+    "Limitation": "No selected diagnostic text was observed. This does not prove the selected functions failed to execute.",
+    "VisibleSelectedPrefixes": false
+  },
+  "Conclusion": "The narrow local-host guard additions did not make this same-map room finish loading. Failure notification and transient7777 repeat v2; actual initialization stages remain unobserved.",
+  "Stop": "Authorized early held-game stop after explicit start failure and room return",
+  "Samples": 334,
+  "OwnedGameExited": true,
+  "OwnershipUnresolved": false,
+  "CleanupErrors": [],
+  "ControllerElapsedSeconds": 367.601,
+  "SourceSaveUnchanged": true,
+  "SourcePackageUnchanged": true,
+  "IndependentResidualProcesses": [],
+  "IndependentTcp": [],
+  "IndependentUdp": [],
+  "NativeWorldReady": false,
+  "TwoClientPveVerified": false,
+  "Next": "Review authenticated ZONE numeric diagnostics with proven no-store key path so actual initialization stages become observable; avoid further broad guard changes."
+}
