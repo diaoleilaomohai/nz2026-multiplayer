@@ -1,6 +1,6 @@
 # 证据与模式支持矩阵
 
-更新：2026-12-03（Asia/Shanghai）。**没有经双客户端验证的联机模式。**
+更新：2026-12-04（Asia/Shanghai）。**没有经双客户端验证的联机模式。**
 
 ## 证据级别
 
@@ -91,6 +91,7 @@
 | E74 | Default__TGGameReplicationInfo完整11tag流6819B至None，offset823/0x1176a22 typedFloat4 MaxSetCharTime180；PostBeginPlay记录起点/<=10重置180。SendCharacterProcessingNotification1215B/1507VM缺臂且unprocessed/elapsed>Max时1sForceReturnRoom并跳过Cache/PreLoad/BeginProcess，ForceReturnRoom935B为加载错误回房；SkipAllProcessing仅菜单 | [完整静态证据](../core/reports/character-processing-watchdog-static.json) | 实际serialized默认/控制流，强于此前未证native180猜测，但实际GRI subclass/本轮命中未正控。RestartPlayer等loading完成通知才续spawn，viewport仍需first-player/Pawn，不靠晚人物标记验收；下一仅fallback许可，不动watchdog/cache门槛/菜单shortcut |
 | E75 | ARM7c6…6974d57基b18d仅ProcessCharacterCreation一body/1315差字节（借4NOP平移）、storage5069/VM6937/headers/其余function不变；512 NMlocal/1024 demoroute及独立全包expected1024/所有AST坐标-context-jump通过。23:52:53实体overlay7c6/Base180/源包hash不变、runtime0 | [组件](../core/reports/arm-fallback-candidate-verification.json)、[独立review](../reports/arm-fallback-independent-review.json)、[部署](../reports/arm-fallback-deployment.json)、[独立脚本](../host/review-arm-fallback.py) | 仅原缺臂fallback NM0扩NM0/2，保同LocalPRI/demo、两cache/readiness、watchdog及真实DynamicLoadObject/Setter；未GUI/actual reachability或HUD/Pawn/first-player/持续监听/双端结果，非Nonearm不当成功。回滚b18d，strict1owner/observeroff/Base180 |
 | E76 | 23:56:09 ARM NormalRunAs controller26736/600s/SourceCatalog/strict1owner/observeroff/Base180，candidate7c6…6974d57/object-state探针保留 | [启动声明](../reports/admin-arm-fallback-uac-launch.json) | RuntimeVerified=false，只启动记录，不证实际fallback命中/资源/Pawn-firstplayer/世界HUD/监听/清理通过；跟本轮，勿另起GUI或热改，跨日记录用实际时间 |
+| E77 | ARMrun235609-490跨日：12-03 23:57:27start/32 early身份0/mask24；12-04 00:00:27=start180s晚UIN100001/NM2、PlayerID257mask27，30统计183s；00:02:10 owned7777释放，无HUD/任务计时，末帧仅大厅可见/中心遮挡不推具体room | [最终简报](../reports/arm-fallback-runtime-summary.json)、[raw](../reports/admin-ordinary-20261203-235609-490.json)、[精确stop](../reports/owned-stop-admin-ordinary-20261203-235609-490.json)、[postrun](../reports/arm-fallback-postrun.json) | 窄fallback未修，但实际到达/DynamicLoad调用未证，不能判资源加载本身失败；早0/晚257不合并、firstbit类型失败默认0与Initial采写前限制保留。00:03:13heldstop/17finally，428.325s/388samples，48独立进程TCP/观察UDP全0，原pkg/save/Base180不变、overlay7c6；下一最小reach/数据前置门槛会诊，不逐guard盲加 |
 
 组件汇报尚无独立结果文件的条目明确注明来源，不提升为双端实战结论。
 

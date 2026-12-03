@@ -1,6 +1,6 @@
 # 决策记录
 
-更新：2026-12-03（Asia/Shanghai）。
+更新：2026-12-04（Asia/Shanghai）。
 
 | ID | 决策 | 原因与影响 |
 | --- | --- | --- |
@@ -39,6 +39,7 @@
 | D33 | 65008实测阴性后，下一仅隔离连接超时单变量时间诊断 | observer提前start66.269s identity/bound就绪并覆盖358.813s，归属/unknown UDP均0、TCP采样[]，180s人物/183s统计和失败结算仍在；只排除本端点窗口UDP到达，不泛全网或native根因。root选择sandbox InitialConnectTimeout180→15，保包/endpoint/其他值；配置层/单行diff独立review和23:05 apply-restore-apply已通过，23:08 controller31580已启动/实际结果待证。主要对照22:22同observeroff hostUI180秒基线，提前165秒仅支持timer依赖；非修复、不界面bypass，结束恢复180 |
 | D34 | timeout15未移180秒事件后，恢复180并转同PC只读对象状态，不再猜其他timeout | 实测人物仍180秒/统计182秒、7777释放及失败结算，无HUD；356.556秒完整清理，23:14:29 exact回原config180/源hash不变。有效值未知使阴性不排除全部native timer，但不足继续轮改。root调core设计PBP guard或PostLogin与晚RealComplete两时点最小bitmask/同PC身份，复用no-store模板/严格null-context-length，不新增guard/强写/造玩家；runtime限具体TG watchdog/MaxLoadingTime线索，当前仅方案/未candidate/未新GUI |
 | D35 | 晚LocalPlayer存在而Pawn位0后，先只读追Pawn/RestartPlayer/first-player现有生命周期 | object-state实测早ID0=24不能关联晚UIN100001/ID257=27，晚Player/LocalPlayer/PRI/GRI存在、Pawn位0，180s人物/183s统计后仍回大厅无HUD。first位0也可cast失败，Initial0在原true前预期，不据位值定根因。352.36s完整清理，原Base180/hash不变；下一core/runtime有界查现有调用/PVE spawn/NetMode guards，不CreatePlayer/SpawnPlayActor造新PC或强写Pawn/GRI，未新候选/未GUI |
+| D36 | 窄arm fallback未改变失败后，先前置数据/缓存可达性区分，不逐guard盲加 | 实测跨日仍180s人物/183s统计、lateID257mask27无Pawn位、无HUD，428.325s精确清理/原Base180/hash不变。实际fallback/DynamicLoad未标记，不能判加载本身失败；先ProcessCharacterCreation replication/cache/PRI数据到达与最小reach信号，形成有证据修复方案，再完整审阅。保watchdog/本地身份/资源真实加载，不多个guard齐放或让用户无区分空轮，当前只读会诊/未新候选GUI |
 
 ## 当前待验证假设
 

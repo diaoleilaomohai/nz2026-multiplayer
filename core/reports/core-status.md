@@ -293,11 +293,20 @@ all other AST/coordinates, context spans and exact package scope. The runtime
 owner's independent exact-package reconstruction and1024 route cases also pass
 in `../../reports/arm-fallback-independent-review.json`. The stopped physical
 overlay was deployed at23:52:53 with original180 config and unchanged source;
-actual world result is pending. Non-null arms alone will not count as success.
+the real room started at2026-12-03 23:57:27. At2026-12-04 00:00:27, it still
+reported Character/Real UIN100001/NM2 and PID257/mask27, followed by ClientStat
+at00:00:30. The narrow fallback extension did not advance the180-second failure
+or produce a Pawn/playable world. Actual fallback reachability is unobserved;
+an upstream preload/data condition may prevent reaching it. Non-null arms alone
+would not count as success. No further preload-gate expansion is justified
+without a distinguishing observation.
 
-Keys identify InitGame positive control (-229), PBP NetMode (-230), PBP actual
-local-controller state (-239), ServerLoad query failure (-231), ordinary
-CharacterProcessing timer branch (-232), and RealCharacterProcessing (-233).
+Current keys identify InitGame positive control (-229, item map540), PBP
+NetMode (-230), ServerLoad query failure (-231), ordinary CharacterProcessing
+timer branch (-232), and RealCharacterProcessing (-233); all four PC stage
+items are parsed TGPRI.Uin. Key-239 now carries the seven-bit object-state mask
+with PRI.PlayerID as item; its earlier local-controller boolean schema is
+historical and must not be used to decode current candidates.
 The challenge GRI path uses a separate existing five-second timer and does not
 emit -232. Absent stage signals require interpreting the positive control and
 helper validity; they must not be equated with absent game code.

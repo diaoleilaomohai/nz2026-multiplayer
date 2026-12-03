@@ -1,6 +1,6 @@
 # COOP26 项目持久记忆
 
-作用范围：`D:\work\nz2026-multiplayer` 及子目录。此文件是项目级共享记忆；用户授权的全局开发偏好另存本机用户配置目录，不随仓库发布。会话日期与文档日期采用 Asia/Shanghai；当前阶段日期为 **2026-12-03**。
+作用范围：`D:\work\nz2026-multiplayer` 及子目录。此文件是项目级共享记忆；用户授权的全局开发偏好另存本机用户配置目录，不随仓库发布。会话日期与文档日期采用 Asia/Shanghai；当前阶段日期为 **2026-12-04**。
 
 Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持独立目录/仓库/产物，文档在 `nz2026-multiplayer/docs`，无需移动现有目录。全局用户记忆另由文档 agent 按用户授权维护，只存本机，不提交仓库。
 
@@ -48,9 +48,11 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 ## 当前继续工作入口
 
-**上轮object-state实测/清理完整，仍无可玩PVE。** [简报](reports/object-state-runtime-summary.json)/[raw](reports/admin-ordinary-20261203-232924-977.json)/[stop](reports/owned-stop-admin-ordinary-20261203-232924-977.json)：27208→entry42432→held game45704，23:30:37 Map540 start；42早NM2/itemUIN0、maskPlayerID0=24（PRI/GRI位1），身份0不可关联。23:33:37=180秒晚-232/-233 itemUIN100001/NM2，邻maskPlayerID257=27（Player/LocalPlayer/PRI/GRI位1、Pawn位0）；early0和late257不能硬合并PC。first-player位0也含UTGRI cast失败默认false，不单独认实际字段false；Initial位0在原true赋值前预期。40统计183秒→7777于23:34:04释放→35:11回大厅/创建房对话框，无第二start/HUD/任务计时。23:35:12heldstop/17finally，352.36秒/319样本，53独立进程TCP/观察UDP全空，原save/包/Base180不变、overlay仍b18d。
+**最新ARM跨日实测仍失败，完整清理/原hash不变，无活动实例。** [简报](reports/arm-fallback-runtime-summary.json)/[raw](reports/admin-ordinary-20261203-235609-490.json)/[stop](reports/owned-stop-admin-ordinary-20261203-235609-490.json)/[postrun](reports/arm-fallback-postrun.json)：26736→entry47408→held game44844，12-03 23:57:27 Map540 start，32 early身份0/mask24；12-04 00:00:27=180秒晚UIN100001/NM2、邻PlayerID257/mask27，30统计183秒。00:02:10 owned7777释放，无HUD/任务计时，末帧前台Codex后仅可见大厅，中心遮挡不推具体room。00:03:13heldstop/17finally，428.325秒/388样本，48独立进程TCP/观察UDP全0，sourcepkg/save/Base180原hash不变、overlay7c6。fallback实际到达/调用未观测，不能推动态加载本身失败或已证根因；early0不能和late257合并、first位类型默认false/Initial采写前限制保留。
 
-**ARM候选已双审/部署，23:56已启动、实际结果待证。** [启动](reports/admin-arm-fallback-uac-launch.json)23:56:09/controller26736、600秒/SourceCatalog/strict1owner/observeroff/Base180，RuntimeVerified=false；当前勿另起GUI或热改。 [组件](core/reports/arm-fallback-candidate-verification.json)/[独立review](reports/arm-fallback-independent-review.json)/[23:52:53部署](reports/arm-fallback-deployment.json)：candidate`7c6cac68a70dc5d28cc14eaff59dbd47e49954e8dfd9cb51b8fd30ea06974d57`基b18d只一body/1315字节差（借4NOP平移主因），storage5069/VM6937/headers/其他functions不变。512 NM-local/1024 demo-route及独立全包exactexpected1024/AST-VM-context-jump通过；只原NM0 arm加载fallback扩NM0/2，保sameLocalPRI/demo/两cache-ready/watchdog/DynamicLoadObject/Setter，Base180/源hash不变、无实例，回滚b18d。实际是否到达fallback/资源/Pawn/first-player/HUD/监听仍未验，不把静态许可或非None手臂当成功；只跟本轮实际阶段/对象/HUD/端口/held清理，不另起GUI。
+前一[object-state结果](reports/object-state-runtime-summary.json)也是早0/24不可关联、晚UIN100001/ID257=27，180/183秒后回大厅，无HUD，352.36秒/319样本完整清理。
+
+**下一先前置replication/cache/PRI数据与ARM可达性只读会诊，未新候选/GUI。** 不逐个guard盲加让用户空轮；需要最小reach信号与有证据的修复方案，再做完整审阅。7c6窄fallback已实测未解，保sameLocalPRI/demo/两cache-ready/watchdog/真DynamicLoad/Setter的[组件](core/reports/arm-fallback-candidate-verification.json)/[独立review](reports/arm-fallback-independent-review.json)只证明候选结构/语义，不证明本轮执行到达。
 
 [GRI watchdog实际证据](core/reports/character-processing-watchdog-static.json)完整11tags/6819B证MaxSetCharTime typedFloat180；缺臂/unprocessed elapsed>Max时设1秒ForceReturnRoom并跳过Cache/PreLoad/BeginProcess。与180/183相符但实际GRI类型/本轮命中未正控，不写已确证根因；不改watchdog/菜单SkipAllProcessing/强资源LoadingRestart或造PC。
 
@@ -70,7 +72,7 @@ runtime[独立arm静态](reports/first-person-arm-fallback-static.json)已核3�
 
 当前物理overlay为arm-fallback-v1，SHA`7c6cac68a70dc5d28cc14eaff59dbd47e49954e8dfd9cb51b8fd30ea06974d57`，回滚为object-state b18d…59e17；只停机替换。SourceCatalog只server只读原Client资产，entry/DB/config/log仍workspace，Ordinary/smoke=true禁native allocator；ROLE/ZONE/GM55105/55106/55180，广告65008不是真实DS，临时7777不是ready。实际图AD43/Map540；首候选AD34/Map457不能混用。账号COOP26_baseline/UIN100001，原个人save不动；非smoke成员/endpoint/token仍待解，不能关smoke就称多人。
 
-Git最新已push并SSH精确复核为`3b55536d3e8fdedc27576cf3fd9e989744a9d332`（GRI typed180 watchdog/独立arm静态，6files/107621B）。`1533a86`为object-state实际结果/清理，`07a2c00`为timeout阴性/恢复180；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
+Git最新已SSH push并通过只读HTTPS远端引用精确复核为`23b560be573b8cb82c78f19c75c885310a077f4e`（ARM源码/双审/部署/启动，14files/168270B；本次SSH读回两次网络超时，配置未改）。`3b55536`为watchdog/arm静态，`1533a86`为对象状态实测/清理；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
 
 ## 运行与记录规则
 

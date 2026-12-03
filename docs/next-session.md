@@ -1,10 +1,12 @@
 # 接力入口：COOP26
 
-更新：2026-12-03（Asia/Shanghai）。Project ID `nz2026-multiplayer`，代号 `COOP26`，独立仓库 `D:\work\nz2026-multiplayer`。先读本页和根 [AGENTS.md](../AGENTS.md)，历史完整事实/失败与更正在 [证据矩阵](validation.md)、[看板](taskboard.md)、[决策](decisions.md)，无需回看聊天。
+更新：2026-12-04（Asia/Shanghai）。Project ID `nz2026-multiplayer`，代号 `COOP26`，独立仓库 `D:\work\nz2026-multiplayer`。先读本页和根 [AGENTS.md](../AGENTS.md)，历史完整事实/失败与更正在 [证据矩阵](validation.md)、[看板](taskboard.md)、[决策](decisions.md)，无需回看聊天。
 
 ## 当前结论与下一动作
 
-**上轮object-state实测闭环，仍无PVE。** [简报](../reports/object-state-runtime-summary.json)/[raw](../reports/admin-ordinary-20261203-232924-977.json)/[stop](../reports/owned-stop-admin-ordinary-20261203-232924-977.json)：27208→entry42432→held game45704，23:30:37 start，42早NM2/itemUIN0、maskPlayerID0=24（PRI/GRI位1）；23:33:37=180秒晚-232/-233 itemUIN100001/NM2、邻maskPlayerID257=27（Player/LocalPlayer/PRI/GRI位1，Pawn位0）。早身份0不能和晚257合并成同PC变化；bit5=0含UTGRI cast失败/None默认false，不能仅凭WorldGRI位1就断言实际bFindFirstPlayer=false；bit6=0在原true赋值前预期。40统计183秒、7777于23:34:04释放，35:11回大厅/建房对话框，无第二start/HUD/任务计时。23:35:12heldstop/17finally，352.36秒/319样本，23:35:53独立进程/TCP/观察UDP全0，原save/包/Base180未变，overlay仍b18d。
+**最新ARM跨日实验仍180秒/无PVE，完整清理，无活动实例。** [简报](../reports/arm-fallback-runtime-summary.json)/[raw](../reports/admin-ordinary-20261203-235609-490.json)/[stop](../reports/owned-stop-admin-ordinary-20261203-235609-490.json)/[postrun](../reports/arm-fallback-postrun.json)：26736→entry47408→held game44844，2026-12-03 23:57:27 start，32 early身份0/mask24；2026-12-04 00:00:27=start180秒晚UIN100001/NM2、maskPlayerID257=27，30统计183秒；00:02:10 owned7777释放，无HUD/任务计时。末帧前台Codex后仅见大厅，中心遮挡不推具体room。00:03:13heldstop/17finally，428.325秒/388样本，00:03:48独立进程TCP/观察UDP全0，sourcepkg/save/Base180原hash不变、overlay7c6。实际fallback reach/DynamicLoad调用未证，不能判资源加载本身失败；early0不与late257合并，bit5零含cast失败/bit6在原true写前限制保留。
+
+前一[object-state结果](../reports/object-state-runtime-summary.json)同样early0/24不可关联、lateUIN100001/ID257=27、180/183秒后回大厅无HUD，352.36秒/319样本完整清理。
 
 **上轮timeout15实验仍180秒/无PVE，已恢复180且独立全清。** [简报](../reports/timeout-probe-runtime-summary.json)/[raw](../reports/admin-ordinary-20261203-230813-031.json)/[stop](../reports/owned-stop-admin-ordinary-20261203-230813-031.json)/[postrun恢复](../reports/timeout-probe-postrun-restore.json)：31580→entry32436→held game46644，23:09:32 Map540 start→23:12:32人物232/233均2（180秒）→34统计423d（182秒）；7777于23:13:09已释放，23:14:02仅失败结算/未通关，无HUD/任务计时。同observeroff的22:22 hostUI基线人物也是180秒，实际偏移0而非预期-165；所选配置未提供时序控制证据，in-process值未直读使阴性仍可能是配置未生效或其他timer，不能排除全部native等待。23:14:04heldstop，356.556秒/324样本，23:14:29独立进程/TCP/观察UDP全0、workspace exact回原180 SHA39a359…e4750a7，overlay0baba/原config/包/savehash不变。15不保留默认，不继续轮猜其他timeout。
 
@@ -16,7 +18,7 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 [原包同图普通房间对照](../reports/original-room-control-runtime-summary.json)真正进入Map540/Mode260/Sub4097普通PVE世界/HUD/下水道任务，计时28:42→26:55，非练习；319.788s精确清理/独立无残留/原save原包不变。listen v2/v3仍加载失败（矩阵E41/E46），目录WalkDir不follow junction造成的旧falsemissing已更正（E40）；不可再当素材缺失。尚无原生DS、双客户端同局、共享AI/伤害/死亡/进度成功。
 
-1. **ARM候选已双审/部署，23:56已启动声明，实际结果待证。** [启动](../reports/admin-arm-fallback-uac-launch.json)为23:56:09/controller26736、600秒/SourceCatalog/strict1owner/observeroff/Base180，RuntimeVerified=false。 [组件](../core/reports/arm-fallback-candidate-verification.json)/[独立review](../reports/arm-fallback-independent-review.json)/[部署](../reports/arm-fallback-deployment.json)同candidate`7c6cac68a70dc5d28cc14eaff59dbd47e49954e8dfd9cb51b8fd30ea06974d57`，基b18d仅ProcessCharacterCreation一body/1315差字节（借4NOP平移主因）、storage5069/VM6937/headers及其他functions不变。512 NM-local/1024 demo-route和独立全包expected1024/AST-context-jump通过，仅原缺臂同步fallback NM0扩NM0/2，保sameLocalPRI/demo/两cache-ready/watchdog/真实DynamicLoadObject和setter。23:52:53实体overlay7c6/Base180/源pkg不变、runtime0，回滚b18d；本轮sameMap540/strict1owner/observeroff，勿另起GUI/热改，真实HUD/人物/Pawn-firstplayer/端口/held清理待证，不把资源非None当PVE完成。
+1. **下一只读会诊ProcessCharacterCreation前置replication/cache门槛、PRI数据及ARM可达性，未新候选/GUI。** 不逐个guard盲加让用户空轮；先用最小reach信号区分到达/缓存/资源路径，形成有证据的窄修复方案再完整review。7c6只扩缺臂NM0→0/2，保sameLocalPRI/demo/两cache-ready/watchdog/真实DynamicLoadObject与setter，实测未解但reach未证，不能同时扩多个门槛或强资源/Loading/Restart/造PC。用户目前无需操作。
 2. runtime已完成[269顶层copied配置有界搜索](../reports/loading-watchdog-config-static.json)，只有TGNet5000/无关武器load2，未找到native180因果证据；后续仅具体TG watchdog/MaxLoadingTime/native函数名线索，不为180扫全世界。保留[配置层](../core/reports/timeout-config-layer-static.json)及[独立review](../reports/timeout-probe-independent-review.json)中的effective配置未知限制；65008阴性也不支持盲改endpoint。不上调/关闭timeout、不压ping或伪握手/ready。
 3. 每个稳定实测节点由docs形成最小allowlist并正常commit/push/SSH复核，不等下一候选；root只指挥。只有主机真正进图/持续监听/NetMode有证据后，才恢复真实成员/endpoint/token并做双端，不能关smoke即称多人。
 
@@ -28,7 +30,7 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 ## 当前物理状态与回滚
 
-- 运行壳：sandbox/host-pve-01。实体overlay当前 **arm-fallback-v1**，hash`7c6cac68a70dc5d28cc14eaff59dbd47e49954e8dfd9cb51b8fd30ea06974d57`；23:52:53停机部署/runtime0，23:56:09已启动，当前勿替换。回滚sandbox/object-state-probes-v1/UTGame.object-state.u为b18d…59e17；替换先向runtime核实停机。对象探针仍原新schema，勿和旧-239 localbool混用。
+- 运行壳sandbox/host-pve-01，当前实体overlay **arm-fallback-v1** hash`7c6cac68a70dc5d28cc14eaff59dbd47e49954e8dfd9cb51b8fd30ea06974d57`；12-04 00:03:48独立全清，未新GUI。回滚sandbox/object-state-probes-v1/UTGame.object-state.u为b18d…59e17，只停机操作；object探针仍新schema，勿混旧-239 localbool。原run目录保留12-03启动戳，结束事件按12-04真实记录。
 - workspace `Client/Engine/Config/BaseEngine.ini` 已由[postrun恢复](../reports/timeout-probe-postrun-restore.json)exact回原180，SHA`39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7`；15候选/原backup/manifest仅sandbox/timeout-probe-v1私存，不入Git，不要为查状态重新apply。23:05[预检restore](../reports/timeout-probe-restore.json)保留原记录，23:14最终恢复另文件，不能混用。
 - 原包hash `3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b`，位于原安装 `E:\夸克\NZ2026\本体\NZ26`；从未用实验覆盖原包/个人save。工作区`CookedPC`指向物理overlay，原源junction保留`CookedPC.source-link`，其他素材仍只读联接。
 - [overlay脚本](../host/prepare-cooked-overlay.ps1)仅停机操作精确workspace junction，Restore只移junction本身，禁止递归删除/写穿资源。Prepare默认v2是历史入口；当前ARM以[专门部署](../reports/arm-fallback-deployment.json)为准，勿为查状态重跑Prepare。
@@ -66,7 +68,7 @@ C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pws
 
 ## Git与可执行接力
 
-用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已push并SSH精确复核为`3b55536d3e8fdedc27576cf3fd9e989744a9d332`（GRI typed180 watchdog/独立arm静态，6files/107621B），`1533a86`为object-state实际结果/清理，`07a2c00`为timeout阴性/恢复180；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
+用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已SSH push并经只读HTTPS远端引用精确复核为`23b560be573b8cb82c78f19c75c885310a077f4e`（ARM源码/双审/部署/启动，14files/168270B；本次SSH读回两次网络超时/未改配置），`3b55536`为watchdog/arm静态，`1533a86`为对象状态实测/清理；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
 
 仅纳明确allowlist源码/文档/精简证据；不纳sandbox、原包/115MB候选/回滚、DB/save、deps/wheel、54MB解包、截图/完整日志/个人全局AGENTS。ignore已核查不替代实际暂存/敏感/大小审查。不要为每个文字改动单独commit，按实质节点提交。[工程规则](development.md)。
 

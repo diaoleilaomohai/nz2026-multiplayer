@@ -1,0 +1,182 @@
+{
+  "Project": "COOP26",
+  "AtUtc": "2026-12-03T16:04:56.432474+00:00",
+  "Level": "Real one-owner arm DynamicLoadObject fallback experiment; unchanged180s failure and no playable PVE",
+  "Run": "admin-ordinary-20261203-235609-490",
+  "StartedLocal": "2026-12-03T23:56:09+08:00",
+  "FinishedLocal": "2026-12-04T00:03:18+08:00",
+  "ControllerPid": 26736,
+  "EntryPid": 47408,
+  "Game": {
+    "created": "2026-12-03T23:56:10.7037990+08:00",
+    "mapping_verified": true,
+    "parent_pid": 47408,
+    "pid": 44844,
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "process_handle_held": true,
+    "image_path_visible": true
+  },
+  "WindowId": 2102636,
+  "CandidateSha256": "7c6cac68a70dc5d28cc14eaff59dbd47e49954e8dfd9cb51b8fd30ea06974d57",
+  "SingleFunctionalDelta": "Only existing ProcessCharacterCreation NM0/localPRI missing-arm DynamicLoadObject permission includesNM2; all other processing/cache/watchdog paths unchanged",
+  "BaseInitialConnectTimeout": 180,
+  "ObserverEnabled": false,
+  "SingleOwnerScope": {
+    "experimentalSingleOwnerUi": true,
+    "authenticated_uins": [
+      "100001"
+    ],
+    "start_count": 1,
+    "single_member_smoke_owner_verified": true,
+    "checked_utc": "2026-12-03T16:03:16.3784717Z"
+  },
+  "Room": {
+    "CreatedLocal": "2026-12-03T23:57:21+08:00",
+    "StartLocal": "2026-12-03T23:57:27+08:00",
+    "Map": 540,
+    "Mode": 260,
+    "SubMode": 4097,
+    "OwnerUin": 100001,
+    "Members": 1
+  },
+  "ProbeObservations": [
+    {
+      "local_time": "2026/12/03 23:57:32+08:00",
+      "uin": 100001,
+      "item": 540,
+      "key": -220,
+      "value": -1
+    },
+    {
+      "local_time": "2026/12/03 23:57:32+08:00",
+      "uin": 100001,
+      "item": 540,
+      "key": -229,
+      "value": 260
+    },
+    {
+      "local_time": "2026/12/03 23:57:32+08:00",
+      "uin": 100001,
+      "item": 540,
+      "key": -222,
+      "value": 4097
+    },
+    {
+      "local_time": "2026/12/03 23:57:32+08:00",
+      "uin": 100001,
+      "item": 0,
+      "key": -230,
+      "value": 2
+    },
+    {
+      "local_time": "2026/12/03 23:57:32+08:00",
+      "uin": 100001,
+      "item": 0,
+      "key": -239,
+      "value": 24
+    },
+    {
+      "local_time": "2026/12/04 00:00:27+08:00",
+      "uin": 100001,
+      "item": 100001,
+      "key": -232,
+      "value": 2
+    },
+    {
+      "local_time": "2026/12/04 00:00:27+08:00",
+      "uin": 100001,
+      "item": 100001,
+      "key": -233,
+      "value": 2
+    },
+    {
+      "local_time": "2026/12/04 00:00:27+08:00",
+      "uin": 100001,
+      "item": 257,
+      "key": -239,
+      "value": 27
+    }
+  ],
+  "DecodedStateMasks": [
+    {
+      "local_time": "2026/12/03 23:57:32+08:00",
+      "PRIPlayerID": 0,
+      "mask": 24,
+      "bits": {
+        "Player": false,
+        "LocalPlayerCast": false,
+        "Pawn": false,
+        "PRI": true,
+        "WorldGRI": true,
+        "FirstPlayerFoundOrFalseOnCastFailure": false,
+        "InitialBeforeOriginalTrueWrite": false
+      }
+    },
+    {
+      "local_time": "2026/12/04 00:00:27+08:00",
+      "PRIPlayerID": 257,
+      "mask": 27,
+      "bits": {
+        "Player": true,
+        "LocalPlayerCast": true,
+        "Pawn": false,
+        "PRI": true,
+        "WorldGRI": true,
+        "FirstPlayerFoundOrFalseOnCastFailure": false,
+        "InitialBeforeOriginalTrueWrite": false
+      }
+    }
+  ],
+  "Protocol": [
+    {
+      "local_time": "2026/12/04 00:00:30+08:00",
+      "command": "0x423d",
+      "body_len": 92,
+      "body_sha256": "25b493afbb549b65d63208464ae6bb716ceb38b4934982f0d2274df681331ac4"
+    }
+  ],
+  "Outcome": {
+    "LateCallbacksLocal": "2026-12-04T00:00:27+08:00",
+    "LateCallbackSecondsAfterStart": 180,
+    "ClientMatchStatLocal": "2026-12-04T00:00:30+08:00",
+    "ClientMatchStatSecondsAfterStart": 183,
+    "Owned7777SeenLocal": "2026-12-03T23:59:52+08:00",
+    "Owned7777AbsentLocal": "2026-12-04T00:02:10+08:00",
+    "EndFrame": "Lobby visible behind foreground Codex; central room UI occluded so no precise room-state claim",
+    "ScreenshotPrivate": "arm-fallback-end-state.png",
+    "A213Observed": false,
+    "PlayableHudObserved": false,
+    "GameplayTimerAdvanceObserved": false
+  },
+  "SampleCount": 388,
+  "Target55108Samples": 0,
+  "Stop": {
+    "LocalTime": "2026-12-04T00:03:13+08:00",
+    "ExactHeldControlled": true,
+    "ControllerElapsedSeconds": 428.325,
+    "GameExited": true,
+    "EntryExited": true,
+    "Errors": [],
+    "OwnershipUnresolved": false
+  },
+  "PostRun": {
+    "At": "2026-12-04T00:03:48.4663224+08:00",
+    "Run": "admin-ordinary-20261203-235609-490",
+    "RuntimeProcesses": [],
+    "Udp7777_55108_55181_65008": 0,
+    "Tcp55105_55106_55180": 0,
+    "WorkspaceBase180Sha256": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+    "OverlaySha256": "7C6CAC68A70DC5D28CC14EAFF59DBD47E49954E8DFD9CB51B8FD30EA06974D57",
+    "OriginalPackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+    "OriginalSaveSha256": "DD125005BBAE5F124ACFE8BEA5EC5172AC5CA50036F8618A72C4A4521D17ADED"
+  },
+  "Interpretation": [
+    "The narrow fallback permission change did not alter early mask24/zero identities or late Uin100001/PlayerID257 mask27,180s callbacks,183s stats or listener release.",
+    "No actual trace establishes that the missing-arm fallback was reached or DynamicLoadObject executed. This negative runtime result cannot establish that arm-resource loading itself is ineffective.",
+    "The late identified local player still lacks a Pawn in this diagnostic. Firstplayer mask bitfalse also covers UTGRI cast failure, and Initial bit is sampled before the existing true write.",
+    "Earlier cache/replication readiness gates and character-data/asset processing remain possible preceding blockers. Their actual state must be observed or independently justified before changing them.",
+    "No ready/loading state was fabricated, watchdog relaxed, source install modified or second member added. The candidate remains a strictly one-owner experiment, not multiplayer completion."
+  ],
+  "Next": "Trace the actual character processing/cache gate before the arm fallback and the script180 MaxSetCharTime watchdog, preserving timeout and identity checks. Do not broaden several readiness gates together.",
+  "TwoClientPveVerified": false
+}
