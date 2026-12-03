@@ -4,7 +4,7 @@
 
 ## 当前结论与下一动作
 
-**当前object-state诊断已启动声明，实际对象/阶段/清理待证。** [启动](../reports/admin-object-state-uac-launch.json)为23:29:24/controller27208、600秒/SourceCatalog/strict1owner/observeroff/Base180、b18d…59e17，`RuntimeVerified=false`。当前不得另起GUI/热改/替换；先向runtime取实际run/held身份，再按新schema核两时点，不混旧-239或零身份。
+**最新object-state实测闭环，仍无PVE；当前独立无残留。** [简报](../reports/object-state-runtime-summary.json)/[raw](../reports/admin-ordinary-20261203-232924-977.json)/[stop](../reports/owned-stop-admin-ordinary-20261203-232924-977.json)：27208→entry42432→held game45704，23:30:37 start，42早NM2/itemUIN0、maskPlayerID0=24（PRI/GRI位1）；23:33:37=180秒晚-232/-233 itemUIN100001/NM2、邻maskPlayerID257=27（Player/LocalPlayer/PRI/GRI位1，Pawn位0）。早身份0不能和晚257合并成同PC变化；bit5=0含UTGRI cast失败/None默认false，不能仅凭WorldGRI位1就断言实际bFindFirstPlayer=false；bit6=0在原true赋值前预期。40统计183秒、7777于23:34:04释放，35:11回大厅/建房对话框，无第二start/HUD/任务计时。23:35:12heldstop/17finally，352.36秒/319样本，23:35:53独立进程/TCP/观察UDP全0，原save/包/Base180未变，overlay仍b18d。
 
 **上轮timeout15实验仍180秒/无PVE，已恢复180且独立全清。** [简报](../reports/timeout-probe-runtime-summary.json)/[raw](../reports/admin-ordinary-20261203-230813-031.json)/[stop](../reports/owned-stop-admin-ordinary-20261203-230813-031.json)/[postrun恢复](../reports/timeout-probe-postrun-restore.json)：31580→entry32436→held game46644，23:09:32 Map540 start→23:12:32人物232/233均2（180秒）→34统计423d（182秒）；7777于23:13:09已释放，23:14:02仅失败结算/未通关，无HUD/任务计时。同observeroff的22:22 hostUI基线人物也是180秒，实际偏移0而非预期-165；所选配置未提供时序控制证据，in-process值未直读使阴性仍可能是配置未生效或其他timer，不能排除全部native等待。23:14:04heldstop，356.556秒/324样本，23:14:29独立进程/TCP/观察UDP全0、workspace exact回原180 SHA39a359…e4750a7，overlay0baba/原config/包/savehash不变。15不保留默认，不继续轮猜其他timeout。
 
@@ -16,15 +16,17 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 [原包同图普通房间对照](../reports/original-room-control-runtime-summary.json)真正进入Map540/Mode260/Sub4097普通PVE世界/HUD/下水道任务，计时28:42→26:55，非练习；319.788s精确清理/独立无残留/原save原包不变。listen v2/v3仍加载失败（矩阵E41/E46），目录WalkDir不follow junction造成的旧falsemissing已更正（E40）；不可再当素材缺失。尚无原生DS、双客户端同局、共享AI/伤害/死亡/进度成功。
 
-1. **只读对象状态候选双审/停机部署已完成，本轮已启动声明**：[组件](../core/reports/object-state-diagnostics-verification.json)/[独立review](../reports/object-state-independent-review.json)/[部署](../reports/object-state-deployment.json)同candidate`b18d0d6b85cffc3d04aa8fd1a577094daee9ae5f272f3a710c718938bcb59e17`，基于0baba仅3scripts/238B、768 null-state/12288 NM身份cases+131独立cases，typedcontext/native原点/全mask通过。23:27:49停机实体overlay已b18d/原config180/原source包不变，当时无实例；23:29启动后只跟本轮，不另起GUI。新`-239`为7bitmask，bit0..6分别Player/LocalPlayer/Pawn/PRI/GRI/bFindFirstPlayer/bInitialComplete；bit5cast/None默认false须配bit4读，late在原InitialComplete=true前所以bit6false本身不算失败。mask item为PRI.PlayerID，NMstage item为PC.TGPRI.Uin（缺/不可解析0），InitGame正控仍map540，勿拿旧localbool/mapitem直接比较。PBP入口stage→guard邻mask、晚-233→紧邻mask用UIN/PlayerID+same-self调用作限定关联；身份0/冲突不能合并PC，也不是native对象地址唯一性证明。保strict1owner/observeroff/原180，无新增guard/强写/造LocalPlayer，真实标记/HUD/端口/清理待证。
+1. **下一只读聚焦GRI角色处理watchdog/FirstPersonArmMesh，未新candidate/未GUI。** core已汇报完整`TGGameReplicationInfo.SendCharacterProcessingNotification`1215B/VM1507：localPC.PRI存在但FirstPersonArmMeshNone时等待角色，未processed且RealTime-PostBeginSetCharTime>MaxSetCharTime会设1秒ForceReturnRoom，并跳过CacheCharacterItemData/AsyncPreLoad/BeginProcess。core查MaxSetCharTime默认是否180及原Standalone/NM0差异，runtime追FirstPersonArmMesh赋值/NetMode条件；本轮实际命中未确证，不能写根因。晚LocalPlayer已存在，不CreatePlayer/SpawnPlayActor造新PC，不强Restart/强写Pawn或GRI，不盲增timeout/清UI；先取实际调用/身份/null证据再找最小单机角色处理适配点，用户目前无需操作。
 2. runtime已完成[269顶层copied配置有界搜索](../reports/loading-watchdog-config-static.json)，只有TGNet5000/无关武器load2，未找到native180因果证据；后续仅具体TG watchdog/MaxLoadingTime/native函数名线索，不为180扫全世界。保留[配置层](../core/reports/timeout-config-layer-static.json)及[独立review](../reports/timeout-probe-independent-review.json)中的effective配置未知限制；65008阴性也不支持盲改endpoint。不上调/关闭timeout、不压ping或伪握手/ready。
 3. 每个稳定实测节点由docs形成最小allowlist并正常commit/push/SSH复核，不等下一候选；root只指挥。只有主机真正进图/持续监听/NetMode有证据后，才恢复真实成员/endpoint/token并做双端，不能关smoke即称多人。
 
 [LocalPlayer接口静态补证](../core/reports/local-player-interface-static.json)：CreatePlayer非exec且会创建额外LocalPlayer，nativeLocal0不足以盲调或强写Pawn/GRI。实际InitInputSystem完整1696B/2312VM可在GRI ready时VM845调用Character，晚人物标记不等ServerLoad query失败；下一只读关联现有对象，当前不改包/decoder/console。
 
+当前包[组件](../core/reports/object-state-diagnostics-verification.json)/[独立review](../reports/object-state-independent-review.json)为b18d基0baba三scripts238B，768/12288+131独立cases。schema：`-239` item=PRI.PlayerID、value七bitmask，bit0..6=Player/LocalPlayer/Pawn/PRI/GRI/first-player/InitialComplete；NMstage item=PC.TGPRI.Uin（缺/不可解析0），正控仍map540。late在Initial=true前，bit6false预期，bit5cast失败默认false；早晚UIN/ID零或冲突不合并，关联非native地址唯一性证明，勿和旧localbool/mapitem混用。
+
 ## 当前物理状态与回滚
 
-- 运行壳：`sandbox/host-pve-01`。实体overlay当前 **object-state-v1**，hash`b18d0d6b85cffc3d04aa8fd1a577094daee9ae5f272f3a710c718938bcb59e17`；23:27:49停机部署，23:29:24诊断启动，当前勿替换。回滚为sandbox/host-ui-candidate-v1/UTGame.host-ui.u的0baba…64627c，替换仍先向runtime核实停机。禁止回退部署旧ac9f/9887探针；新-239/item语义不与旧包混用。
+- 运行壳：`sandbox/host-pve-01`。实体overlay当前 **object-state-v1**，hash`b18d0d6b85cffc3d04aa8fd1a577094daee9ae5f272f3a710c718938bcb59e17`；23:35:53独立全清，尚未调新GUI。回滚为sandbox/host-ui-candidate-v1/UTGame.host-ui.u的0baba…64627c，替换仍先向runtime核实停机。禁止回退部署旧ac9f/9887探针；新-239/item语义不与旧包混用。
 - workspace `Client/Engine/Config/BaseEngine.ini` 已由[postrun恢复](../reports/timeout-probe-postrun-restore.json)exact回原180，SHA`39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7`；15候选/原backup/manifest仅sandbox/timeout-probe-v1私存，不入Git，不要为查状态重新apply。23:05[预检restore](../reports/timeout-probe-restore.json)保留原记录，23:14最终恢复另文件，不能混用。
 - 原包hash `3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b`，位于原安装 `E:\夸克\NZ2026\本体\NZ26`；从未用实验覆盖原包/个人save。工作区`CookedPC`指向物理overlay，原源junction保留`CookedPC.source-link`，其他素材仍只读联接。
 - [overlay脚本](../host/prepare-cooked-overlay.ps1)仅在停机下操作精确工作区junction；Restore只移除junction本身/还原source-link，**禁止递归删除或写穿资源目标**。脚本Prepare默认v2，是历史准备入口，当前object-state以[专门部署记录](../reports/object-state-deployment.json)为准，勿为查状态重跑Prepare。
@@ -62,7 +64,7 @@ C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pws
 
 ## Git与可执行接力
 
-用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已push并SSH精确复核为`07a2c004ba4a3a2f608be23a4f54f4c8358efb38`（timeout真实阴性/完整清理/恢复180，14files/172939B），`16c2692`为timeout准备/启动，`5853c34`为observer真实阴性/完整清理；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
+用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已push并SSH精确复核为`c4a386a9219f16dbea1fb8e1c6a5fb9c3068c833`（object-state源码/双审/部署/启动，14files/168172B），`07a2c00`为timeout阴性/完整清理/恢复180，`5853c34`为observer真实阴性/完整清理；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
 
 仅纳明确allowlist源码/文档/精简证据；不纳sandbox、原包/115MB候选/回滚、DB/save、deps/wheel、54MB解包、截图/完整日志/个人全局AGENTS。ignore已核查不替代实际暂存/敏感/大小审查。不要为每个文字改动单独commit，按实质节点提交。[工程规则](development.md)。
 

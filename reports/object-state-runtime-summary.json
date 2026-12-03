@@ -1,0 +1,191 @@
+{
+  "Project": "COOP26",
+  "AtUtc": "2026-12-03T15:36:39.058994+00:00",
+  "Level": "Real early/late controller object diagnostics; no playable PVE",
+  "Run": "admin-ordinary-20261203-232924-977",
+  "ControllerPid": 27208,
+  "EntryPid": 42432,
+  "Game": {
+    "image_path_visible": true,
+    "pid": 45704,
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "created": "2026-12-03T23:29:26.1120100+08:00",
+    "parent_pid": 42432,
+    "process_handle_held": true,
+    "mapping_verified": true
+  },
+  "WindowId": 658538,
+  "CandidateSha256": "b18d0d6b85cffc3d04aa8fd1a577094daee9ae5f272f3a710c718938bcb59e17",
+  "BaseConfig": {
+    "InitialConnectTimeout": 180,
+    "Sha256": "39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7"
+  },
+  "ObserverEnabled": false,
+  "SingleOwnerScope": {
+    "experimentalSingleOwnerUi": true,
+    "authenticated_uins": [
+      "100001"
+    ],
+    "start_count": 1,
+    "single_member_smoke_owner_verified": true,
+    "checked_utc": "2026-12-03T15:35:15.7879755Z"
+  },
+  "Room": {
+    "Created": "23:30:29",
+    "Start": "23:30:37",
+    "Map": 540,
+    "Mode": 260,
+    "SubMode": 4097,
+    "Members": 1,
+    "OwnerUin": 100001
+  },
+  "ProbeObservations": [
+    {
+      "time": "23:30:42",
+      "uin": 100001,
+      "item": 540,
+      "key": -220,
+      "value": -1
+    },
+    {
+      "time": "23:30:42",
+      "uin": 100001,
+      "item": 540,
+      "key": -229,
+      "value": 260
+    },
+    {
+      "time": "23:30:42",
+      "uin": 100001,
+      "item": 540,
+      "key": -222,
+      "value": 4097
+    },
+    {
+      "time": "23:30:42",
+      "uin": 100001,
+      "item": 0,
+      "key": -230,
+      "value": 2
+    },
+    {
+      "time": "23:30:42",
+      "uin": 100001,
+      "item": 0,
+      "key": -239,
+      "value": 24
+    },
+    {
+      "time": "23:33:37",
+      "uin": 100001,
+      "item": 100001,
+      "key": -232,
+      "value": 2
+    },
+    {
+      "time": "23:33:37",
+      "uin": 100001,
+      "item": 100001,
+      "key": -233,
+      "value": 2
+    },
+    {
+      "time": "23:33:37",
+      "uin": 100001,
+      "item": 257,
+      "key": -239,
+      "value": 27
+    }
+  ],
+  "DecodedStateMasks": [
+    {
+      "time": "23:30:42",
+      "PRIPlayerID": 0,
+      "mask": 24,
+      "bits": {
+        "Player": false,
+        "LocalPlayerCast": false,
+        "Pawn": false,
+        "PRI": true,
+        "WorldGRI": true,
+        "FirstPlayerFound": false,
+        "InitialProcessingComplete": false
+      }
+    },
+    {
+      "time": "23:33:37",
+      "PRIPlayerID": 257,
+      "mask": 27,
+      "bits": {
+        "Player": true,
+        "LocalPlayerCast": true,
+        "Pawn": false,
+        "PRI": true,
+        "WorldGRI": true,
+        "FirstPlayerFound": false,
+        "InitialProcessingComplete": false
+      }
+    }
+  ],
+  "Protocol": [
+    {
+      "time": "23:33:40",
+      "command": "0x423d",
+      "body_len": 92,
+      "body_sha256": "5c27cf648b84073f8f24672cae050c14a2f67142556c3fef805d02db4060d537"
+    }
+  ],
+  "Schema": {
+    "PositiveControl": "InitGame map540/key-229/value260",
+    "NmStages": "item=TGPRI.Uin parsed as int; key230/231/232/233; value actual NetMode",
+    "Mask": "item=PRI.PlayerID; key-239; value7bit state mask",
+    "LateMaskPlacement": "Immediately after -233 before original Initial=true write"
+  },
+  "Outcome": {
+    "EarlyAt": "23:30:42,5s after start",
+    "LateAt": "23:33:37,180s after start",
+    "ClientMatchStatAt": "23:33:40,183s after start",
+    "Owned7777Seen": "23:32:48",
+    "Owned7777Absent": "23:34:04",
+    "A213Observed": false,
+    "ReturnedLobbyObservedAt": "23:35:11",
+    "FinalFrame": "Room-create dialog visible after return to lobby; no second room start observed",
+    "ScreenshotPrivate": "object-state-end-match.png",
+    "PlayableHudObserved": false,
+    "GameplayTimerAdvanceObserved": false
+  },
+  "Stop": {
+    "At": "23:35:12",
+    "ControlledExactHeld": true,
+    "ControllerFinished": "23:35:17",
+    "ControllerElapsedSeconds": 352.36
+  },
+  "SampleCount": 319,
+  "Target55108Samples": 0,
+  "Cleanup": {
+    "GameExited": true,
+    "EntryExited": true,
+    "OwnershipUnresolved": false,
+    "Errors": [],
+    "ResidualInstanceGames": 0,
+    "TcpAfterStop": 0,
+    "IndependentAt": "23:35:53+08:00",
+    "IndependentRuntimeProcesses": 0,
+    "ObservedUdp7777_55108_55181_65008": 0,
+    "ObservedTcp55105_55106_55180": 0
+  },
+  "SourceSaveSha256": "dd125005bbae5f124acfe8bea5ec5172ac5ca50036f8618a72c4a4521d17aded",
+  "SourceSaveUnchanged": true,
+  "SourcePackageSha256": "3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b",
+  "Interpretation": [
+    "At the PBP guard-adjacent probe, a controller has PRI/GRI but no Player, LocalPlayer, Pawn, firstplayer flag or initial-complete flag. Both reported identities are0, so it is unassociated.",
+    "At180s, the late callback reports dedicated Uin100001 and adjacent PlayerID257/mask27. This late controller has Player, LocalPlayer, PRI and GRI; Pawn and firstplayer remain absent/false. Initial=false is sampled before the original true assignment.",
+    "Early identity0 cannot prove the early and late records are the same controller. The one-owner process does not justify merging unassociated object identities.",
+    "The late LocalPlayer-present observation occurs near the existing timeout/end-match sequence, not at PBP. It does not prove the earlier guard had a LocalPlayer or that the controller ever possessed a Pawn.",
+    "Character callbacks and ClientMatchStat timing remain180/183s, listener releases and no playable HUD appears. No guard/Pawn/GRI/property assignment was added by this diagnostic.",
+    "No -231 was received; that site observes Query failure/OnlineDSNone, not ServerLoad entry, so its absence remains inconclusive.",
+    "Mask bit5 is false both when the UTGameReplicationInfo cast fails and when the actual bFindFirstPlayer value is false. WorldGRI-present bit4 alone does not prove that cast succeeded, so the observed bit cannot establish the real first-player flag value."
+  ],
+  "Next": "Inspect the lifecycle that associates LocalPlayer/Uin late and obtains a possessed Pawn; use exact-controller association and bounded existing callsites before functional changes.",
+  "TwoClientPveVerified": false
+}
