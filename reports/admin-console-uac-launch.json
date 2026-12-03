@@ -1,0 +1,9 @@
+{
+  "RequestedAt": "2026-12-03T19:20:26.3082353+08:00",
+  "ControllerPid": 42304,
+  "ControllerCreated": "2026-12-03T11:20:26.2826426Z",
+  "Mode": "Ordinary",
+  "DurationSeconds": 180,
+  "Mechanism": "Normal Windows RunAs",
+  "Purpose": "Observe owned isolated game and configured F8 console; open command allowed only after console actually observed"
+}

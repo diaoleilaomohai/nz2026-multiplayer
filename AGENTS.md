@@ -21,12 +21,12 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 | 角色 | 负责人 | 写入范围/职责 |
 | --- | --- | --- |
 | 指挥与用户沟通 | `/root` | 分派、决策协调和汇总；不亲自执行技术工作 |
-| 主机、运行与集成 | `game_recon` | `host/`、`sandbox/`、相关运行报告；协调引擎实验和端口 |
-| 原生启动与协议核心 | `sync_recon` | `core/`、相应分析证据；恢复 DS/helper/入口与真实协议 |
+| 主机、运行与集成 | `pve_runtime_v2` | 接替 `game_recon`；`host/`、`sandbox/`、相关运行报告；协调引擎实验和端口 |
+| 原生启动与协议核心 | `pve_core_v2` | 接替 `sync_recon`；`core/`、相应分析证据；恢复 DS/helper/入口与真实协议 |
 | 玩家启动器与工具链 | `toolchain_recon` | `launcher/`、工具链报告；本阶段实现完成，已交接审阅项 |
-| 文档与进度 | `project_docs` | 根 `README.md`、本文件、`docs/`；持续收集状态，不改核心代码 |
+| 文档、进度与Git | `project_docs_v2` | 接替 `project_docs`；根 `README.md`、本文件、`docs/`；全局偏好、Git快照/推送与接力；不改核心代码 |
 
-所有权冲突先直接向负责人协调。不要重命名或移动他人正在工作的目录。开发 agent 应把关键完成、失败、验证证据和阻塞直接发给 `project_docs`。
+所有权冲突先直接向负责人协调。不要重命名或移动他人正在工作的目录。开发 agent 应把关键完成、失败、验证证据和阻塞直接发给当前文档/Git负责人。历史报告保留原 agent 名；下文的 host/sync/project_docs 为职责名称，当前执行者以上表为准。
 
 ## 已确认事实
 
@@ -37,6 +37,7 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 - 服务端原始 `waitReady` 约 55 秒，检查 ready JSON 的地图名称与 UDP 端口状态。helper 采用更严格的本次进程端口所有权及地图完成/监听日志，不能通过伪造 ready 证明成功。
 - 隔离基础服务已在回环地址 `55105`（ROLE）、`55106`（ZONE）、`55180`（GM）实际起停，独立 `Data/save.sqlite3`，未复制原个人存档。默认 DS 起始端口 `55108`、注册端口 `55181`；后两项未因此得到实战验证。
 - 用户要求 PS7-only 后，基础服务已在 PS7 7.7.0 下重新启停验证：[host-infrastructure-ps7.json](reports/host-infrastructure-ps7.json)，2026-12-03 18:30（+08:00），端口归属正确、停止后无残留、原 save 哈希未变；仍是 native DS 禁用的基础设施验证。
+- 原配置解码器导入曾生成任务自身的 Python 字节码缓存；前 agent 已删除该缓存，原解码器源码未改，后续读取禁用 bytecode。更正记录为 [decoder-cache-correction.json](reports/decoder-cache-correction.json)；不要把源码/存档未改扩大成原目录历史上绝对零写入。
 - 玩家启动器在显式 PowerShell 7.7.0 下重编译，20 项内置检查与 10 项独立 CLI 检查通过；默认 TCP 端口已与主机统一。
 - 第一条 PVE 候选为 `AD34-Capital_340_Main`（配置名称“庆典狂澜”）。TDR 常量确认 MapId=`457`；`_A` 单 Boss 变体为 `546`。只读配置已确认 ModeId=`260`、普通 SubModeId=`4097`、英雄=`4099`，见 `core/reports/ad34-mode-config.json`；参数确定仍不等于实战通过。
 - 裸 `TGame.exe server <AD34 URL>` 实验失败：先遇 WinError 740，进程级 `RunAsInvoker` 后约 3.77 秒退出码 0，无 native log、UDP、ready。原始报告保留当时尚未恢复 MapId 的历史状态。
@@ -47,10 +48,12 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 ## 当前继续工作入口
 
-1. 普通管理员基准已证明真实引擎/大厅协议（画面未直接验收），Ordinary残留清理已闭环，见 `reports/admin-ordinary-corrected-summary.json`。首轮Native（185125）是控制器中断无效实验。修复后的**有效Native server探测已完成**：`reports/native-server-valid-summary.json`，151个有效样本、目标UDP55108阳性0；真实引擎进入大厅协议，AD34地图完成/listen未观测，不能写“引擎没运行”或泛化为UE3不支持。游戏句柄清理已实际确认退出，归属明确/无错误，独立复查游戏/入口/TCP/UDP0、原save未变。下一步由root与相关agent讨论最小区分实验及负责人，未新调度前不自行起listen/新GUI。
+1. 有效server/listen探测151/149样本、目标UDP均0，目标AD34世界未证实，清理通过。后续180秒隔离Ordinary轮次已确认自有窗口与真实大厅；一次F8及延迟刷新均未见控制台，未执行open（[简报](reports/console-f8-runtime-summary.json)），144样本目标UDP0、清理通过/原save未变。此阴性不证明无Exec，不盲发更多按键或猜argv。只读可执行image工具已完成7项非游戏fixture验证并经runtime独立审阅，无重大阻断（[组件证据](core/reports/image-sampler-verification.json)）；真实TGame采样仍未验。当前runtime准备一次采样（30秒上限）与300秒Ordinary/PVE合法UI观察，集成修订尚待core复审；先取实时状态，不自行另起GUI/UAC。限定QUERY+VM_READ/归属句柄，不读heap凭据、不注入写入或改保护；原始image/截图仅sandbox不入Git，失败保留Win32证据，工具完成不代表联机成功。
 2. 修正 host/core 的环境变量、helper 位置和 stop-file 生命周期契约；审阅项必须在 native 托管验收前闭环。
 3. 引擎真正加载地图并监听后，再连接真实房间/角色链路；随后安排两个不同身份的客户端进入同一 PVE 实例。
 4. 分别验收玩家、敌人、伤害、死亡/复活、波次/任务进度与结算，再扩展模式。
+
+F8结果有输入投递限制：后续定点UI点击同样未改变大厅画面，computer-use输入是否进入受保护管理员游戏尚未证实。不能把未观察到Console当成F8不可用；后续先区分输入投递与游戏功能。
 
 用户将正常启动说明指向 `E:\夸克\NZ2026\安装说明`。已完整核实实际文件 `安装说明.txt`（单行）：**解压后右键管理员启动 GM 登录器，选择“使用原有单机存档”，再启动游戏。** 此来源明确要求管理员；当前普通权限实验没有复现该条件。如何执行管理员隔离对照由主代理协调，不能把 `RunAsInvoker` 视作等价。详见 [已知启动条件](docs/known-startup.md)。
 
@@ -58,11 +61,11 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 完整状态见 [任务看板](docs/taskboard.md)，实测边界见 [证据矩阵](docs/validation.md)。
 
-当前另一个已授权任务是 Git 快照/推送（sync_recon负责）；文档需与其约定稳定窗口。项目治理与用户全局偏好已整理到本文件及 `docs/development.md`；全局个人文件仅保存在本机用户 `.codex`，绝不暂存到本仓库。
+Git首快照已推送：`ca22cc6dc921b146aea1839dbaf3781475f3a59d`，main→origin/main。用户已将文档/全局记忆/Git跟踪与后续提交推送交由 `project_docs` 全权负责，sync回PVE核心。project_docs独占index/commit/push，开发agent只在声明稳定窗口后纳入快照，禁止并行写index。全局个人文件与备份仅保存在本机用户 `.codex`，绝不暂存到本仓库。
 
 ## 运行与记录规则
 
-- 用户已授权把相关进度、研究源码/文档/精简证据提交并推送 `git@github.com:diaoleilaomohai/nz2026-multiplayer.git`。当前 Git 负责人为 `sync_recon`；按稳定快照 allowlist、小步提交、复核暂存范围/敏感信息/大文件后推送，记录真实 commit 与远端结果。不上传 sandbox、个人存档、游戏资源/复制EXE、第三方依赖、构建二进制、全局个人AGENTS。详细规范见 [development.md](docs/development.md)。
+- 用户已授权把相关进度、研究源码/文档/精简证据提交并推送 `git@github.com:diaoleilaomohai/nz2026-multiplayer.git`。当前 Git 负责人为 `project_docs`；按稳定快照 allowlist、小步提交、复核暂存范围/敏感信息/大文件后推送，记录真实 commit 与远端结果。不上传 sandbox、个人存档、游戏资源/复制EXE、第三方依赖、构建二进制、全局个人AGENTS。详细规范见 [development.md](docs/development.md)。
 - 新研究先按可复用产物/持续迭代/多agent接力/审计回滚需求评估Git价值，给简洁理由；轻量问答不机械建库，已有仓库先检查上下文避免嵌套init。本项目明确值得Git且用户已授权。用户选定本次及后续agent提交署名 `Codex <codex@openai.com>`，采用仓库本地设置，不擅改全局Git配置。
 - 使用证据和最小可逆变更，必要测试与独立审阅后推进；遇阻先由主会话召集相关 agent 共享证据/列假设/定最小区分实验与负责人并落文档，不反复盲试，不把困难直接交给用户解题。
 - 默认用户不会编码，agents承担构建、运行、诊断和可用交付；仅确实缺失信息或用户必须完成的系统确认交给用户，不把修代码/跑命令当成用户义务。

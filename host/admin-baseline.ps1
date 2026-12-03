@@ -1,7 +1,7 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [ValidateSet('Ordinary','NativeWorld')][string]$Mode='Ordinary',
+    [ValidateSet('Ordinary','NativeWorld','ListenWorld')][string]$Mode='Ordinary',
     [ValidateRange(15,300)][int]$Seconds=180,
     [uint32]$Uin=0,
     [switch]$DryRun,
@@ -17,7 +17,9 @@ $game=Join-Path $client 'Binaries\Win64\TGame.exe'
 $stamp=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $run=Join-Path $instance "Logs\admin-$($Mode.ToLower())-$stamp"
 $nativeLog=Join-Path $run 'native.log'
-$gameArgs=if($Mode -eq 'Ordinary') { @('-windowed','-ResX=1280','-ResY=720',"-abslog=$nativeLog") } else {
+$gameArgs=if($Mode -eq 'Ordinary') { @('-windowed','-ResX=1280','-ResY=720',"-abslog=$nativeLog") } elseif($Mode -eq 'ListenWorld') {
+    @('AD34-Capital_340_Main?listen?MaxPlayers=8?Port=55108?ModeId=260?MapId=457?SubModeId=4097?Flags=0','-unattended','-nosound',"-abslog=$nativeLog")
+} else {
     @('server','AD34-Capital_340_Main?Port=55108?ModeId=260?MapId=457?SubModeId=4097?Flags=0','-unattended','-nosound',"-abslog=$nativeLog")
 }
 $identityArgs=if($Uin){@('-uin',"$Uin")}else{@('-account','COOP26_baseline')}

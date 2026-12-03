@@ -1,6 +1,6 @@
 # 任务看板
 
-更新：2026-12-03（Asia/Shanghai）。状态来自原始文件及负责 agent 的汇报。`完成`仅表示本行验收完成，不代表整个联机 Mod 完成。
+更新：2026-12-03（Asia/Shanghai）。状态来自原始文件及负责 agent 的汇报。`完成`仅表示本行验收完成，不代表整个联机 Mod 完成。当前接力：host=`pve_runtime_v2`，core=`pve_core_v2`，docs/Git=`project_docs_v2`；历史条目保留原负责人名。
 
 | ID | 任务/负责人 | 状态 | 验收与现有证据 | 依赖/下一步 | 更新时间（北京时间） |
 | --- | --- | --- | --- | --- | --- |
@@ -9,8 +9,8 @@
 | T03 | 隔离主机基础启停 / game_recon | 完成组件验收 | [PS7 重验报告](../reports/host-infrastructure-ps7.json)：独立 Data，ROLE/ZONE/GM 回环监听归属正确，停止无进程/端口残留，原 save 未变 | native 环境与停止链路仍归 T04；此处 native DS 禁用 | 2026-12-03 |
 | T04 | host/core 生命周期集成 / game_recon | 进行中 | host 管理工具已存在；独立审阅指出需对齐 helper 环境、stop-file 与外部 Python 清理 | 接入 `NZ_GAME_ROOT`、`NZ_NATIVE_SANDBOX_ROOT`；确认本次 DS/子进程清理 | 2026-12-03 |
 | T05 | 缺失 DS helper 兼容实现 / sync_recon | 初版完成，原生验收受阻 | [helper](../core/probe_engine_command.py)、[恢复参数](../core/ds-recovered.json)、[核心汇总](../core/reports/core-status.md)；参数、UDP PID、父进程/句柄清理、就绪判据组件测试通过 | 原 helper 未知进程内 Exec/初始化/日志解码仍缺；依赖 T07 真实引擎；加密日志只记观察限制，不伪造 ready | 2026-12-03 |
-| T06 | client-entry 交接恢复 / sync_recon | 交接运行确认，桥接组件完成 | [反汇编](../core/client-entry.asm.txt)、[真实交接](../reports/native-ad34-entry-probe.json)、[核心汇总](../core/reports/core-status.md)；argv/4077B共享映射/resume已证实，`NZ_NATIVE_ENTRY`桥接与真实子PID/句柄清理已实现 | 依赖 T07 恢复普通引擎基线；组件通过不等于对局运行 | 2026-12-03 |
-| T07 | AD34 原生 PVE 实例 / game_recon | 有效探测完成，目标世界未证实 | [最终汇总](../reports/native-server-valid-summary.json)：151样本/UDP阳性0，真实引擎进入大厅协议、AD34/listen未观测；不是引擎没运行，也不是DS成功 | root召集相关agent据证据确定下一最小区分实验；未调度前不自行起listen/新GUI | 2026-12-03 |
+| T06 | client-entry 交接恢复 / sync_recon | 交接运行确认，桥接组件完成 | [真实交接](../reports/native-ad34-entry-probe.json)、[核心汇总](../core/reports/core-status.md)；完整反汇编仅存本机`core/client-entry.asm.txt`，不入库；argv/4077B共享映射/resume已证实，`NZ_NATIVE_ENTRY`桥接与真实子PID/句柄清理已实现 | 依赖 T07 恢复普通引擎基线；组件通过不等于对局运行 | 2026-12-03 |
+| T07 | AD34 原生 PVE 实例 / game_recon | server/listen有效探测均未证实目标世界 | [server](../reports/native-server-valid-summary.json)151样本、[listen](../reports/native-listen-valid-summary.json)149样本，目标UDP均0；引擎进入大厅协议、AD34/listen未观测，清理通过 | root召集sync/host会诊正常进图/runtime Exec最小区分实验；停止盲猜参数，未调度前不再起GUI | 2026-12-03 |
 | T08 | 真实角色/房间链路 / sync_recon | 静态结构已恢复，运行链路待验 | [room-tdr.json](../core/reports/room-tdr.json)、[核心接口](../core/README.md)：create/join/ready/start、GameServerInfo、成员字段；`memory_bytes`不是线缆偏移 | 恢复最短真实注册、角色、创建/加入与同一 DS 路由；不能靠结构表假定认证/加密封包已实现 | 2026-12-03 |
 | T09 | 两个客户端同一 PVE / game_recon + sync_recon | 未开始 | 无双客户端证据 | 依赖 T07/T08；准备两个不同身份的隔离客户端 | 2026-12-03 |
 | T10 | AI/伤害/死亡/进度一致性 / game_recon + sync_recon | 未开始 | 尚未验证 | 依赖 T09；按 [验收表](validation.md)逐项记录 | 2026-12-03 |
@@ -20,8 +20,10 @@
 | T14 | 用户正常启动基线信息 / root 协调、project_docs 核查 | 信息核对完成 | 用户指向的 `E:\夸克\NZ2026\安装说明.txt` 已全文读取：管理员启动 GM → 使用原有单机存档 → 启动游戏；[来源梳理](known-startup.md) | T07 普通权限实验未复现原说明；管理员隔离对照由 root 协调 | 2026-12-03 |
 | T15 | 管理员隔离普通基准 / game_recon 执行、root 协调 | 引擎/大厅协议已恢复；画面未直接验收 | [更正汇总](../reports/admin-ordinary-corrected-summary.json)：真实ZONE查询/原save未变/资源写入0；原清理误报已由T16后续清理闭环 | 原报告保留不改；本次UIN100001与preflight100003分开记录 | 2026-12-03 |
 | T16 | 提权游戏残留清理与核验修复 / game_recon、root 协调 | 本轮真实生命周期验收通过 | [有效Native汇总](../reports/native-server-valid-summary.json)：game_exit_verified=true、ownership_unresolved=false、无清理错误；独立游戏/入口/TCP/UDP0、原save未变；Ordinary旧误报仍保留 | 后续运行继续持句柄/身份核验，未知状态不能报0 | 2026-12-03 |
-| T17 | Git范围审查、阶段提交与推送 / sync_recon | 进行中 | 用户授权远端；明确源码/docs/精简证据allowlist，排除游戏/沙箱/依赖/EXE/全局个人指令；Codex署名已获用户选择 | 与文档稳定窗口协同；记录真实commit/branch/push结果，不把本地提交当远端成功 | 2026-12-03 |
-| T18 | 全局开发偏好与项目治理 / project_docs | 规则合并完成，待Git窗口 | 全局本机AGENTS与项目AGENTS、[development.md](development.md)已记录projectId/docs、阶段0Git评估、PS7/工具、默认指挥、专家会议、非编码用户、署名偏好 | 全局文件与安全本地备份不入库；项目文档完成链接/规则覆盖检查后交sync快照 | 2026-12-03 |
+| T17 | Git范围审查、阶段提交与推送 / project_docs_v2 | 按实质里程碑持续快照 | [首commit](https://github.com/diaoleilaomohai/nz2026-multiplayer/commit/ca22cc6dc921b146aea1839dbaf3781475f3a59d)已远端复核，main，72files/282020B；本阶段固定Listen/F8闭环与已审阅image组件，实际提交/push以Git与远端复核为准 | 明确allowlist；保留index中旧Listen版host，排除运行者正在写的下一集成版；全局个人文件/沙箱/dump/截图绝不入库，独占index | 2026-12-03 |
+| T18 | 全局开发偏好与项目治理 / project_docs | 规则合并/核查完成，持续维护 | 项目AGENTS与[development.md](development.md)已入首push；本地全局规则12项覆盖核查全true，9份项目文档链接无失效 | 全局文件与安全本地备份不入库；后续按实质变化节点提交，避免无必要commit | 2026-12-03 |
+| T19 | 自有引擎只读image采样 / pve_core_v2工具、pve_runtime_v2运行/review | 组件7项/独立review通过，真实游戏待验 | [组件证据](../core/reports/image-sampler-verification.json)、[独立审阅](../reports/image-sampler-independent-review.json)；仅一次性复制Python child/模拟handoff fixture，非游戏；0x410 QUERY+VM_READ及PID/父/创建/路径或交接核验 | host一次采样集成待core复审，下一300秒Ordinary/PVE UI观察；单次采样30秒上限，不读heap/凭据/存档，不注入写入/改保护。原始image仅sandbox，失败记Win32证据 | 2026-12-03 |
+| T20 | F8控制台/运行时open最小实验 / pve_runtime_v2 | 阴性闭环，未执行open | [运行简报](../reports/console-f8-runtime-summary.json)：真实自有大厅截图已确认，一次F8后及延迟刷新无Console；144样本目标UDP0、持句柄清理通过、独立无残留、原save未变 | 不据阴性判断无Exec，不盲按更多键；转T19一次采样/合法PVE UI观察。静态F8/LocalMap线索仍不证明启动URL被覆盖 | 2026-12-03 |
 
 ## 当前关键路径
 
@@ -50,3 +52,7 @@
 | S17 | 2026-12-03 | Native首轮因控制器空日志竞态抛错中断，无有效样本；独立复查无残留，修竞态/复审后获授权重跑一次，不据此判断server能力 |
 | S18 | 2026-12-03 | 修复/复审后有效Native重跑185643-803正在执行，game11912已核验并持句柄、shader初始化，尚无UDP，最终结论待报告 |
 | S19 | 2026-12-03 | 有效Native完成：151样本目标UDP0、目标世界未观测，实际游戏/入口/端口清理通过。用户授权Git推送并细化全局开发规范，文档合并/快照准备中 |
+| S20 | 2026-12-03 | 首Git快照ca22cc6已推送并远端复核；用户将后续Git/文档交project_docs，sync回核心。listen受控替代149样本目标UDP0、清理通过，转专家会诊runtime Exec/普通进图 |
+| S21 | 2026-12-03 | 会诊选择自有隔离引擎只读可执行image采样作为下一最小实验，工具与运行分工明确，原始映像不入Git，不把工具完成当联机完成 |
+| S22 | 2026-12-03 | 新配置线索F8/UTConsole/TGEngine/UTFrontEnd确认；root安排更小的真实控制台验证，只有可用才一次open测试，image采样可同轮但不拖延 |
+| S23 | 2026-12-03 | 新host/core/docs三位v2接力；F8轮真实大厅确认，一次F8无Console/未执行open，144样本UDP0、清理通过。只读image组件7项通过及独立review无重大阻断，真实采样未验；准备host集成复审后300秒Ordinary/PVE UI观察 |

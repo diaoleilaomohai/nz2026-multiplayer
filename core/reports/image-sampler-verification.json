@@ -1,0 +1,22 @@
+{
+  "project": "COOP26",
+  "date": "2026-12-03T11:23:30.298579+00:00",
+  "level": "Disposable copied Python process; no actual game process or TCLS handoff",
+  "runner": "core/test_image_sampler.py",
+  "python": "3.14.6",
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "checks": [
+    "owned x64 executable section read on copied test child",
+    "parent mismatch rejected before image read",
+    "creation mismatch rejected before image read",
+    "wrong attestation rejected before output",
+    "private output escape rejected",
+    "nonproject sandbox rejected",
+    "malformed PE bounds rejected"
+  ],
+  "game_sampling_verified": false,
+  "native_world_verified": false,
+  "two_client_pve_verified": false
+}

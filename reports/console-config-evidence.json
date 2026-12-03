@@ -1,0 +1,166 @@
+{
+  "level": "Read-only configuration evidence; bindings are not verified runtime interfaces.",
+  "decoder_source": "E:\\夸克\\NZ2026\\本体\\NZ26\\rate_tool\\rate_switch.py",
+  "decoder_sha256": "0c3a0701c99e57bf753fdc6f830b4142b1ea74ff486bfc9087bdd5c37436fcfd",
+  "files": [
+    {
+      "source": "E:\\夸克\\NZ2026\\本体\\NZ26\\Client\\TGame\\Config\\DefaultEngine.ini",
+      "sha256": "92f31eabbbc0da067746968c43dc9728aa2dcd25f8ef021a1bb160fa99fa1f96",
+      "selected_evidence": [
+        {
+          "line": 8,
+          "section": "[URL]",
+          "text": "LocalMap=UTFrontEnd.udk"
+        },
+        {
+          "line": 424,
+          "section": "[Engine.Engine]",
+          "text": "ConsoleClassName=UTGame.UTConsole"
+        },
+        {
+          "line": 435,
+          "section": "[Engine.Engine]",
+          "text": "GameViewportClientClassName=UTGame.UTGameViewportClient"
+        },
+        {
+          "line": 462,
+          "section": "[Engine.Engine]",
+          "text": "GameEngine=UTGame.TGEngine"
+        },
+        {
+          "line": 490,
+          "section": "[Engine.GameEngine]",
+          "text": "[Engine.GameEngine]"
+        },
+        {
+          "line": 2949,
+          "section": "[Engine.GameViewportClient]",
+          "text": "[Engine.GameViewportClient]"
+        }
+      ]
+    },
+    {
+      "source": "E:\\夸克\\NZ2026\\本体\\NZ26\\Client\\TGame\\Config\\DefaultEngineUDK.ini",
+      "sha256": "5c77f17b8e1e6a88ecf8e43a163d824e4e90027cb3ff7d4c7c4b6a97f9875232",
+      "selected_evidence": [
+        {
+          "line": 61,
+          "section": "[Engine.Engine]",
+          "text": "GameViewportClientClassName=UDKBase.UDKGameViewportClient"
+        },
+        {
+          "line": 92,
+          "section": "[Engine.GameEngine]",
+          "text": "[Engine.GameEngine]"
+        }
+      ]
+    },
+    {
+      "source": "E:\\夸克\\NZ2026\\本体\\NZ26\\Client\\TGame\\Config\\DefaultEnginePC.ini",
+      "sha256": "8e1ea82501ac61d6356a38d8f1dbd9059fa226a31cb566234fbe4686c5c9203c",
+      "selected_evidence": []
+    },
+    {
+      "source": "E:\\夸克\\NZ2026\\本体\\NZ26\\Client\\TGame\\Config\\DefaultInput.ini",
+      "sha256": "ddd80c9a54c47b008a5f4c29b5619f94fb03810a3416e40ad9f97fcb7a54bcef",
+      "selected_evidence": [
+        {
+          "line": 4,
+          "section": "[UTGame.UTConsolePlayerInput]",
+          "text": "[UTGame.UTConsolePlayerInput]"
+        },
+        {
+          "line": 32,
+          "section": "[Engine.Console]",
+          "text": "[Engine.Console]"
+        },
+        {
+          "line": 33,
+          "section": "[Engine.Console]",
+          "text": "ConsoleKey=F8"
+        },
+        {
+          "line": 331,
+          "section": "[Engine.UIInputConfiguration]",
+          "text": "+WidgetInputAliases=(WidgetClassName=\"Engine.ConsoleEntry\",WidgetStates=((StateClassName=\"Engine.UIState_Focused\",StateInputAliases=((InputAliasName=\"NextControl\"),(InputAliasName=\"NavFocusUp\"),(InputAliasName=\"NavFocusDown\"),(InputAliasName=\"NavFocusLeft\"),(InputAliasName=\"NavFocusRight\")))))"
+        },
+        {
+          "line": 333,
+          "section": "[Engine.UIInputConfiguration]",
+          "text": "+WidgetInputAliases=(WidgetClassName=\"Engine.ScriptConsoleEntry\",WidgetStates=((StateClassName=\"Engine.UIState_Focused\",StateInputAliases=((InputAliasName=\"NextControl\")))))"
+        }
+      ]
+    },
+    {
+      "source": "E:\\夸克\\NZ2026\\本体\\NZ26\\Client\\TGame\\Config\\DefaultInputDefaults.ini",
+      "sha256": "3c6cba7d853c83977082328ab9367094111a2675f1b7cc4e48503dd15876c3c7",
+      "selected_evidence": []
+    },
+    {
+      "source": "E:\\夸克\\NZ2026\\本体\\NZ26\\Client\\TGame\\Config\\DefaultGearInput.ini",
+      "sha256": "aed3da40539fb5bd48d1f39172af2d97ccbfbe07c26cde02b91ba9b8b733518f",
+      "selected_evidence": []
+    },
+    {
+      "source": "E:\\夸克\\NZ2026\\本体\\NZ26\\Client\\TGame\\Config\\DefaultGame.ini",
+      "sha256": "67153ee5993138c690b5b6fa550226c6a1d9cfc5b8e182c393e361bd078f43c5",
+      "selected_evidence": [
+        {
+          "line": 2,
+          "section": "[Configuration]",
+          "text": "BasedOn=..\\TGame\\Config\\DefaultGameUDK.ini"
+        },
+        {
+          "line": 5,
+          "section": "[Engine.GameInfo]",
+          "text": "DefaultGame=UTGame.UTDeathmatch"
+        },
+        {
+          "line": 10,
+          "section": "[Engine.GameInfo]",
+          "text": "DefaultGameType=\"UTGame.UTDeathmatch\";"
+        },
+        {
+          "line": 1732,
+          "section": "[UTGame.UTConsolePlayerController]",
+          "text": "[UTGame.UTConsolePlayerController]"
+        },
+        {
+          "line": 1755,
+          "section": "[UTGame.UTDeathMessage]",
+          "text": "bNoConsoleDeathMessages=false"
+        },
+        {
+          "line": 1758,
+          "section": "[UTGame.UTTeamDeathMessage]",
+          "text": "bNoConsoleDeathMessages=true"
+        },
+        {
+          "line": 1803,
+          "section": "[UTGame.UTHUDBase]",
+          "text": "ConsoleIconFontClassName=UI_Fonts.Fonts.UI_Fonts_Xbox18"
+        },
+        {
+          "line": 2471,
+          "section": "[UTGame.UTGameViewportClient]",
+          "text": "[UTGame.UTGameViewportClient]"
+        },
+        {
+          "line": 3354,
+          "section": "[UTGame.UTHUD]",
+          "text": "ConsoleMessageCount=16"
+        },
+        {
+          "line": 4094,
+          "section": "[MaxPlayers_Console UTUIDataProvider_MenuOption]",
+          "text": "[MaxPlayers_Console UTUIDataProvider_MenuOption]"
+        },
+        {
+          "line": 4109,
+          "section": "[MinNumPlayers_Console UTUIDataProvider_MenuOption]",
+          "text": "[MinNumPlayers_Console UTUIDataProvider_MenuOption]"
+        }
+      ]
+    }
+  ]
+}

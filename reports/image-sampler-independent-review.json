@@ -1,0 +1,28 @@
+{
+  "Project": "COOP26",
+  "At": "2026-12-03T19:26:22.8931007+08:00",
+  "Reviewer": "pve_runtime_v2",
+  "Files": [
+    "core/sample_owned_image.py",
+    "core/test_image_sampler.py",
+    "core/reports/image-sampler-verification.json"
+  ],
+  "Conclusion": "No blocking issue for one isolated ordinary game sample after real ROLE/ZONE; runtime access remains unverified",
+  "ObservedControls": [
+    "OpenProcess requested only 0x410 QUERY_INFORMATION | VM_READ",
+    "Held process PID, parent PID, creation time checked before remote image bytes",
+    "Expected isolated executable and attested entry mapping; loaded PE headers compared to disk image",
+    "Only PEB.ImageBaseAddress 8 bytes, bounded PE headers and executable sections; no heap enumeration",
+    "Project sandbox real paths, fresh output directory and bounded PE header/image/section sizes",
+    "Access denial records Win32 error; no privilege or protection bypass",
+    "No process writes/injection/protection changes; raw image stays private sandbox"
+  ],
+  "OfflineEvidence": {
+    "failed": 0,
+    "fixture": "Disposable copied Python child, no game/TCLS proof",
+    "passed": 7
+  },
+  "RuntimeImageSampleVerified": false,
+  "NativeWorldVerified": false,
+  "TwoClientPveVerified": false
+}

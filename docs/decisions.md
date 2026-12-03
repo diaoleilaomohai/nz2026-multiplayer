@@ -16,6 +16,11 @@
 | D10 | 所有后续 shell/脚本使用经核实的 PowerShell 7 | 用户明确禁止 PS5；使用本机真实 Store pwsh 或可靠发现并校验 >=7。标准 Program Files/PowerShell/7 路径不存在，不能假定；不调用旧版 |
 | D11 | VMware 当前只盘点，不操作已有 VM | 已发现用户正在运行的 VM；盘点不构成双端测试，也不允许随意改变其状态 |
 | D12 | 先按原说明建立管理员普通启动基线，再判断 native server | 原安装说明明确管理员启动 GM；此前 RunAsInvoker 普通权限对照不满足该条件。先完成可审阅隔离脚本，由主代理协调实际 Windows 确认 |
+| D13 | server与listen受控替代均未观察目标世界后，停止盲猜启动参数 | 两轮真实引擎可运行/进入大厅协议，但151/149样本目标UDP均0、无AD34/listen证据。下一步由sync/host会诊正常进图与runtime Exec路径，先确定可区分假设/最小实验，不将结果泛化为UE3不支持 |
+| D14 | 用户将后续Git与全局记忆协调交给文档agent | project_docs独占index/commit/push，sync专注PVE核心；阶段性稳定快照提交，排除游戏/沙箱/个人全局指令，避免并行改index和无必要commit |
+| D15 | 下一最小区分实验为自有隔离引擎只读可执行image采样 | 两轮argv路线均到大厅但未见目标世界，原始helper可能涉及的内部命令机制仍未知。sync实现只读工具、host独立review并普通管理员180秒采样一次，目标找Exec/LoadMap/内部cmdline/NetMode入口；限定QUERY+VM_READ、完整归属/句柄，失败留Win32证据，不读heap/凭据/存档、不注入写入/禁保护。原始image仅sandbox私有，不入库；定位线索不等于联机通过 |
+| D16 | 配置线索出现后，优先更小的真实F8控制台验证 | 只读配置确认ConsoleKey=F8/UTConsole/TGEngine/LocalMap UTFrontEnd，但不能推定运行可用或启动URL被覆盖。先确认自有隔离窗口身份/焦点并截图，真实控制台可用才一次open AD34?listen；不盲发按键、F8无响应不等于无Exec。可同轮image采样，不为工具延迟最小实验 |
+| D17 | F8阴性闭环后，下一轮结合一次只读image采样与合法PVE UI观察 | 自有隔离大厅已截图确认，一次F8后仍大厅、未见控制台，未执行open；144样本目标UDP0且清理通过。采样工具7项非游戏fixture及runtime独立审阅通过；host一次采样集成（30秒上限）待core复审后，准备300秒Ordinary观察。工具组件不替代真实游戏采样/地图/双端验收，不绕过保护或盲注入Exec |
 
 ## 当前待验证假设
 

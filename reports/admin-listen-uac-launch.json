@@ -1,0 +1,14 @@
+{
+  "RequestedAt": "2026-12-03T19:05:12.8055030+08:00",
+  "ControllerPid": 42508,
+  "Mode": "ListenWorld",
+  "DurationSeconds": 180,
+  "Map": "AD34-Capital_340_Main",
+  "ModeId": 260,
+  "MapId": 457,
+  "SubModeId": 4097,
+  "Flags": 0,
+  "DS_UDP": 55108,
+  "Mechanism": "Normal Windows RunAs",
+  "Purpose": "Controlled startup-url alternative; not a claim about missing original helper implementation"
+}

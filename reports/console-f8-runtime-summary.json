@@ -1,0 +1,50 @@
+{
+  "Project": "COOP26",
+  "Level": "Real isolated ordinary engine and targeted F8 UI observation; no native world claim",
+  "RawReport": "D:\\work\\nz2026-multiplayer\\reports\\admin-ordinary-20261203-192026-629.json",
+  "ObservedAt": "2026-12-03T19:24:14.2907898+08:00",
+  "ControllerPid": 42304,
+  "EntryPid": 31168,
+  "OwnedGame": {
+    "parent_pid": 31168,
+    "mapping_verified": true,
+    "pid": 40608,
+    "created": "2026-12-03T19:20:27.747369+08:00",
+    "image_path_visible": true,
+    "process_handle_held": true,
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe"
+  },
+  "Window": {
+    "title": "逆战",
+    "selection": "exact isolated executable and unique returned window; current child attested by mapping, parent, creation time and held handle",
+    "id": 397936,
+    "app": "process:D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe"
+  },
+  "HallVisualVerified": true,
+  "HallVisualAt": "2026-12-03T19:21:20.131+08:00",
+  "ObservedAccount": "COOP26_baseline",
+  "F8": {
+    "At": "2026-12-03T19:21:41.048+08:00",
+    "DelayedRefreshAt": "2026-12-03T19:22:32.914+08:00",
+    "ConsoleObserved": false,
+    "InputCount": 1,
+    "ImmediateRefreshAt": "2026-12-03T19:21:41.353+08:00",
+    "Observation": "Lobby remained visible; no console overlay or console input line was observed. This does not establish that engine Exec is absent.",
+    "OpenCommandExecuted": false,
+    "TargetedWindow": 397936
+  },
+  "ScreenshotPrivate": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-ordinary-20261203-192026-629\\after-f8-observation.jpg",
+  "Samples": 144,
+  "Udp55108PositiveSamples": 0,
+  "OwnedExitVerified": true,
+  "OwnershipUnresolved": false,
+  "CleanupErrors": [],
+  "ControllerElapsedSeconds": 186.232,
+  "SourceSaveUnchanged": true,
+  "SourceSaveSha256": "DD125005BBAE5F124ACFE8BEA5EC5172AC5CA50036F8618A72C4A4521D17ADED",
+  "IndependentResidualGameEntry": [],
+  "IndependentTcp": [],
+  "IndependentUdp": [],
+  "NativeMultiplayerVerified": false,
+  "InputDeliveryLimitation": "Computer-use returned no F8 error, but later targeted custom-room and local-training clicks also produced no UI change. Input delivery into the protected administrator game has not been established; the negative console observation does not prove that F8 is unavailable."
+}
