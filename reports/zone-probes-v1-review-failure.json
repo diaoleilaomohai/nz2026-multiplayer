@@ -1,0 +1,17 @@
+{
+  "project": "COOP26",
+  "level": "Independent static review; failed before deployment",
+  "candidate": "sandbox/zone-probes-v1/UTGame.zone-probes.u",
+  "sha256": "ac9f8d57f34ddd64c5851f5d754c92a773deaea4a07369b81a5d73b687d7fe61",
+  "passed": false,
+  "failure": "Two helper outer EX_Context skip operands are one VM byte shorter than the complete FinalFunction expression they wrap.",
+  "evidence": [
+    {"function": "TGGame.InitGame", "known_working": true, "skip": 71, "final_call_vm": [1452, 1523], "argument_vm": [1461, 1523]},
+    {"function": "TGPlayerController.SetLightEnvironment", "skip": 55, "final_call_vm": [83, 139], "argument_vm": [92, 139], "required_skip": 56},
+    {"function": "TGPlayerController.ShowMoveStats", "skip": 31, "final_call_vm": [83, 115], "argument_vm": [92, 115], "required_skip": 32}
+  ],
+  "scope": "Builder counted eight bytes before arguments; actual EX_FinalFunction has opcode1 plus expanded object reference8, hence nine VM bytes.",
+  "risk": "A null outer context could resume at the wrong VM position. Real engine consequence was not tested.",
+  "containment": "Artifact retained in sandbox, not copied to overlay and never launched. Existing overlay remains v3.",
+  "correction": "Require helper outer skip to equal the full wrapped expression VM extent, independently matching original InitGame; corrected artifact must receive a new hash and review."
+}

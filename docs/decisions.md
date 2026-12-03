@@ -32,6 +32,7 @@
 | D26 | 原包同图对照成功后，合并最小host-only初始化适配与诊断 | 相同Map540/mode260/sub4097/账号/sourcecatalog/房间链，原包能进入普通PVE场景/人物HUD/任务计时推进，v2 listen加载失败，回归收窄到候选路径；精确初始化机制仍未证。core/runtime会诊合并最小host-only init与诊断，关注OnlineDS/PC/GRI，不泛guard/不UI bypass，先组件/独立review后真实实验，避免纯诊断后再功能两轮用户成本 |
 | D27 | 先核动态UI StartMatch再部署；阻断解除后授权同图受控v3测试 | v3三body同长/2048全byte×local/原native语义/VM+jump/独立byteexact通过；实际TGGfxUISceneClient.StartMatch完整VM1965无travel/NetMode访问，解除原唯一阻断。只扩mode2 localPC现有init，保DS1/remote3，无强写/泛guard/UIbypass。用户可配合，runtime获停机实体overlay部署+Ordinary600/SourceCatalog/100级/Map540；实际HUD/人物日志/监听仍待本轮，不当组件通过等于修复，不纳依赖/展开包 |
 | D28 | v3同样失败且Warn不可见后，先补实际初始化观测，不继续扩大guard | v3约40%加载→423d/a213同v2失败body→临时7777释放→回房，367.601s精确清理/原save原包不变。10Warn/native abslog未观测不等函数未执行；窄host init未解决，具体阶段仍不可见。下一先只读核查authenticated ZONE numeric诊断的no-store路径与精简标记，独立review后再候选，不泛guard/不盲重试 |
+| D29 | 数值探针修正必须完整执行结构闭环，先定稿审阅再部署 | 旧ac9f context少1复制前阻断；9887更正后真实收-229260/-2302/-2390却因可达rootNone风险受控停，无加载成败，入口Local0又在Super前不能推guard0。f3fd探针把report后立即Return/padding不可达、-239移Super后guard紧前；4096/CFG/全root-child四坐标/精确mask与独立专家review闭环后22:01停机部署，无新增功能guard。旧错/覆盖缺漏/实测信号均保留，未新运行，待明确单轮诊断 |
 
 ## 当前待验证假设
 

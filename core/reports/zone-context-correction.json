@@ -1,0 +1,39 @@
+{
+  "project": "COOP26",
+  "level": "Independent AST context-skip correction; no engine run",
+  "withdrawn_v1_sha256": "ac9f8d57f34ddd64c5851f5d754c92a773deaea4a07369b81a5d73b687d7fe61",
+  "corrected_v2_sha256": "988781717e8267795e7bc6d930d9a56f42350abd2fe6c88c45739aab60741b39",
+  "records": [
+    {
+      "version": "v1",
+      "function": "TGPlayerController.SetLightEnvironment",
+      "outer_context_skip": 55,
+      "actual_nested_call_vm": 56,
+      "valid": false
+    },
+    {
+      "version": "v1",
+      "function": "TGPlayerController.ShowMoveStats",
+      "outer_context_skip": 31,
+      "actual_nested_call_vm": 32,
+      "valid": false
+    },
+    {
+      "version": "v2",
+      "function": "TGPlayerController.SetLightEnvironment",
+      "outer_context_skip": 56,
+      "actual_nested_call_vm": 56,
+      "valid": true
+    },
+    {
+      "version": "v2",
+      "function": "TGPlayerController.ShowMoveStats",
+      "outer_context_skip": 32,
+      "actual_nested_call_vm": 32,
+      "valid": true
+    }
+  ],
+  "reason": "EX_FinalFunction adds one opcode byte plus eight VM bytes for the function reference, so outer null-context skip must cover 9+argumentVM. The working InitGame outer skip is 71 and actual nested call VM is 71.",
+  "v1_deployed": false,
+  "earlier_verification_missing_check_retained": true
+}

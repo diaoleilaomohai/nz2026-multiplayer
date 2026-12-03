@@ -1,0 +1,140 @@
+{
+  "project": "COOP26",
+  "level": "Static current bytecode/config plus observed protocol timing; upstream native trigger unproved",
+  "functions": [
+    {
+      "function": "TGPlayerController.GetDSDirectPing",
+      "serial_offset": "0xefc7e4",
+      "bytes": 324,
+      "vm": 385,
+      "calls": [
+        "TGEngine.GetTGOnlineSubsystem",
+        "GetNetHandler",
+        "GetOnlineLogic",
+        "StartPingDS",
+        "StartPingDS"
+      ],
+      "scalar_constants": [
+        0
+      ],
+      "native_stub": false
+    },
+    {
+      "function": "TGClientPingDS.StartPingDS",
+      "serial_offset": "0x16b704a",
+      "bytes": 70,
+      "vm": 11,
+      "calls": [],
+      "scalar_constants": [],
+      "native_stub": true
+    },
+    {
+      "function": "TGOnlineMultiGameRoom.OnlineRequestMacthTimer",
+      "serial_offset": "0xed53b4",
+      "bytes": 231,
+      "vm": 200,
+      "calls": [
+        "TGOnlineMultiGameRoom.OnlineNotify_StartMatchFailed"
+      ],
+      "scalar_constants": [
+        -1
+      ],
+      "native_stub": false
+    },
+    {
+      "function": "TGOnlineMultiGameRoom.StartOnlineRequestMacthTimer",
+      "serial_offset": "0xed549b",
+      "bytes": 196,
+      "vm": 149,
+      "calls": [
+        "TGUISceneClient.SetTimer"
+      ],
+      "scalar_constants": [
+        12.0
+      ],
+      "native_stub": false
+    },
+    {
+      "function": "TGGfxUISceneClient.EndMatch",
+      "private_actual_body": "0x7761c5",
+      "script_bytes": 4872,
+      "vm": 6396,
+      "all_absolute_jumps_verified": true,
+      "selected_calls": [
+        "OnlineNotify_ClientMatchStat",
+        "IsPlayerInMatch",
+        "ClearTimer",
+        "SetTimer",
+        "SetTimer"
+      ],
+      "float_constants": [
+        1.0,
+        1.5
+      ]
+    },
+    {
+      "function": "TGGfxUISceneClient.ConnectDSFailedTimer",
+      "private_actual_body": "0x777c8f",
+      "script_bytes": 29,
+      "vm": 33,
+      "all_absolute_jumps_verified": true,
+      "selected_calls": [
+        "ClearTimer",
+        "ConnectDSFailed"
+      ],
+      "float_constants": []
+    },
+    {
+      "function": "TGGfxUISceneClient.ConnectDSFailed",
+      "private_actual_body": "0x76c83f",
+      "script_bytes": 1002,
+      "vm": 1334,
+      "all_absolute_jumps_verified": true,
+      "selected_calls": [
+        "IsPlayerInMatch",
+        "OnlineNotify_StartMatchFailed"
+      ],
+      "float_constants": []
+    }
+  ],
+  "config": {
+    "sha256": "39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7",
+    "selected": [
+      {
+        "line": 402,
+        "section": "[IpDrv.TcpNetDriver]",
+        "text": "ConnectionTimeout=15.0"
+      },
+      {
+        "line": 403,
+        "section": "[IpDrv.TcpNetDriver]",
+        "text": "InitialConnectTimeout=180.0"
+      }
+    ]
+  },
+  "findings": [
+    "GetDSDirectPing only obtains room DSInfo SAP and calls native StartPingDS; no scripted failure callback or long watchdog was found. Native internals remain unknown.",
+    "The room OnlineRequestMacthTimer actual body schedules12.0s and sends FailReason-1; it does not match observed ~190s/FailReason0.",
+    "Actual UI EndMatch reports ClientMatchStat, then when !IsPlayerInMatch schedules ConnectDSFailedTimer1.0s. That timer calls ConnectDSFailed, which calls OnlineNotify_StartMatchFailed with omitted/default0 reason.",
+    "This chain matches observed423d thena213, but it is a failure/return reporting path and does not itself identify which native condition first ended loading.",
+    "InitialConnectTimeout180.0 is a precise candidate. The actual NetDriver and native timeout trigger have not been demonstrated, so no timeout or ping suppression is justified."
+  ],
+  "runtime_observations": [
+    {
+      "run": "listen-v2",
+      "start": "20:30:52",
+      "client_stat": "20:33:55",
+      "a213": "20:34:02",
+      "reason": 0
+    },
+    {
+      "run": "local-host-v3",
+      "start": "21:14:49",
+      "client_stat": "21:17:52",
+      "a213": "21:17:59",
+      "reason": 0
+    }
+  ],
+  "next": "Use authenticated numeric phase diagnostics to observe real PC/PostLogin/character stages; retain native watchdog and peer connection behavior.",
+  "native_failure_cause_proven": false
+}

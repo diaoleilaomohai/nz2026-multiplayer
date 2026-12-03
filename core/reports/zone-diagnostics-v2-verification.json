@@ -1,0 +1,154 @@
+{
+  "project": "COOP26",
+  "level": "No-store authenticated ZONE stage probes; engine runtime pending",
+  "source_sha256": "3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b",
+  "base_v3_sha256": "28b0bf4647048c7237eddf43d983efec5973626729cc69db4406b6300f5262c4",
+  "candidate_sha256": "988781717e8267795e7bc6d930d9a56f42350abd2fe6c88c45739aab60741b39",
+  "bytes": 115973244,
+  "different_bytes_from_v3": 799,
+  "helpers": [
+    {
+      "function": "TGPlayerController.SetLightEnvironment",
+      "serial_offset": 15744327,
+      "script_offset": 15744375,
+      "storage": 145,
+      "vm": 233,
+      "padding": {
+        "inert_none_constants": 10,
+        "nops": 1
+      },
+      "key_source": "parameter I",
+      "value": "actual NetMode"
+    },
+    {
+      "function": "TGPlayerController.ShowMoveStats",
+      "serial_offset": 15879389,
+      "script_offset": 15879437,
+      "storage": 397,
+      "vm": 501,
+      "padding": {
+        "inert_none_constants": 18,
+        "nops": 221
+      },
+      "key_source": -239,
+      "value": "actual IsLocalPlayerController"
+    }
+  ],
+  "sites": [
+    {
+      "function": "TGPlayerController.PostBeginPlay",
+      "script_offset": 103973921,
+      "stage_key": -230,
+      "envelope_storage": [
+        0,
+        56
+      ],
+      "padding": {
+        "inert_none_constants": 0,
+        "nops": 31
+      }
+    },
+    {
+      "function": "TGPlayerController.PostBeginPlay",
+      "script_offset": 115969515,
+      "stage_key": -230,
+      "envelope_storage": [
+        0,
+        56
+      ],
+      "padding": {
+        "inert_none_constants": 0,
+        "nops": 31
+      }
+    },
+    {
+      "function": "TGPlayerController.ServerLoadPlayerCharacter",
+      "script_offset": 103970832,
+      "stage_key": -231,
+      "envelope_storage": [
+        119,
+        181
+      ],
+      "padding": {
+        "inert_none_constants": 3,
+        "nops": 32
+      }
+    },
+    {
+      "function": "TGPlayerController.CharacterProcessingComplete",
+      "script_offset": 15667560,
+      "stage_key": -232,
+      "envelope_storage": [
+        94,
+        156
+      ],
+      "padding": {
+        "inert_none_constants": 0,
+        "nops": 47
+      }
+    },
+    {
+      "function": "TGPlayerController.RealCharacterProcessingComplete",
+      "script_offset": 15668020,
+      "stage_key": -233,
+      "envelope_storage": [
+        79,
+        157
+      ],
+      "padding": {
+        "inert_none_constants": 0,
+        "nops": 63
+      }
+    },
+    {
+      "function": "TGGame.InitGame",
+      "script_offset": 104029706,
+      "positive_control_key": -229,
+      "value": "existing ModeId",
+      "item": "existing MapId"
+    },
+    {
+      "function": "TGGame.InitGame",
+      "script_offset": 115971681,
+      "positive_control_key": -229,
+      "value": "existing ModeId",
+      "item": "existing MapId"
+    }
+  ],
+  "keys": {
+    "-229": "InitGame positive control ModeId",
+    "-230": "PBP entered: actual NetMode",
+    "-231": "ServerLoad QueryInfo failure: actual NetMode",
+    "-232": "CharacterProcessingComplete ordinary/non-challenge 0.1-second timer branch: actual NetMode",
+    "-233": "RealCharacterProcessingComplete: actual NetMode",
+    "-239": "PBP actual localPC"
+  },
+  "item": 540,
+  "all_vm_storage_lengths_preserved": true,
+  "all_absolute_jumps_verified": true,
+  "helpers_have_no_existing_bytecode_callers": true,
+  "no_tick_or_timer_probe": true,
+  "native_world_verified": false,
+  "two_client_pve_verified": false,
+  "limitations": [
+    "Only the isolated exact-hash experiment package reuses two exec diagnostics.",
+    "Normal input configs have no bindings for either helper; manual exec behavior is replaced only in this private test package.",
+    "Key -232 is only the ordinary/non-challenge timer branch; challenge GRI uses its existing five-second branch without that probe.",
+    "Absent new stage probes with a received positive control means those sites/helper still require investigation; it does not establish unexecuted game code."
+  ],
+  "at_utc": "2026-12-03T13:44:04.682807+00:00",
+  "runner": "core/test_zone_diagnostics.py",
+  "passed": true,
+  "argument_cases_checked": 4096,
+  "exactly_one_native_report_per_helper_invocation": true,
+  "precise_script_difference_allowlist_verified": true,
+  "original_source_unchanged": true,
+  "checks": [
+    "Both helper bodies retain exact original storage/VM sizes and valid absolute jumps",
+    "Outer null-context skips equal full native-call VM length, independently matching proven InitGame expression",
+    "4096 helper invocations evaluate item540, stage key[-240,-200], actual byte NetMode/LocalPC correctly",
+    "All five callsite variants and both known-working InitGame positive-control variants decode fully",
+    "Only selected script envelopes changed; all package/function headers, tables and other bytes match v3",
+    "Stage probes occur in one-shot functions, not tick/timer loops"
+  ]
+}

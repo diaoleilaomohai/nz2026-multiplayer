@@ -1,0 +1,84 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-03T13:56:59.132662+00:00",
+  "level": "Actual candidate bytecode dataflow/control-flow; no native behavior claim",
+  "candidate_sha256": "988781717e8267795e7bc6d930d9a56f42350abd2fe6c88c45739aab60741b39",
+  "variants": [
+    {
+      "function": "TGOnlineMultiGameRoom.TGOnlineDelegateHandler_NotifyStartMatch",
+      "script_offset": 104023006,
+      "script_bytes": 6637,
+      "vm": 8561,
+      "same_as_v3": true,
+      "console_call": {
+        "vm": 7010,
+        "storage": 5322,
+        "function_index": -2447,
+        "first_argument": {
+          "index": 8402,
+          "name": "TGOnlineMultiGameRoom.TGOnlineDelegateHandler_NotifyStartMatch.OpenCmd"
+        },
+        "second_argument": false
+      },
+      "definition_vm": [
+        7779,
+        8181
+      ],
+      "tail_execution_trace": [
+        7407,
+        7779,
+        8181,
+        8557,
+        7747,
+        7776,
+        7404,
+        6956
+      ],
+      "preexisting_option_append_statements": [],
+      "local_example_before_uin_continuation": "open AD43-Europe_AD43_PBR_Main?listen?MaxPlayers=8?Port=55108?NZLocalRoom=1?NZRoomMode=260?NZRoomMap=540?NZRoomSub=4097?NZRoomRuleType=1?NZRoomRuleValue=30?NZRoomRespawnTime=7?NZRoomMoneyType=2?NZRoomFlags=0",
+      "scripted_ds_endpoint_references_in_command_construction": false
+    },
+    {
+      "function": "TGOnlineMultiGameRoom.TGOnlineDelegateHandler_NotifyStartMatch",
+      "script_offset": 115874586,
+      "script_bytes": 6817,
+      "vm": 8817,
+      "same_as_v3": true,
+      "console_call": {
+        "vm": 7010,
+        "storage": 5330,
+        "function_index": -2447,
+        "first_argument": {
+          "index": 8402,
+          "name": "TGOnlineMultiGameRoom.TGOnlineDelegateHandler_NotifyStartMatch.OpenCmd"
+        },
+        "second_argument": false
+      },
+      "definition_vm": [
+        7779,
+        8181
+      ],
+      "tail_execution_trace": [
+        7407,
+        7779,
+        8181,
+        8557,
+        7747,
+        7776,
+        7404,
+        6956
+      ],
+      "preexisting_option_append_statements": [],
+      "local_example_before_uin_continuation": "open AD43-Europe_AD43_PBR_Main?listen?MaxPlayers=8?Port=55108?NZLocalRoom=1?NZRoomMode=260?NZRoomMap=540?NZRoomSub=4097?NZRoomRuleType=1?NZRoomRuleValue=30?NZRoomRespawnTime=7?NZRoomMoneyType=2?NZRoomFlags=0",
+      "scripted_ds_endpoint_references_in_command_construction": false
+    }
+  ],
+  "findings": [
+    "Both NotifyStartMatch variants contain exactly one scripted Actor.ConsoleCommand call. Its actual first argument is the same local OpenCmd index8402 assigned by the patched local-map URL expressions.",
+    "The local branch executes the two tail assignments, then returns to original Uin/member option appends, then reaches ConsoleCommand(OpenCmd,false). Tail physical file order does not mean the command is assigned after use.",
+    "No DSInfo/SAP/GameServerInfo/IP/port endpoint is read into this command construction and no second scripted ConsoleCommand is present in either handler. The same function bodies are unchanged from v3.",
+    "The active UI StartMatch override was independently decoded earlier and contains no open/travel or NetMode write. This excludes the proposed second open65008 through those inspected script bodies only.",
+    "Native TGClientPingDS.StartPingDS and native connection/error handling remain opaque. This report cannot rule out a separate native DS connection or timeout."
+  ],
+  "next": "Use observed stage/NetMode diagnostics and inspect upstream native error reporting; do not change advertised65008, disable timeouts, or infer port mismatch is fixed."
+}

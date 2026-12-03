@@ -1,0 +1,70 @@
+{
+  "project": "COOP26",
+  "run": "admin-ordinary-20261203-214731-539",
+  "candidate_sha256": "988781717e8267795e7bc6d930d9a56f42350abd2fe6c88c45739aab60741b39",
+  "correction": {
+    "WithdrawnInference": "The v3 initialization guard only includes listen NetMode2 with localPC=true, so this observed invocation does not meet that added guard. This is a fact about the condition, not authorization to broaden it.",
+    "Reason": "Sample and guard occur at different stages separated by Super.PostBeginPlay.",
+    "VerifiedVm": {
+      "NetModeProbe": [
+        0,
+        15
+      ],
+      "LocalPcProbe": [
+        15,
+        25
+      ],
+      "SuperPostBeginPlay": [
+        167,
+        177
+      ],
+      "UiClientGuard": [
+        273,
+        288
+      ],
+      "ActualLocalPcCall": [
+        327,
+        337
+      ]
+    },
+    "Conclusion": "NetMode2 and localPCfalse at function entry were observed. LocalPC at actual initialization guard remains unknown."
+  },
+  "runtime_values": [
+    {
+      "time": "21:48:52",
+      "uin": 100001,
+      "item": 540,
+      "key": -220,
+      "value": -1
+    },
+    {
+      "time": "21:48:52",
+      "uin": 100001,
+      "item": 540,
+      "key": -229,
+      "value": 260
+    },
+    {
+      "time": "21:48:52",
+      "uin": 100001,
+      "item": 540,
+      "key": -222,
+      "value": 4097
+    },
+    {
+      "time": "21:48:52",
+      "uin": 100001,
+      "item": 540,
+      "key": -230,
+      "value": 2
+    },
+    {
+      "time": "21:48:52",
+      "uin": 100001,
+      "item": 540,
+      "key": -239,
+      "value": 0
+    }
+  ],
+  "native_or_multiplayer_success": false
+}

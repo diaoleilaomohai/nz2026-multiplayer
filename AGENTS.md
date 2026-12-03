@@ -48,35 +48,26 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 ## 当前继续工作入口
 
-**当前无活动游戏，v3本轮失败/清理闭环**（[简报](reports/local-host-v3-runtime-summary.json)）：同Map540/mode260/sub4097于21:14:49真实start，40%加载；21:17:52 423d/59 a213同v2失败body（smoke127.0.0.1:65008/ReqCmda11a/FailReason0），7777于15:52/17:22阳性、18:22释放、19:15回房。无可玩HUD/地图完成/NetMode/双端；10Warn前缀及abslog未观测，**不等于所选函数未执行**。367.601s/334样本held exit/归属明确/无错，独立进程TCP/UDP全空、原save/原包未变。最小guard适配没解决加载；下一先审阅authenticated ZONE numeric诊断的no-store路径以观测真实初始化，证明不落库后才候选/独立review，不泛guard/不自行GUI。
+**当前probe-v3活动测试，PVE联机仍未通过。** f3fd…31a8c的[组件](core/reports/zone-diagnostics-v3-verification.json)/[独立review](reports/zone-probes-v3-independent-review.json)闭环：report后Return/padding不可达，-239移Super后guard前VM278，9scripts1093B/全VM+jump/移动root-child四坐标/4096场景通过，无新功能guard。[22:01:26停机部署](reports/zone-probes-v3-deployment.json)原包未变，用户明确“可以，现在测试”，[22:02:31启动](reports/admin-zone-probes-v3-uac-launch.json)controller31856/Ordinary600/SourceCatalog。真实正控/guard前local值/功能/清理待runtime，不另起GUI/UAC，不抢完成。
 
-**最新原包同图对照成功且已清理，无活动实例**（[简报](reports/original-room-control-runtime-summary.json)）：只把workspace物理overlay UTGame从v2换私有原包hash3cb…748b，同账号/Map540/mode260/sub4097/sourcecatalog。20:51:02 room1→20:51:05同smokeStart AD43/65008，20:52:48真实普通PVE场景/人物HUD/任务“穿过下水道区域”/HP及计时28:42，20:54:36计时26:55；无7777、仅9989/动态UDP。319.788s授权精确提前停、288样本/独立进程TCP/UDP全空、原save/原包未变，未验伤害/共享AI/双端。原包可进与v2加载失败形成同图区分，回归收窄到候选listen路径，确切初始化原因未证。core/runtime会诊下一合并**最小host-only初始化适配+诊断**，尚未候选完成/功能未修，避免为纯诊断再多占用户一轮；不泛改guard/不UI bypass。
+probe-v2真实证据/覆盖缺漏保留（[简报](reports/zone-probes-v2-runtime-summary.json)）：988781…741b39于21:47:31起，21:48:47 map540 start、52 -229260/-2302/-2390入口PBP；21:49:13精确stop，106.623s/96样本独立全空/原save原包不变。无加载成败/可玩世界结论；入口Local0在Super前，不能推guard值0或未走。Return前rootNone风险未证引擎后果，旧VM/表达式/mask审阅不足，已由[padding更正](core/reports/zone-padding-correction.json)关闭，旧错不抹。缺-231/232/233不等函数未执行，运行probe-v3可见性仍待验。
 
-**最新SourceCatalog轮已闭环，无活动游戏实例**（[简报](reports/listen-v2-room-runtime-summary.json)）：真实room1 mode260/map540/sub4097→realStart1 smoke→local参数，影溯加载约40%后回大厅。ownedUDP7777仅20:31:52/20:33:02见、20:34:38释放，20:35:56回大厅；545样本target55108阳性0。605.893s后held exit/归属明确/无清理错误，独立game/entry/server/controller/TCP/7777/55108/65008全空，原save/原包未变。地图完成/NetMode未核/无双端，不凭临时UDP验成功。[TDR补证](reports/room-load-return-tdr.json)：423d=ClientMatchStat，a213=ReqStartMatchFail，core独立42B解析指向127.0.0.1:65008/ReqCmd0xa11a/FailReason0，**客户端明确报开局失败，但确切机制仍未证**。
+**位置限制更正**：旧-230/-239在PBP入口VM0/15，SuperPBP在VM167..177，真正host guard在VM288/IsLocalCall327；入口LocalPC0不能推guard时值为0，也不能断言该guard未走。下一仅诊断将-239移到guard前的UIClient非None分支，保入口NetMode/Init正控，Return后不可达padding/完整review一轮闭环，不新增功能。新源码稳定后与已实测NM2历史同节点Git，不等下一功能结果。
 
-原包同图对照现已完成，下一是下面v3阻断核查。NetMode2不走本地初始化而走DSPing、ServerLoadPlayerCharacter缺OnlineDS是静态强线索，未证根因/未修复；不泛guard/不UI bypass，后续GUI仅root/runtime协调。
+- 原包同Map540/mode260/sub4097/sourcecatalog/账号对照，正常房间进入普通PVE场景/人物HUD/下水道任务，计时28:42→26:55；319.788s精确提前清理/独立无残留/原save原包不变。未验共享AI/伤害/双端。见[原包对照](reports/original-room-control-runtime-summary.json)，矩阵E43。
+- v2、v3 listen候选都真实room/start后约40%加载报失败，owned7777仅临时出现后释放、回房，地图完成/NetMode未核。v3于21:14:49 start、21:17:52统计423d/59失败a213同v2 body（smoke127.0.0.1:65008/ReqCmda11a/FailReason0），7777于21:15:52/17:22见、18:22释放、19:15回房；334样本target55108=0，367.601sheld退出/独立进程TCPUDP空/原save原包不变。见[v3简报](reports/local-host-v3-runtime-summary.json)，矩阵E46；临时端口不是ready。
+- v3 2048全byteNM×local真值/真实native语义/VM+jump/独立byteexact通过，动态UIStartMatch完整VM1965无travel/NetMode访问。仅localNM2增加既有PBP/loader初始化，保DS1/remote3，不强写NetMode/Pawn/GRI/loading，10处既存Log→Warn；**真实运行仍失败，Warn/abslog不可见不等函数未执行**。组件/静态强线索不当确证根因/修复。
+- 下一先只读核查authenticated ZONE numeric诊断的no-store路径：精简字段/标记、真实不落库控制流、日志链路与回滚，经独立review才候选/新运行。实际OnlineDS/PC/GRI阶段不可见，不再泛改guard、不UI bypass/盲猜URL/端口。root只指挥，runtime/core执行，用户不负责编码。
+- 探针旧ac9f曾4096参数通过却因context skip55/31小于完整call56/32在复制前被独立阻断，旧失败保留/从未部署。新hash988781…741b39修两uint16并新增真实AST跨度交叉/4096重测，[独立review](reports/zone-probes-independent-review.json)已PASS：9scripts/799B精确mask、全包无既有caller/3输入配置无binding、每helper单次报告。真实server0xa017 key[-240,-200]仅log.Printf后return，无store/reportLocalMatch，-260/结算另路不发。复用exec报告-229正控/-230实际NM/-239local/-231Query失败/-232普通nonchallenge分支/-233RealChar，不改新功能guard/system状态；缺-232或-231不等函数未执行，正控可见而stage缺仍查site/helper。
+- 当前workspace实体overlay为v3 `28b0bf4647048c7237eddf43d983efec5973626729cc69db4406b6300f5262c4`；原包`3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b`未改，旧源CookedPC.source-link保留。替换/Restore只停机，精确junction不递归，禁止写穿其他只读素材。账号只workspace测试DB，level100/exp9574910一行对照有本机备份/精确恢复，原个人save未动。
+- SourceCatalog仅server只读原Client资产，限Ordinary/smoke=true禁native allocator；entry/DB/config/log仍workspace。Go WalkDir不follow Maps根junction造成过假missing，AD43/AD34原文件实有；当前实际图为AD43 Map540，首候选AD34 Map457不能混用。
+- 失败保留：v1将native150/0x96误标<=，真实<，旧guard<2排除Listen2；旧测试/evaluator镜像通过结论撤销，刚起后精确停/226.352s清理。v2<3经真实IsFinishTrain循环独立交叉更正，见[更正](core/reports/listen-guard-correction.json)。旧包/报告绝不改成功。
+- 非smoke ZNStartMatch仍Count1/单成员、随机DSKey与allocator token/共享owner endpoint绑定未证。见[有限静态证据](reports/multiplayer-room-allocation-static.json)，不是关smoke即多人；host可运行后再窄恢复真实成员/广播/peer connect，保留真实ready与生命周期，不重写server或盲改port/key。
+- F8/CUA投递未证实不判Console不可用；真实image首PEB8B读Win32=5/read0/无dump，不绕保护。历史加密日志/原helper进程内Exec配套缺失仍是可观测限制；旧server/listen argv仅大厅/UDP0不证明UE3不支持。详见矩阵E25–E32。
 
-**v3阻断已解除并获本轮测试授权**：hash28b0…5262c4，同长3物理body，2048个全byte NetMode×local真值/原native语义/VM+jump/回读通过，[独立review](reports/local-host-v3-independent-review.json)重构逐字节一致。实际`TGGfxUISceneClient.StartMatch`已全解VM1965/跳转通过，无travel/NetMode写，只关闭UI/设in-match等，保护包逻辑padding限制已记；解包仅sandbox。v3只加mode2 localPC现有初始化分支，保DS1/remote3/no NetMode/Pawn/GRI/loading强写；10处既有Log→Warn诊断。用户已“方便，继续测试”，runtime获停机实体overlay部署+Ordinary600/SourceCatalog/100级/同Map540授权，实际启动/hallready/PVE HUD/人物日志/listen与清理仍待报告，勿抢完成或另起GUI。非smoke Count1/DSKey共享绑定仍[未解决](reports/multiplayer-room-allocation-static.json)，不是关smoke即多人。
+原说明要求管理员GM→原有单机存档→启动游戏，但COOP26仅用隔离专用账号/DB复现权限条件，不碰原个人save。实际账号按当前库核映射，历史preflight100003与真实100001分开；UIN424242未证有效。普通管理员旧清理误报保留，后续持句柄/未知归属不报0已闭环，见[已知启动条件](docs/known-startup.md)。
 
-**候选更正：** native150/0x96真实为整数`<`，v1误标`<=2`/实际<2排除Listen2；v1刚启动静态阻断后精确held stop，226秒清理通过/无功能结论。[core更正](core/reports/listen-guard-correction.json)保留旧错，v2`NetMode<3`/hash2af8…3d96的[6项重测](core/reports/listen-candidate-v2-verification.json)含真实循环交叉，[v2独立复现review](reports/listen-v2-independent-review.json)另立（旧v1review不沿用）。20:15停服物理overlay替换/原包未改；后续真实房间遇catalog漏索引尚未验listen，不热改。
-
-600秒人工基线已闭环（[简报](reports/human-pve-practice-summary.json)）：459样本目标UDP0、清理通过/原save未变；真实练习HUD/过场不算正常房间或多人通过，精确Map/Mode/Sub/NetMode未核。仅workspace测试DB一行成熟进度对照level100/exp9574910已应用，经core review，门槛仍待验。当前v2同大小115973244B/306B四体，只双表Notify加31B listen URL、双表InitGame以`NZLocalRoom` opt-in的`NetMode<3` guard允许0/1/2拒绝Client3，不写NetMode/表/offset/size。overlay已实体隔离，其他素材链接只读、旧源CookedPC.source-link保留；候选/回滚/DB/沙箱不入Git。下一启动等root/runtime协调；[接力页](docs/next-session.md)列当前证据及回滚。
-
-1. 有效server/listen探测151/149样本、目标UDP均0，目标AD34世界未证实。后续F8轮已确认真实大厅，一次F8未见Console/未执行open，144样本UDP0、清理通过（[简报](reports/console-f8-runtime-summary.json)）。只读image工具7项非游戏fixture及独立review通过；host一次采样集成已复审并完成真实300秒轮次：[最新简报](reports/image-ui-runtime-summary.json)。当前游戏身份核验成功，但首个PEB 8B读即Win32=5、read=0/sections空，没有dump，未绕保护；236样本UDP0、控制器约307秒后持句柄清理通过，游戏/entry/controller/sampler/TCP/UDP独立无残留、原save未变。PVE“自建房间/单机训练”定点点击无可见变化，输入投递未证实。下一步先由root/相关agent区分受支持的输入投递和正常进图路径，不重复访问拒绝采样、不盲猜argv或另起GUI/UAC；静态复核未证明UIPI根因。仅用受支持的computer-use API控制UI，不自行混用PowerShell UI Automation替代。仍无native世界或双端PVE成功。
-2. 修正 host/core 的环境变量、helper 位置和 stop-file 生命周期契约；审阅项必须在 native 托管验收前闭环。
-3. 引擎真正加载地图并监听后，再连接真实房间/角色链路；随后安排两个不同身份的客户端进入同一 PVE 实例。
-4. 分别验收玩家、敌人、伤害、死亡/复活、波次/任务进度与结算，再扩展模式。
-
-F8结果有输入投递限制：后续定点UI点击同样未改变大厅画面，computer-use输入是否进入受保护管理员游戏尚未证实。不能把未观察到Console当成F8不可用；后续先区分输入投递与游戏功能。
-
-用户将正常启动说明指向 `E:\夸克\NZ2026\安装说明`。已完整核实实际文件 `安装说明.txt`（单行）：**解压后右键管理员启动 GM 登录器，选择“使用原有单机存档”，再启动游戏。** 此来源明确要求管理员；当前普通权限实验没有复现该条件。如何执行管理员隔离对照由主代理协调，不能把 `RunAsInvoker` 视作等价。详见 [已知启动条件](docs/known-startup.md)。
-
-`host/admin-baseline.ps1` 已准备，Ordinary/NativeWorld 分离；四项独立审阅已由 `sync_recon` 复核闭环。专用账号 `COOP26_baseline` 已在隔离库注册；preflight 的历史输出为 UIN100003/4077B handoff，但本次真实 entry/ZONE 日志为 UIN100001，账号映射须按当前库核验，禁止硬编码。早期未证实存在的 UIN424242不作有效基准。`reports/admin-preflight-verification.json` 的组件检查通过，不代表后续提权游戏清理成功。首次 RunAs 因误用不存在的标准 PS7 路径立即失败：无 UAC、无 PID、无游戏，见 `reports/admin-uac-launch.json`。修正为真实 Store PS7 后正常 RunAs 已运行，180 秒原报告为 `reports/admin-ordinary-20261203-183847-538.json`；已见 shader 初始化与 ZONE 大厅类查询、原 save 未变，但原清理核验误报，后来通过专门管理员清理确认进程退出。普通引擎/大厅协议已恢复，画面未直接验收；原报告仍`ordinary_baseline_verified=false`，不得擅改历史。
-
-完整状态见 [任务看板](docs/taskboard.md)，实测边界见 [证据矩阵](docs/validation.md)。
-
-Git首快照`ca22cc6`、Listen/F8/image组件`31fc13d`及真实image/UI节点`c363424d464676e0a56691920725546df9c71e9f`均已推送main并经SSH远端复核；后两次分别22文件/155829B、12文件/123201B，无dump/截图/沙箱/全局个人文件。后续实际运行节点继续阶段提交，以git log和远端复核为准。当前`project_docs_v2`独占index/commit/push，开发agent声明稳定清单后才纳入，禁止并行写index。全局个人文件及备份仅在本机`.codex`，绝不暂存本仓库。
-
+Git最新已push main并SSH远端复核为`39c633af61402a3de1a22149e602fa50a816c81e`（v3失败完整节点，9files/144932B）；`63d199d`为v3源码/验证、`1b0bec8`为原包同图成功。当前`project_docs_v2`独占index/commit/push，稳定allowlist后阶段提交；全局个人文件/备份只本机.codex，不入仓库。当前更精简接力编辑随下一实质节点纳，不为文字单独commit。
 ## 运行与记录规则
 
 - 用户已授权把相关进度、研究源码/文档/精简证据提交并推送 `git@github.com:diaoleilaomohai/nz2026-multiplayer.git`。当前 Git 负责人为 `project_docs`；按稳定快照 allowlist、小步提交、复核暂存范围/敏感信息/大文件后推送，记录真实 commit 与远端结果。不上传 sandbox、个人存档、游戏资源/复制EXE、第三方依赖、构建二进制、全局个人AGENTS。详细规范见 [development.md](docs/development.md)。

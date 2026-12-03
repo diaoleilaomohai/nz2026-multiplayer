@@ -1,0 +1,668 @@
+{
+  "plan": {
+    "project": "COOP26",
+    "mode": "Ordinary",
+    "instance": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01",
+    "entry": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\client-entry.exe",
+    "entry_args": [
+      "-game-root",
+      "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client",
+      "-account",
+      "COOP26_baseline",
+      "-server",
+      "127.0.0.1",
+      "-port",
+      "55105",
+      "-panel",
+      "http://127.0.0.1:55180",
+      "-wait=true",
+      "--",
+      "-windowed",
+      "-ResX=1280",
+      "-ResY=720",
+      "-abslog=D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-ordinary-20261203-214731-539\\native.log"
+    ],
+    "engine": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "engine_working_directory": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64",
+    "seconds": 600,
+    "log_directory": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-ordinary-20261203-214731-539",
+    "host_command": [
+      "host.ps1",
+      "-Action",
+      "Start",
+      "-GameRoot",
+      "E:\\夸克\\NZ2026\\本体\\NZ26\\Client"
+    ],
+    "catalog_game_root": "E:\\夸克\\NZ2026\\本体\\NZ26\\Client",
+    "catalog_read_only": true,
+    "host_mode": "infrastructure-only-smoke; native world is a separate direct engine probe",
+    "ports": {
+      "panel_tcp": 55180,
+      "native_probe_udp": 55108,
+      "zone_tcp": 55106,
+      "role_tcp": 55105
+    },
+    "effects": [
+      "Uses only copied runtime, dedicated Data and task-owned processes.",
+      "Read-only use of CookedPC/Movies/Splash resource junctions.",
+      "No original Data, system settings, firewall or existing VM changes.",
+      "Stops its own engine, entry and host when the bounded probe finishes."
+    ],
+    "native_multiplayer_verified": false,
+    "lifecycle_controls": [
+      "A candidate process is assigned ownership only after mapping, parent, name and held-handle creation-time checks.",
+      "Game, entry, descendants and host cleanup are independent error-handled steps.",
+      "Unknown ownership is reported as unresolved; invisible image paths are not counted as zero.",
+      "No preexisting game/entry/managed host is reused or terminated."
+    ]
+  },
+  "elevated_admin": true,
+  "samples": [
+    {
+      "game_pid": null,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:32.5892248Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:33.9048049Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:34.9734368Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:36.0309722Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:37.0902965Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:38.2000189Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:39.3222868Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:40.4270880Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:41.5372042Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:42.6131453Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:43.6763239Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:44.7725127Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:45.8623917Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:46.9446621Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:48.0342642Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:49.1375546Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:50.2198574Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:51.3270543Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:52.4199028Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:53.4976089Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:54.5956546Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:55.6957122Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:56.7879020Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:57.8744690Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:47:58.9669596Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:00.0757378Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:01.1664296Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:02.2506899Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:03.3454949Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:04.4265041Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:05.5300226Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:06.6256220Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:07.7257821Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:08.8051281Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:09.9077584Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:11.0107952Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:12.1012156Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:13.2033959Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:14.3025089Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:15.3955097Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:16.4957651Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:17.5816953Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:18.6588569Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:19.7680542Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:20.8639211Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:21.9663800Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:23.0675304Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:24.1672840Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:25.2681341Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:26.3733273Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:27.4791035Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:28.5693610Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:29.6653936Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:30.7659601Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:31.8516249Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:32.9639275Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:34.0409720Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:35.1279939Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:36.2036423Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:37.2721607Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:38.3675276Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:39.4507874Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:40.5534681Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:41.6548184Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:42.7467487Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:43.8500736Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:44.9405560Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:46.0303022Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:47.1265249Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:48.1993135Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:49.2927454Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:50.3949467Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:51.4698814Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:52.5689485Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:53.6742073Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:54.7826296Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:55.8934426Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:56.9937222Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:58.0949085Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:48:59.1686428Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:00.2673312Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:01.3596374Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:02.4368077Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:03.5433233Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:04.6276856Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:05.7394832Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:06.8190890Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:07.9186285Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:09.0211768Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:10.1163242Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:11.2091722Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:12.2906402Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:13.3763634Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:14.4594779Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": true,
+      "at_utc": "2026-12-03T13:49:15.5309483Z",
+      "udp": []
+    },
+    {
+      "game_pid": 42896,
+      "entry_alive": false,
+      "at_utc": "2026-12-03T13:49:16.6075463Z",
+      "udp": []
+    }
+  ],
+  "monitoring_warnings": [],
+  "ordinary_baseline_verified": false,
+  "native_multiplayer_verified": false,
+  "lifecycle_validation": {
+    "cleanup_stages_independent": true,
+    "candidate_committed_only_after_held_identity_check": true,
+    "preflight_rejected_preexisting_sessions": true,
+    "actual_owned_exit_verified": true
+  },
+  "entry_pid": 27256,
+  "owned_game_identity": {
+    "parent_pid": 27256,
+    "image_path_visible": true,
+    "mapping_verified": true,
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "process_handle_held": true,
+    "created": "2026-12-03T21:47:32.5384890+08:00",
+    "pid": 42896
+  },
+  "entry_exited": true,
+  "entry_exit_code": 0,
+  "native_log_present": false,
+  "note": "Evidence collection only. Review engine/ROLE logs for actual authentication and map load; process survival is insufficient. NativeWorld is a direct probe, not a joined multiplayer room.",
+  "source_save_unchanged": true,
+  "owned_game_exited": true,
+  "ownership_unresolved": false,
+  "residual_instance_game_processes": 0,
+  "tcp_listeners_after_stop": 0,
+  "cleanup_errors": [],
+  "controller_elapsed_seconds": 106.623
+}

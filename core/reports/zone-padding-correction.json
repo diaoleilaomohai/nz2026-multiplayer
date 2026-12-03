@@ -1,0 +1,39 @@
+{
+  "project": "COOP26",
+  "date": "2026-12-03",
+  "previous_probe_sha256": "988781717e8267795e7bc6d930d9a56f42350abd2fe6c88c45739aab60741b39",
+  "corrected_probe_sha256": "f3fd30688770467f2d2cf9ea3279bb8e229e84700ba988b527594fac75c31a8c",
+  "status": "Core structural checks and runtime-owner independent artifact review passed; eligible for bounded diagnostic deployment, no engine/world outcome claimed",
+  "previous_runtime_evidence": {
+    "start": "2026-12-03 21:47:31 Asia/Shanghai",
+    "room_start": "21:48:47; map540/mode260/sub4097",
+    "authenticated_reports": "21:48:52: -229=260, -230=2, -239=0",
+    "stop": "21:49:13 controlled ownership-scoped stop, not an observed crash",
+    "interpretation": "Both helper reports executed. Entry IsLocalPC=0 precedes Super.PostBeginPlay and does not establish the later guard value. No playable world was verified."
+  },
+  "defect": "Probe v2 filled fixed storage/VM budgets with reachable root ObjectConst(None) expressions. Read-only state is insufficient: the shipping VM may execute root expressions with Result=null. Earlier tests decoded but did not model the Result sink or padding reachability.",
+  "correction": [
+    "Both helper bodies now copy their original void Return/Noop directly after the proven native report expression, before all reference-width padding; EndOfScript remains last.",
+    "The ServerLoad Query failure envelope [119,181) now duplicates its immediately following original void Return directly after the probe. Its original Return [181,183) and every original branch target remain intact; the three ObjectNone padding roots cannot execute.",
+    "Existing ten-byte ShowMoveStats call moves from entry VM15 to VM278, immediately before unchanged PBP guard VM288. Super/setup execute first. Only the existing UIClient!=None path reports -239. Three crossed jump operands per variant relocate; total storage/VM lengths stay fixed."
+  ],
+  "closed_core_checks": [
+    "Full AST decode, declared VM/storage lengths and every absolute jump landing on root boundaries",
+    "All helper context skips independently equal complete nested expression VM extents; three report arguments and final EOP",
+    "Helper reachable roots are exactly report Context then copied void Return/Noop; all ObjectNone padding is unreachable",
+    "All five stage sites are CFG-reachable and no probe is on a CFG cycle; no introduced reference literal is reachable",
+    "Every moved original PBP root/child retains its semantic AST and all four storage/VM coordinates relocate exactly; real guard unchanged",
+    "4096 argument cases across byte NetMode, both LocalPC states and four stage keys remain inside no-store range",
+    "Precise mutation allowlist includes only selected script envelopes and PBP move spans; package/function headers, tails, tables and unrelated bytes are unchanged",
+    "Original helper void Return tails and virtual call signatures retained; original package bytecode has no existing helper callers"
+  ],
+  "independent_checks_owner": "runtime agent: exact artifact, separately reconstructed bytes/CFG, no-store Go branch, decoded input bindings and duplicate-export scope",
+  "independent_evidence": "reports/zone-probes-v3-independent-review.json",
+  "evidence": "core/reports/zone-diagnostics-v3-verification.json",
+  "limitations": [
+    "Static checks do not prove shipping VM behavior or successful world initialization.",
+    "Key -232 covers only the ordinary/non-challenge timer branch.",
+    "A missing -239 with received -230 may mean UIClient==None; it is not a false LocalPC reading.",
+    "Native inherited Super/Player assignment order and the current controller's identity remain unobserved; no guard is broadened."
+  ]
+}

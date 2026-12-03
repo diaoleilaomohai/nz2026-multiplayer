@@ -186,3 +186,17 @@ byte NetMode value and both local-controller states. The compressed UI evidence
 needed by that test can be reproduced with `read_compressed_ui.py` into
 `sandbox/TGameGfxUI-allchunks.private`; its concatenated chunks are private
 analysis data with unrecovered virtual padding, never a deployable package.
+
+The subsequent `build_zone_diagnostics.py` candidate uses the game's existing
+authenticated action-report channel for a small set of one-shot stage markers.
+The server's diagnostic keys [-240,-200] are handled without persistence.
+Its existing InitGame marker is the positive control; PBP reports actual
+NetMode and local-controller state. Probe v2 actually reported NetMode=2 and
+entry LocalPC=0, then was stopped under ownership control. The entry observation
+preceded Super/setup and cannot decide the later guard. Probe v3 moves the
+existing LocalPC report immediately before that unchanged guard and returns
+before all reference-width padding. See `reports/zone-diagnostics-v3-verification.json`,
+`reports/zone-padding-correction.json`, and `reports/zone-context-correction.json`
+for exact limits and retained earlier defects. Both earlier listen candidates failed to reach a playable
+world, while the same-map original control succeeded; no two-client result
+has been validated.

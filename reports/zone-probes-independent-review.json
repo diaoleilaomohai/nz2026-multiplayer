@@ -1,0 +1,143 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-03T13:45:49.292979+00:00",
+  "passed": true,
+  "level": "Independent fixed-artifact static review; real engine pending",
+  "candidate_sha256": "988781717e8267795e7bc6d930d9a56f42350abd2fe6c88c45739aab60741b39",
+  "base_v3_sha256": "28b0bf4647048c7237eddf43d983efec5973626729cc69db4406b6300f5262c4",
+  "source_sha256": "3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b",
+  "different_bytes": 799,
+  "exact_difference_mask_verified": true,
+  "headers_tables_other_bytes_unchanged": true,
+  "changed_script_count": 9,
+  "functions": [
+    {
+      "function": "TGGame.InitGame",
+      "script_offset": 104029706,
+      "change": "Only int32 key -221 to -229; actual MapId and ModeId preserved"
+    },
+    {
+      "function": "TGGame.InitGame",
+      "script_offset": 115971681,
+      "change": "Only int32 key -221 to -229; actual MapId and ModeId preserved"
+    },
+    {
+      "function": "TGPlayerController.SetLightEnvironment",
+      "script_offset": 15744375,
+      "storage": 145,
+      "vm": 233,
+      "arguments": "item540, key parameter I, ByteToInt(WorldInfo.NetMode)",
+      "no_branch_timer_state_assignment": true,
+      "one_native_report": true
+    },
+    {
+      "function": "TGPlayerController.ShowMoveStats",
+      "script_offset": 15879437,
+      "storage": 397,
+      "vm": 501,
+      "arguments": "item540, key-239, BoolToInt(IsLocalPlayerController())",
+      "no_branch_timer_state_assignment": true,
+      "one_native_report": true
+    },
+    {
+      "function": "TGPlayerController.PostBeginPlay",
+      "script_offset": 103973921,
+      "envelope": [
+        0,
+        56
+      ],
+      "stage_key": -230,
+      "full_vm_and_jumps_valid": true
+    },
+    {
+      "function": "TGPlayerController.PostBeginPlay",
+      "script_offset": 115969515,
+      "envelope": [
+        0,
+        56
+      ],
+      "stage_key": -230,
+      "full_vm_and_jumps_valid": true
+    },
+    {
+      "function": "TGPlayerController.ServerLoadPlayerCharacter",
+      "script_offset": 103970832,
+      "envelope": [
+        119,
+        181
+      ],
+      "stage_key": -231,
+      "full_vm_and_jumps_valid": true
+    },
+    {
+      "function": "TGPlayerController.CharacterProcessingComplete",
+      "script_offset": 15667560,
+      "envelope": [
+        94,
+        156
+      ],
+      "stage_key": -232,
+      "full_vm_and_jumps_valid": true
+    },
+    {
+      "function": "TGPlayerController.RealCharacterProcessingComplete",
+      "script_offset": 15668020,
+      "envelope": [
+        79,
+        157
+      ],
+      "stage_key": -233,
+      "full_vm_and_jumps_valid": true
+    }
+  ],
+  "original_whole_package_virtual_final_helper_callers": 0,
+  "new_helper_calls": {
+    "SetLightEnvironment": [
+      103973921,
+      115969515,
+      103970951,
+      15667654,
+      15668099
+    ],
+    "ShowMoveStats": [
+      103973936,
+      115969530
+    ]
+  },
+  "input_config_checks": [
+    {
+      "file": "DefaultInput.ini",
+      "sha256": "ddd80c9a54c47b008a5f4c29b5619f94fb03810a3416e40ad9f97fcb7a54bcef",
+      "decrypted": true,
+      "helper_names_present": false
+    },
+    {
+      "file": "DefaultInputDefaults.ini",
+      "sha256": "3c6cba7d853c83977082328ab9367094111a2675f1b7cc4e48503dd15876c3c7",
+      "decrypted": true,
+      "helper_names_present": false
+    },
+    {
+      "file": "DefaultGearInput.ini",
+      "sha256": "aed3da40539fb5bd48d1f39172af2d97ccbfbe07c26cde02b91ba9b8b733518f",
+      "decrypted": true,
+      "helper_names_present": false
+    }
+  ],
+  "server_no_store": {
+    "binary_sha256": "4ab06df2ad48ba515019cb9bdd702f2fb8168f637a42a0c5512e5d97848fe709",
+    "command": "0xa017",
+    "condition": "Unsigned(key+240)<=40, i.e. -240<=key<=-200 inclusive",
+    "branch": "0x1405ce0cf..0x1405ce23a",
+    "behavior": "Read item/key/value; format local-evidence log; log.Printf; return handled. No store/reportLocalMatch call on this branch.",
+    "exclusion": "key-260 and reserved large negative settlement range route elsewhere; none emitted by these callsites"
+  },
+  "limitations": [
+    "Existing exec helper behavior is replaced only inside this private test artifact. No normal input binding or package Virtual/Final caller was found; unknown native callers cannot be excluded statically.",
+    "Reports use the established authenticated TGOnlineClient native call; no new wire injector or authentication bypass.",
+    "One report per reached callsite per invocation; no new Tick, repeating timer or game-state assignment. Existing function invocations may repeat.",
+    "-231 observes OnlineDS==None OR QueryPlayerInfo failure, not ServerLoad entry; absence does not prove that function did not execute.",
+    "-232 observes only ordinary/nonChallenge 0.1s timer branch. Challenge GRI takes the unchanged 5s branch without this probe.",
+    "-233 occurs immediately before the existing completion flag write; probe itself does not write that flag. Missing probes require investigation even when -229 positive control arrives."
+  ]
+}

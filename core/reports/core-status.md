@@ -159,6 +159,68 @@ root is a junction that this traversal does not follow. The host is separating
 its smoke catalog's read-only source Client path from the still-isolated
 patched game Client path. This catalog failure does not test listen behavior.
 No candidate NetDriver, target map/world, or two-client PVE success is claimed.
+
+The subsequent original-package control, with the same real room/map 540,
+mode 260, submode 4097 and source catalog, reached a playable ordinary PVE HUD.
+V2 listen and the local-host V3 candidate both instead displayed loading,
+temporarily acquired process-owned UDP 7777, then sent ClientMatchStat followed
+by ReqStartMatchFail and returned to the lobby. No target UDP 55108 appeared.
+UDP 7777 is an observed temporary socket, not world readiness or confirmed
+NetMode. The current InitGame reads URL Port but contains no SetPort call, so
+the unbound option 55108 cannot alone establish failed listening support.
+
+V3 adds only local ListenServer initialization to the existing PBP client path
+and ServerLoadPlayerCharacter local path, with two exec helper bodies unmodified
+at that stage. Exact truth tables across every byte NetMode/local state preserve
+DedicatedServer and remote Client behavior. Its candidate hash is
+`28b0bf4647048c7237eddf43d983efec5973626729cc69db4406b6300f5262c4`.
+Ten selected LogInternal calls were converted to existing one-argument
+WarnInternal shapes without changing their messages or flow, but none were
+visible at runtime. This does not prove their functions were not executed.
+
+The next bounded candidate observes the already-proven authenticated ZONE
+`OnlinRequest_NtfRoleFigureActionReport` channel. The shipped server only logs
+keys [-240,-200] then returns without persistent updates. Two previously
+unbound exec diagnostics are reused only in the private test package; no
+function header, serialized length, VM length or package table changes.
+`build_zone_diagnostics.py` and `test_zone_diagnostics.py` verify exact script
+mutation bounds, full jumps/VM lengths and 4096 report argument cases.
+Probe v2 SHA256 was
+`988781717e8267795e7bc6d930d9a56f42350abd2fe6c88c45739aab60741b39`.
+The earlier unrun probe candidate `ac9f8d57...` was withdrawn after independent
+review found its outer null-context skip one VM byte short in each helper.
+The new check independently compares the declared skip with the decoded nested
+native call's full VM span. Old bytes fail (55/56 and 31/32); corrected bytes
+pass (56/56 and 32/32). See `zone-context-correction.json` and the retained
+`zone-diagnostics-v2-verification.json`; the old report is retained.
+
+The actual 21:47:31 run received map540 room start at 21:48:47 and authenticated
+-229=260, -230=2, -239=0 at 21:48:52. It was stopped under precise process
+ownership at 21:49:13 because root ObjectNone padding before Return had not been
+reviewed for a null VM Result sink. This was not an observed crash. Both helper
+reports worked, but entry LocalPC=0 occurred before Super.PostBeginPlay/setup;
+it cannot establish the later guard's value or the identity of that controller.
+
+Probe v3 SHA256 is
+`f3fd30688770467f2d2cf9ea3279bb8e229e84700ba988b527594fac75c31a8c`.
+Both helpers now report then immediately execute their copied original void
+Return. Query failure duplicates its following Return before padding and leaves
+the original Return/targets intact. Every added reference-width padding root is
+CFG-unreachable. The existing LocalPC call moves to VM278 immediately before
+unchanged PBP guard VM288, after Super/setup and only on UIClient!=None. Three
+crossed jump operands per variant relocate; all original root/child AST and
+storage/VM coordinates are checked. Full execution structure and 4096 argument
+cases pass in `zone-diagnostics-v3-verification.json`; the runtime owner's
+independent artifact review also passed in
+`../../reports/zone-probes-v3-independent-review.json`. See `zone-padding-correction.json` for the retained
+v2 defect, runtime evidence, exact correction and observation limits.
+
+Keys identify InitGame positive control (-229), PBP NetMode (-230), PBP actual
+local-controller state (-239), ServerLoad query failure (-231), ordinary
+CharacterProcessing timer branch (-232), and RealCharacterProcessing (-233).
+The challenge GRI path uses a separate existing five-second timer and does not
+emit -232. Absent stage signals require interpreting the positive control and
+helper validity; they must not be equated with absent game code.
 No native DS success, two-client match, shared AI state, damage, death/respawn,
 or wave/progress synchronization has yet been verified. A relay, successful
 lobby login, or fabricated ready JSON cannot satisfy this goal.

@@ -1,0 +1,16 @@
+{
+  "At": "2026-12-03T22:01:26.5095496+08:00",
+  "Candidate": "zone-probes-v3",
+  "CandidatePath": "D:\\work\\nz2026-multiplayer\\sandbox\\zone-probes-v3\\UTGame.zone-probes.u",
+  "CandidateSha256": "F3FD30688770467F2D2CF9EA3279BB8E229E84700BA988B527594FAC75C31A8C",
+  "OverlayPath": "D:\\work\\nz2026-multiplayer\\sandbox\\asset-overlay-listen-v1\\UTGame.u",
+  "OverlayPhysical": true,
+  "StoppedRuntimeCount": 0,
+  "BeforeOverlaySha256": "988781717E8267795E7BC6D930D9A56F42350ABD2FE6C88C45739AAB60741B39",
+  "SourceSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SourceUnchanged": true,
+  "IndependentReview": "reports/zone-probes-v3-independent-review.json",
+  "CoreVerification": "core/reports/zone-diagnostics-v3-verification.json",
+  "Rollback": "sandbox/local-host-candidate-v1/UTGame.local-host.u",
+  "RuntimeVerified": false
+}

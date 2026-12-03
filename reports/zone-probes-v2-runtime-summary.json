@@ -1,0 +1,126 @@
+{
+  "Project": "COOP26",
+  "AtUtc": "2026-12-03T13:52:25.677984+00:00",
+  "Level": "Real authenticated room start and numeric initialization probes; stopped for diagnostic structure review before PVE outcome",
+  "Candidate": "zone-probes-v2",
+  "CandidateSha256": "988781717e8267795e7bc6d930d9a56f42350abd2fe6c88c45739aab60741b39",
+  "Run": "admin-ordinary-20261203-214731-539",
+  "ControllerPid": 9352,
+  "EntryPid": 27256,
+  "Game": {
+    "parent_pid": 27256,
+    "image_path_visible": true,
+    "mapping_verified": true,
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "process_handle_held": true,
+    "created": "2026-12-03T21:47:32.5384890+08:00",
+    "pid": 42896
+  },
+  "Room": {
+    "Created": "21:48:44",
+    "Start": "21:48:47",
+    "Mode": 260,
+    "Map": 540,
+    "SubMode": 4097,
+    "Members": 1,
+    "SmokeEndpoint": "127.0.0.1:65008"
+  },
+  "ProbeObservations": [
+    {
+      "time": "21:48:52",
+      "uin": 100001,
+      "item": 540,
+      "key": -220,
+      "value": -1
+    },
+    {
+      "time": "21:48:52",
+      "uin": 100001,
+      "item": 540,
+      "key": -229,
+      "value": 260
+    },
+    {
+      "time": "21:48:52",
+      "uin": 100001,
+      "item": 540,
+      "key": -222,
+      "value": 4097
+    },
+    {
+      "time": "21:48:52",
+      "uin": 100001,
+      "item": 540,
+      "key": -230,
+      "value": 2
+    },
+    {
+      "time": "21:48:52",
+      "uin": 100001,
+      "item": 540,
+      "key": -239,
+      "value": 0
+    }
+  ],
+  "AbsentProbeKeys": [
+    -231,
+    -232,
+    -233
+  ],
+  "SampleCount": 96,
+  "Target55108Samples": 0,
+  "ControllerElapsedSeconds": 106.623,
+  "Stop": "21:49:13 exact held game stop; entry and original controller finally cleanup",
+  "Cleanup": {
+    "GameExited": true,
+    "EntryExited": true,
+    "OwnershipUnresolved": false,
+    "ResidualInstanceGames": 0,
+    "TcpAfterStop": 0,
+    "Errors": [],
+    "IndependentCheckAt": "21:50:20+08:00",
+    "IndependentRuntimeProcesses": 0,
+    "IndependentObservedUdp7777_55108_55181_65008": 0,
+    "ControllerExited": true
+  },
+  "SourceSaveSha256": "dd125005bbae5f124acfe8bea5ec5172ac5ca50036f8618a72c4a4521d17aded",
+  "SourceSaveUnchanged": true,
+  "SourcePackageSha256": "3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b",
+  "Interpretation": [
+    "Actual authenticated InitGame positive control was received: item540/key-229/value260.",
+    "At least one actual PostBeginPlay invocation reported NetMode2 and IsLocalPlayerController false. This identifies that controller only; it does not establish all controllers or their ownership.",
+    "The localPC=false probe was at PostBeginPlay VM15, before Super.PostBeginPlay VM167..177. The actual guard calls IsLocalPlayerController at VM327..337, conditional on UIClient. Entry value cannot establish the later guard value.",
+    "The two helper calls each emitted a report. Later padding literal safety was not established; stop was controlled and no engine exception was observed.",
+    "No -231/-232/-233 before stop does not prove their functions never executed. -231 is OnlineDS None or Query failure; -232 only ordinary/nonChallenge timer branch.",
+    "Run ended early for static diagnostic execution-structure review. No loading failure, playable HUD, timeout or PVE result was observed."
+  ],
+  "DiagnosticRisk": "Reachable root ObjectConst(None) padding may receive a null result sink in shipping VM. All padding must become unreachable before another run; the previous independent review only established sizes/jumps/dataflow.",
+  "TwoClientPveVerified": false,
+  "PbpProbeOrderCorrection": {
+    "WithdrawnInference": "The v3 initialization guard only includes listen NetMode2 with localPC=true, so this observed invocation does not meet that added guard. This is a fact about the condition, not authorization to broaden it.",
+    "Reason": "Sample and guard occur at different stages separated by Super.PostBeginPlay.",
+    "VerifiedVm": {
+      "NetModeProbe": [
+        0,
+        15
+      ],
+      "LocalPcProbe": [
+        15,
+        25
+      ],
+      "SuperPostBeginPlay": [
+        167,
+        177
+      ],
+      "UiClientGuard": [
+        273,
+        288
+      ],
+      "ActualLocalPcCall": [
+        327,
+        337
+      ]
+    },
+    "Conclusion": "NetMode2 and localPCfalse at function entry were observed. LocalPC at actual initialization guard remains unknown."
+  }
+}

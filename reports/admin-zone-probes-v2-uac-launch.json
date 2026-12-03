@@ -1,0 +1,12 @@
+{
+  "At": "2026-12-03T21:47:31.0430868+08:00",
+  "ControllerPid": 9352,
+  "ControllerCreated": "2026-12-03T21:47:31.1574340+08:00",
+  "Mode": "Ordinary",
+  "Seconds": 600,
+  "SourceCatalog": true,
+  "Candidate": "zone-probes-v2",
+  "CandidateSha256": "988781717e8267795e7bc6d930d9a56f42350abd2fe6c88c45739aab60741b39",
+  "AdminLaunch": "Normal RunAs",
+  "RuntimeVerified": false
+}
