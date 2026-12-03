@@ -2,9 +2,10 @@
 [CmdletBinding()]
 param(
     [ValidateSet('Ordinary','NativeWorld','ListenWorld')][string]$Mode='Ordinary',
-    [ValidateRange(15,300)][int]$Seconds=180,
+    [ValidateRange(15,600)][int]$Seconds=180,
     [uint32]$Uin=0,
     [string]$ImageSamplePython,
+    [switch]$SourceCatalog,
     [switch]$DryRun,
     [switch]$ValidateOnly
 )
@@ -15,6 +16,8 @@ $instance=Join-Path $root 'sandbox\host-pve-01'
 $client=Join-Path $instance 'Client'
 $entry=Join-Path $instance 'client-entry.exe'
 $game=Join-Path $client 'Binaries\Win64\TGame.exe'
+$catalogRoot=if($SourceCatalog){Join-Path ((Get-Content -LiteralPath (Join-Path $instance 'instance.json') -Raw | ConvertFrom-Json).source_root) 'Client'}else{$client}
+if($SourceCatalog -and $Mode -ne 'Ordinary'){throw 'SourceCatalog is only supported for the ordinary client with native-disabled smoke infrastructure.'}
 $stamp=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $run=Join-Path $instance "Logs\admin-$($Mode.ToLower())-$stamp"
 $nativeLog=Join-Path $run 'native.log'
@@ -28,7 +31,9 @@ $entryArgs=@('-game-root',$client)+$identityArgs+@('-server','127.0.0.1','-port'
 $plan=[ordered]@{
     project='COOP26'; mode=$Mode; instance=$instance; entry=$entry; entry_args=$entryArgs; engine=$game
     engine_working_directory=(Split-Path $game -Parent); seconds=$Seconds; log_directory=$run
-    host_command=@('host.ps1','-Action','Start','-GameRoot',$client)
+    host_command=@('host.ps1','-Action','Start','-GameRoot',$catalogRoot)
+    catalog_game_root=$catalogRoot
+    catalog_read_only=$true
     host_mode='infrastructure-only-smoke; native world is a separate direct engine probe'
     ports=@{role_tcp=55105;zone_tcp=55106;panel_tcp=55180;native_probe_udp=55108}
     effects=@('Uses only copied runtime, dedicated Data and task-owned processes.','Read-only use of CookedPC/Movies/Splash resource junctions.','No original Data, system settings, firewall or existing VM changes.','Stops its own engine, entry and host when the bounded probe finishes.')
@@ -74,7 +79,7 @@ $sourceSaveBefore=(Get-FileHash -LiteralPath $sourceSave -Algorithm SHA256).Hash
 $controllerStarted=[DateTime]::UtcNow
 $report=[ordered]@{plan=$plan; elevated_admin=$true; samples=@();monitoring_warnings=@(); ordinary_baseline_verified=$false; native_multiplayer_verified=$false; lifecycle_validation=@{preflight_rejected_preexisting_sessions=$true;candidate_committed_only_after_held_identity_check=$true;cleanup_stages_independent=$true;actual_owned_exit_verified=$null}}
 try {
-    & (Join-Path $PSScriptRoot 'host.ps1') -Action Start -GameRoot $client | Out-Host
+    & (Join-Path $PSScriptRoot 'host.ps1') -Action Start -GameRoot $catalogRoot | Out-Host
     $hostStarted=$true
     $ownedHostPid=[int]((Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json).pid)
     $hostDeadline=[DateTime]::UtcNow.AddSeconds(15)

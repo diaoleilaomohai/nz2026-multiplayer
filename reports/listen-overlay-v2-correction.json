@@ -1,0 +1,20 @@
+{
+  "At": "2026-12-03T20:15:11.0080987+08:00",
+  "PreviousRun": "admin-ordinary-20261203-201043-202",
+  "OldCandidateConclusion": "Interrupted due to static operator-semantics blocker; no functional capability conclusion",
+  "OldRunGameExit": true,
+  "OldRunCleanupErrors": [],
+  "OldRunSourceSaveUnchanged": true,
+  "OldRunElapsedSeconds": 226.352,
+  "IndependentResidualProcesses": 0,
+  "IndependentTcp": 0,
+  "IndependentTargetUdp": 0,
+  "OverlayPackagePhysical": true,
+  "OverlayPath": "D:\\work\\nz2026-multiplayer\\sandbox\\asset-overlay-listen-v1\\UTGame.u",
+  "NewCandidateSha256": "2AF8C4D175571CA4D91E41A7B76491F03C251D0DB1975FA97B703582257F3D96",
+  "SourcePackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SourceUnchanged": true,
+  "Guard": "NetMode < 3 plus NZLocalRoom=1",
+  "Note": "v1 native150 was <, not <=; v2 only changes both InitGame comparison constants 2 to 3",
+  "RuntimeListenVerified": false
+}

@@ -1,0 +1,22 @@
+{
+  "project": "COOP26",
+  "level": "Mature-level controlled comparison; tutorial gate not proven",
+  "account": "COOP26_baseline",
+  "uin": 100001,
+  "database_private": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Data\\save.sqlite3",
+  "backup_private": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Backups\\mature-level-20261203-200423-563222\\before.sqlite3",
+  "before": null,
+  "after": [
+    100,
+    9574910
+  ],
+  "affected_rows": 1,
+  "source_save_sha256_before": "dd125005bbae5f124acfe8bea5ec5172ac5ca50036f8618a72c4a4521d17aded",
+  "source_save_unchanged": true,
+  "credential_columns_read": false,
+  "credential_tables_modified": false,
+  "other_game_state_modified": false,
+  "runtime_gate_cleared_verified": false,
+  "rollback": "Run this tool restore --stopped-confirmed --manifest <this private manifest>; it deletes only the exact inserted row if unchanged.",
+  "manifest_private": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Backups\\mature-level-20261203-200423-563222\\manifest.json"
+}

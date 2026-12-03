@@ -1,0 +1,13 @@
+{
+  "At": "2026-12-03T20:26:47.5510746+08:00",
+  "ControllerPid": 31472,
+  "CreatedUtc": "2026-12-03T12:26:47.5248542Z",
+  "Mode": "Ordinary",
+  "Seconds": 600,
+  "Candidate": "v2",
+  "CandidateSha256": "2AF8C4D175571CA4D91E41A7B76491F03C251D0DB1975FA97B703582257F3D96",
+  "SourceCatalogReadOnly": "E:\\夸克\\NZ2026\\本体\\NZ26\\Client",
+  "ClientRoot": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client",
+  "SmokeInfrastructure": true,
+  "NativeMultiplayerVerified": false
+}

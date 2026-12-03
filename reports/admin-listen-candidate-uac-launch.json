@@ -1,0 +1,12 @@
+{
+  "At": "2026-12-03T20:10:42.8658593+08:00",
+  "ControllerPid": 43716,
+  "CreatedUtc": "2026-12-03T12:10:42.8347507Z",
+  "Mode": "Ordinary",
+  "Seconds": 600,
+  "Purpose": "Human normal-room start with isolated listen candidate and mature-level comparison",
+  "CandidateSha256": "3116D05AD6A9E35220C41D9031DAF0C09B56F22DE0E98F80779E394062CA9EC9",
+  "SourcePackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SmokeInfrastructure": true,
+  "NativeMultiplayerVerified": false
+}

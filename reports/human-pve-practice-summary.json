@@ -1,0 +1,72 @@
+{
+  "Project": "COOP26",
+  "At": "2026-12-03T19:59:40.3405597+08:00",
+  "Level": "Human-assisted real isolated PVE practice baseline; no normal room-start or multiplayer claim",
+  "RawReport": "D:\\work\\nz2026-multiplayer\\reports\\admin-ordinary-20261203-194837-234.json",
+  "OwnedGame": {
+    "created": "2026-12-03T19:48:38.693646+08:00",
+    "mapping_verified": true,
+    "parent_pid": 38680,
+    "pid": 38708,
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "process_handle_held": true,
+    "image_path_visible": true
+  },
+  "UserReportedMap": "大都会",
+  "UserClarification": "Creating a custom room forced this fresh account into practice/tutorial; not normal room start",
+  "VisualObservations": [
+    {
+      "At": "2026-12-03T19:49:54.041+08:00",
+      "State": "Lobby, dedicated account visible, selected 僵尸猎场/普通; shown map 影溯·大都会"
+    },
+    {
+      "At": "2026-12-03T19:50:45.344+08:00",
+      "State": "PVE cinematic with space-to-skip prompt"
+    },
+    {
+      "At": "2026-12-03T19:51:58.479+08:00",
+      "State": "In-world minimap/character HUD and 28:54 timer, 新手 label and 穿过下水道区域 task; partly occluded by user chat window"
+    },
+    {
+      "At": "2026-12-03T19:54:11.477+08:00",
+      "State": "Same PVE practice HUD continues, timer26:42; user chat still occludes much of world"
+    }
+  ],
+  "EngineEvidence": {
+    "RoomStartLogObserved": false,
+    "NotifyStartMatchTriggered": false,
+    "NetModeVerified": false,
+    "TravelLogObserved": false,
+    "AiAttachmentWarnings": true,
+    "ExactMapModeSubmodeVerified": false
+  },
+  "PrivateScreenshots": [
+    "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-ordinary-20261203-194837-234\\human-pve-world-observation.jpg",
+    "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-ordinary-20261203-194837-234\\human-pve-world-observation-later.jpg"
+  ],
+  "PrivateAllUdpObservation": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-ordinary-20261203-194837-234\\human-map-network-observation.json",
+  "UnclassifiedGameUdpAtObservation": [
+    9989,
+    55855,
+    55860,
+    55879,
+    57994,
+    58029,
+    58030
+  ],
+  "ActiveUdpProbeSent": false,
+  "Samples": 459,
+  "TargetUdpPositiveSamples": 0,
+  "OwnedGameExitVerified": true,
+  "OwnershipUnresolved": false,
+  "CleanupErrors": [],
+  "ControllerElapsedSeconds": 607.338,
+  "SourceSaveUnchanged": true,
+  "SourceSaveSha256": "DD125005BBAE5F124ACFE8BEA5EC5172AC5CA50036F8618A72C4A4521D17ADED",
+  "IndependentResidualGameEntry": [],
+  "IndependentTcp": [],
+  "IndependentTargetUdp": [],
+  "IndependentOwnedGameUdp": [],
+  "TwoClientPveVerified": false,
+  "Next": "Resolve documented fresh-account tutorial gate using supported GM/profile progress in private workspace; then normal custom-room NotifyStartMatch control and isolated listen patch"
+}

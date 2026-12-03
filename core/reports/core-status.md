@@ -98,10 +98,67 @@ over approximately 186 seconds (`reports/native-server-valid-summary.json`).
 The real engine initialized and exchanged ROLE/ZONE lobby traffic, but no
 sample showed UDP 55108 and the AD34 target world/listen state was not observed.
 The held game handle confirmed exit, cleanup had no errors, and independent
-checks found no remaining game/entry/TCP/UDP processes/endpoints. The next
-controlled experiment uses the separately recovered `--startup-url` listen
-URL as the normal first game argument. Whether the missing original helper
-used that value as argv or in-process Exec is not known.
+checks found no remaining game/entry/TCP/UDP processes/endpoints. The subsequent
+listen-URL comparison completed with 149 samples and likewise observed no
+target UDP/world. Whether the missing original helper used that value as argv
+or in-process Exec is not known.
+
+The attested ordinary game displayed the sandbox lobby. One targeted F8 press
+and later refresh did not show a console; later lobby click checks also showed
+no state change. Input delivery to the elevated game is unverified, so this
+does not establish that F8/Console/Exec is disabled.
+
+`sample_owned_image.py` and `test_image_sampler.py` passed seven component
+checks on a disposable copied Python child. The first real, normally elevated
+sampling run verified the exact child PID, parent, creation time and isolated
+path, then ReadProcessMemory of the single eight-byte PEB image-base field
+failed with Win32 error 5 and zero bytes read. No executable section was read
+or dumped. This records failure of that read method; no protection workaround
+or broader memory read was attempted.
+
+The next investigation is read-only current-package travel bytecode and the
+existing `TGOnlineMultiGameRoom.TGOnlineDelegateHandler_NotifyStartMatch`
+notification path. Embedded source can predate serialized patches and the
+package has two export tables; both must be checked before any isolated change.
+
+## Current serialized room-travel candidate
+
+The current original `UTGame.u` SHA256 is
+`3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b`.
+Both export-table variants of NotifyStartMatch and TGGame.InitGame were located,
+fully decoded, and checked against their exact x64 VM lengths and absolute jump
+statement boundaries. The selected evidence is `local-travel-bytecode.json`.
+The room notification builds the local map command from the real RoomInfo and
+TGGame.GameMapSettings, then executes the existing LocalPlayer.Actor native
+ConsoleCommand. This route does not require an interactive console.
+
+`build_listen_candidate.py` produces a private same-size candidate and rollback
+copy. It adds `?listen?MaxPlayers=8?Port=55108` to the constructed URL, preserves
+all existing NZLocalRoom/mode/map/sub/rules/respawn/money/flags and the original
+Uin/member continuation, consumes 31 existing NOP bytes per variant, and adjusts
+two incoming jumps per variant. No table, serial size, VM size or other export
+is changed. TGGame.InitGame's explicit NZLocalRoom initialization is extended
+from NetMode==0 to NetMode<3, retaining the opt-in and excluding Client=3.
+
+V1 was withdrawn after finding an operator-semantics error: native 150 (0x96)
+is integer `<`, initially mislabeled `<=` by the evaluator. Its `<2` guard
+excluded ListenServer=2. V1's prior component report is retained as erroneous
+historical evidence. V2 uses `<3`; the meaning of native 150 was independently
+checked against the current UI IsFinishTrain for-loop and embedded source.
+Six v2 checks pass, including real decoded URL/branch execution for two map
+settings and all four NetMode values. See `listen-guard-correction.json` and
+`listen-candidate-v2-verification.json`. V2 SHA256 is
+`2af8c4d175571ca4d91e41a7b76491f03c251d0db1975fa97b703582257f3d96`,
+115973244 bytes, with 306 bytes differing across four serialized scripts.
+The candidate and rollback binaries remain private under sandbox.
+
+The first real candidate room request reached create/start but the server
+reported a missing map that exists on disk. Static localmatch.New analysis
+confirms filepath.WalkDir on `<game-root>/TGame/CookedPC/Maps`; the overlay Maps
+root is a junction that this traversal does not follow. The host is separating
+its smoke catalog's read-only source Client path from the still-isolated
+patched game Client path. This catalog failure does not test listen behavior.
+No candidate NetDriver, target map/world, or two-client PVE success is claimed.
 No native DS success, two-client match, shared AI state, damage, death/respawn,
 or wave/progress synchronization has yet been verified. A relay, successful
 lobby login, or fabricated ready JSON cannot satisfy this goal.

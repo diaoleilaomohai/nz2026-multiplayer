@@ -48,6 +48,12 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 ## 当前继续工作入口
 
+**最新里程碑/活动**：v2真实room1 mode260/map540/sub4097及Start0xa113已证，练习门槛越过但level100因果未隔离；WalkDir不follow overlay Maps根Junction造成catalog假missing，AD43/AD34原文件存在。该轮20:22:35已精确停/358.532s全清。core最终review后，**20:26:47新controller31472/600秒SourceCatalog对照运行中**（[启动](reports/admin-listen-v2-sourcecatalog-uac-launch.json)）：仅server只读源Client资产索引，Ordinary/smoke=true禁native allocator，entry候选/DB/config/log仍workspace。代码稳定纳Git，真实索引/进图/listen与清理待报告；勿重复GUI/UAC或提前标功能成功。
+
+**候选更正：** native150/0x96真实为整数`<`，v1误标`<=2`/实际<2排除Listen2；v1刚启动静态阻断后精确held stop，226秒清理通过/无功能结论。[core更正](core/reports/listen-guard-correction.json)保留旧错，v2`NetMode<3`/hash2af8…3d96的[6项重测](core/reports/listen-candidate-v2-verification.json)含真实循环交叉，[v2独立复现review](reports/listen-v2-independent-review.json)另立（旧v1review不沿用）。20:15停服物理overlay替换/原包未改；后续真实房间遇catalog漏索引尚未验listen，不热改。
+
+600秒人工基线已闭环（[简报](reports/human-pve-practice-summary.json)）：459样本目标UDP0、清理通过/原save未变；真实练习HUD/过场不算正常房间或多人通过，精确Map/Mode/Sub/NetMode未核。仅workspace测试DB一行成熟进度对照level100/exp9574910已应用，经core review，门槛仍待验。当前v2同大小115973244B/306B四体，只双表Notify加31B listen URL、双表InitGame以`NZLocalRoom` opt-in的`NetMode<3` guard允许0/1/2拒绝Client3，不写NetMode/表/offset/size。overlay已实体隔离，其他素材链接只读、旧源CookedPC.source-link保留；候选/回滚/DB/沙箱不入Git。下一启动等root/runtime协调；[接力页](docs/next-session.md)列当前证据及回滚。
+
 1. 有效server/listen探测151/149样本、目标UDP均0，目标AD34世界未证实。后续F8轮已确认真实大厅，一次F8未见Console/未执行open，144样本UDP0、清理通过（[简报](reports/console-f8-runtime-summary.json)）。只读image工具7项非游戏fixture及独立review通过；host一次采样集成已复审并完成真实300秒轮次：[最新简报](reports/image-ui-runtime-summary.json)。当前游戏身份核验成功，但首个PEB 8B读即Win32=5、read=0/sections空，没有dump，未绕保护；236样本UDP0、控制器约307秒后持句柄清理通过，游戏/entry/controller/sampler/TCP/UDP独立无残留、原save未变。PVE“自建房间/单机训练”定点点击无可见变化，输入投递未证实。下一步先由root/相关agent区分受支持的输入投递和正常进图路径，不重复访问拒绝采样、不盲猜argv或另起GUI/UAC；静态复核未证明UIPI根因。仅用受支持的computer-use API控制UI，不自行混用PowerShell UI Automation替代。仍无native世界或双端PVE成功。
 2. 修正 host/core 的环境变量、helper 位置和 stop-file 生命周期契约；审阅项必须在 native 托管验收前闭环。
 3. 引擎真正加载地图并监听后，再连接真实房间/角色链路；随后安排两个不同身份的客户端进入同一 PVE 实例。
@@ -61,7 +67,7 @@ F8结果有输入投递限制：后续定点UI点击同样未改变大厅画面�
 
 完整状态见 [任务看板](docs/taskboard.md)，实测边界见 [证据矩阵](docs/validation.md)。
 
-Git首快照`ca22cc6`与Listen/F8/image组件续快照`31fc13d46f9918b905119aad89d601da5e0ec87a`已推送main并经SSH远端复核；续快照22文件/155829B，无dump/截图/沙箱/全局个人文件。后续实际运行节点继续阶段提交，以git log和远端复核为准。当前`project_docs_v2`独占index/commit/push，开发agent声明稳定清单后才纳入，禁止并行写index。全局个人文件及备份仅在本机`.codex`，绝不暂存本仓库。
+Git首快照`ca22cc6`、Listen/F8/image组件`31fc13d`及真实image/UI节点`c363424d464676e0a56691920725546df9c71e9f`均已推送main并经SSH远端复核；后两次分别22文件/155829B、12文件/123201B，无dump/截图/沙箱/全局个人文件。后续实际运行节点继续阶段提交，以git log和远端复核为准。当前`project_docs_v2`独占index/commit/push，开发agent声明稳定清单后才纳入，禁止并行写index。全局个人文件及备份仅在本机`.codex`，绝不暂存本仓库。
 
 ## 运行与记录规则
 

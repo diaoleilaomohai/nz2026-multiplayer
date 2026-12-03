@@ -22,6 +22,11 @@
 | D16 | 配置线索出现后，优先更小的真实F8控制台验证 | 只读配置确认ConsoleKey=F8/UTConsole/TGEngine/LocalMap UTFrontEnd，但不能推定运行可用或启动URL被覆盖。先确认自有隔离窗口身份/焦点并截图，真实控制台可用才一次open AD34?listen；不盲发按键、F8无响应不等于无Exec。可同轮image采样，不为工具延迟最小实验 |
 | D17 | F8阴性闭环后，下一轮结合一次只读image采样与合法PVE UI观察 | 自有隔离大厅已截图确认，一次F8后仍大厅、未见控制台，未执行open；144样本目标UDP0且清理通过。采样工具7项非游戏fixture及runtime独立审阅通过；host一次采样集成（30秒上限）待core复审后，准备300秒Ordinary观察。工具组件不替代真实游戏采样/地图/双端验收，不绕过保护或盲注入Exec |
 | D18 | 真实采样首读拒绝后不重复读/绕保护；先确认受支持的输入投递 | 300秒轮身份核验通过，首PEB8B读取Win32=5、read0，无dump；236样本UDP0且清理通过。CUA两次PVE页签点击无可见变化，工具无错不等于输入送达，静态复核未证UIPI。遵守computer-use支持的JS接口及不混用直接PowerShell UI Automation指导，先会诊最小输入/正常进图区分实验，不把阴性当功能不存在 |
+| D19 | 一次600秒人工辅助正常PVE基线与只读双表研究并行 | 用户已表示可协助必要UI；agents继续承担启动/窗口身份/日志/清理，不把命令或修代码交给用户。本轮不改客户端、不启image，先确认房间→开局→地图实际路径。当前GM完整25路由无room/start，/api/push只既有publish/state刷新，不伪造“直接开局HTTP”捷径。core独立验证双导出表的当前body并准备可逆listen方案；人工单人进图不能升格双端PVE |
+| D20 | 强制练习不算正常房间基线，测试账号门槛由agents在隔离DB处理 | root转述用户自建房间尝试被新账号带入练习，地图未精确命名；没有正常房间/NotifyStartMatch成功证据。runtime先核实tutorial字段/GM/schema定义，备份后仅修改workspace测试DB并记录前后/恢复；不碰原个人存档、不让用户刷练习。core双体Notify等长listen与InitGame NetMode authority guard仍候选，先独立review/组件验证/可逆隔离试验 |
+| D21 | 等大小listen候选只在实体overlay中对照，Git只存源码/精简证据 | 115973244B同大小/306B四体、31B URL使用NOP空间/NZ选项保留，包表/offset/size不变；v1原“<=2”语义已由D22撤销，当前正确guard为NZLocalRoom opt-in且NetMode<3、不写NetMode。独立review/overlay隔离先行，正常房间开局再验监听；禁止写穿原CookedPC，静态候选不称联网，成熟账号门槛待实测 |
+| D22 | v1整数比较误标立即阻断，精确停服后更正v2，保留旧错 | core从真实IsFinishTrain循环证实native150/0x96为<，旧<=2/evaluator错误，实际<2排除Listen2。v1刚起43716后静态阻断，精确held stop/226.352s清理通过/独立无残留，未有效开局功能结论。v2改<3/6项含真实循环交叉通过，20:15停服物理overlay替换/原包未改，旧包/报告保留审计；v2独立review/新功能实验另验，不热改 |
+| D23 | 真实房间Start后遇地图漏索引，分离只读catalog根与候选客户端根 | v2 room1 mode260/map540/sub4097/Start0xa113已证，练习门槛本轮越过但level100因果未隔离。WalkDir不follow overlay Maps根Junction使catalog报missing，原AD43/AD34存在，先停机；下一仅server catalog读原Client资产、smoke=true禁native allocator，entry仍workspace候选、DB/log仍workspace，不以改原游戏来解决索引问题。SourceCatalog修订与运行验证另记，不拖延已稳定Git节点 |
 
 ## 当前待验证假设
 

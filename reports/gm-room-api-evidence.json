@@ -1,0 +1,333 @@
+{
+  "project": "COOP26",
+  "level": "Static Go binary analysis; no runtime endpoint test",
+  "binary_sha256": "4ab06df2ad48ba515019cb9bdd702f2fb8168f637a42a0c5512e5d97848fe709",
+  "routes": [
+    {
+      "caller": "nzserver/internal/gm.(*Panel).Start",
+      "address": "0x1406054a9",
+      "path": "/api/components",
+      "handler": "nzserver/internal/gm.(*Panel).components-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Panel).Start",
+      "address": "0x140605505",
+      "path": "/api/events",
+      "handler": "nzserver/internal/gm.(*Panel).events-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Panel).Start",
+      "address": "0x140605565",
+      "path": "/api/health",
+      "handler": "nzserver/internal/gm.(*Panel).health-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Panel).Start",
+      "address": "0x1406055c5",
+      "path": "/",
+      "handler": "nzserver/internal/gm.(*Panel).ui-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).Mount",
+      "address": "0x14060af91",
+      "path": "/api/mail",
+      "handler": "nzserver/internal/gm.(*Ops).mail-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).Mount",
+      "address": "0x14060afeb",
+      "path": "/api/player/state",
+      "handler": "nzserver/internal/gm.(*Ops).playerState-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).Mount",
+      "address": "0x14060b047",
+      "path": "/api/push",
+      "handler": "nzserver/internal/gm.(*Ops).push-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).Mount",
+      "address": "0x14060b0a5",
+      "path": "/api/config",
+      "handler": "nzserver/internal/gm.(*Ops).config-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).Mount",
+      "address": "0x14060b105",
+      "path": "/api/currency",
+      "handler": "nzserver/internal/gm.(*Ops).currency-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).Mount",
+      "address": "0x14060b165",
+      "path": "/api/level",
+      "handler": "nzserver/internal/gm.(*Ops).level-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).Mount",
+      "address": "0x14060b1c5",
+      "path": "/api/equipment/grant-all",
+      "handler": "nzserver/internal/gm.(*Ops).inventoryTools-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).Mount",
+      "address": "0x14060b225",
+      "path": "/api/inventory/delete",
+      "handler": "nzserver/internal/gm.(*Ops).inventoryTools-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).Mount",
+      "address": "0x14060b285",
+      "path": "/api/fragments",
+      "handler": "nzserver/internal/gm.(*Ops).fragments-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).Mount",
+      "address": "0x14060b2e5",
+      "path": "/api/epic-fragments",
+      "handler": "nzserver/internal/gm.(*Ops).epicFragments-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).Mount",
+      "address": "0x14060b345",
+      "path": "/api/fragments/grant",
+      "handler": "nzserver/internal/gm.(*Ops).fragmentGrant-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).Mount",
+      "address": "0x14060b3a5",
+      "path": "/api/fragments/custom",
+      "handler": "nzserver/internal/gm.(*Ops).customFragments-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).Mount",
+      "address": "0x14060b405",
+      "path": "/api/accounts",
+      "handler": "nzserver/internal/gm.(*Ops).accounts-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).mountConsole",
+      "address": "0x1405f5e31",
+      "path": "/api/meta",
+      "handler": "nzserver/internal/gm.(*Ops).meta-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).mountConsole",
+      "address": "0x1405f5e8b",
+      "path": "/api/players",
+      "handler": "nzserver/internal/gm.(*Ops).players-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).mountConsole",
+      "address": "0x1405f5ee7",
+      "path": "/api/items",
+      "handler": "nzserver/internal/gm.(*Ops).items-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).mountConsole",
+      "address": "0x1405f5f45",
+      "path": "/api/inventory",
+      "handler": "nzserver/internal/gm.(*Ops).inventory-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).mountConsole",
+      "address": "0x1405f5fa5",
+      "path": "/api/grant",
+      "handler": "nzserver/internal/gm.(*Ops).grant-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*Ops).mountConsole",
+      "address": "0x1405f6005",
+      "path": "/api/audit",
+      "handler": "nzserver/internal/gm.(*Ops).audit-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*AccountService).MountAuth",
+      "address": "0x14060e2b1",
+      "path": "/api/register",
+      "handler": "nzserver/internal/gm.(*AccountService).register-fm"
+    },
+    {
+      "caller": "nzserver/internal/gm.(*AccountService).MountAuth",
+      "address": "0x14060e30b",
+      "path": "/api/login",
+      "handler": "nzserver/internal/gm.(*AccountService).login-fm"
+    }
+  ],
+  "call_evidence": [
+    {
+      "function": "nzserver/internal/session.startMatch",
+      "address": "0x1405dd8a0",
+      "calls": [
+        {
+          "address": "0x1405dd940",
+          "target": "nzserver/internal/rooms.(*Registry).RoomOf"
+        },
+        {
+          "address": "0x1405dd9c5",
+          "target": "nzserver/internal/ds.(*Allocator).Allocate"
+        },
+        {
+          "address": "0x1405dda28",
+          "target": "nzserver/internal/session.localSmokeMatch"
+        },
+        {
+          "address": "0x1405ddaba",
+          "target": "nzserver/internal/session.num"
+        },
+        {
+          "address": "0x1405ddaf5",
+          "target": "nzserver/internal/session.num"
+        },
+        {
+          "address": "0x1405ddb30",
+          "target": "nzserver/internal/session.num"
+        },
+        {
+          "address": "0x1405dde29",
+          "target": "nzserver/internal/wire.ZNSchema"
+        },
+        {
+          "address": "0x1405dde73",
+          "target": "nzserver/internal/session.sendEnc"
+        },
+        {
+          "address": "0x1405ddf67",
+          "target": "nzserver/internal/wire.ZNSchema"
+        },
+        {
+          "address": "0x1405ddff2",
+          "target": "nzserver/internal/wire.ZNStartMatch"
+        },
+        {
+          "address": "0x1405de083",
+          "target": "nzserver/internal/wire.LoadingMember"
+        },
+        {
+          "address": "0x1405de211",
+          "target": "nzserver/internal/session.startLocalMatch"
+        },
+        {
+          "address": "0x1405de260",
+          "target": "nzserver/internal/session.sendEnc"
+        },
+        {
+          "address": "0x1405de2ae",
+          "target": "nzserver/internal/session.sendEnc"
+        },
+        {
+          "address": "0x1405de337",
+          "target": "nzserver/internal/session.broadcastRoom"
+        },
+        {
+          "address": "0x1405de36f",
+          "target": "nzserver/internal/session.num"
+        },
+        {
+          "address": "0x1405de3af",
+          "target": "nzserver/internal/session.num"
+        },
+        {
+          "address": "0x1405de712",
+          "target": "nzserver/internal/wire.ZNSchema"
+        },
+        {
+          "address": "0x1405de760",
+          "target": "nzserver/internal/session.sendEnc"
+        }
+      ]
+    },
+    {
+      "function": "nzserver/internal/gm.(*Ops).push",
+      "address": "0x14060cd40",
+      "calls": [
+        {
+          "address": "0x14060ce45",
+          "target": "nzserver/internal/gm.(*Ops).writeJSON"
+        },
+        {
+          "address": "0x14060ce53",
+          "target": "nzserver/internal/gm.(*Ops).bodyMap"
+        },
+        {
+          "address": "0x14060cf55",
+          "target": "nzserver/internal/gm.(*Ops).writeJSON"
+        },
+        {
+          "address": "0x14060cf86",
+          "target": "nzserver/internal/gm.num"
+        },
+        {
+          "address": "0x14060cfa2",
+          "target": "nzserver/internal/session.(*ConnRegistry).Get"
+        },
+        {
+          "address": "0x14060d0c8",
+          "target": "nzserver/internal/gm.(*Ops).writeJSON"
+        },
+        {
+          "address": "0x14060d1f1",
+          "target": "nzserver/internal/gm.(*Ops).writeJSON"
+        },
+        {
+          "address": "0x14060d240",
+          "target": "nzserver/internal/session.(*ConnHandle).SendApp"
+        },
+        {
+          "address": "0x14060d395",
+          "target": "nzserver/internal/gm.(*Ops).writeJSON"
+        },
+        {
+          "address": "0x14060d4e1",
+          "target": "nzserver/internal/gm.(*Ops).writeJSON"
+        }
+      ]
+    },
+    {
+      "function": "main.main.func2",
+      "address": "0x140617220",
+      "calls": [
+        {
+          "address": "0x140617267",
+          "target": "nzserver/internal/session.(*ConnRegistry).Get"
+        },
+        {
+          "address": "0x14061738b",
+          "target": "nzserver/internal/session.BuildPublishPlains"
+        }
+      ]
+    },
+    {
+      "function": "main.main.func3",
+      "address": "0x140617080",
+      "calls": [
+        {
+          "address": "0x1406170c7",
+          "target": "nzserver/internal/session.(*ConnRegistry).Get"
+        },
+        {
+          "address": "0x1406171eb",
+          "target": "nzserver/internal/session.BuildPropsPlains"
+        }
+      ]
+    },
+    {
+      "function": "main.main.func4",
+      "address": "0x140616f80",
+      "calls": [
+        {
+          "address": "0x140617056",
+          "target": "nzserver/internal/session.BuildCurrencyPlain"
+        }
+      ]
+    }
+  ],
+  "manual_control_flow_findings": [
+    "Ops.push requires POST and reads uin, resolves ConnRegistry.Get, invokes the built-in Ops+0x10 packet builder, then ConnHandle.SendApp. It is not a raw cmd/body HTTP interface.",
+    "main.main stores its func2 closure into Ops+0x10 at 0x140615f82. func2 calls session.BuildPublishPlains at 0x14061738b; thus /api/push is the existing publish/state refresh path.",
+    "No room-create or start-match route was registered by these four complete panel/auth mount functions. Room registry and start-match functions exist behind the authenticated game session path.",
+    "The original v63 documentation identifies NotifyStartMatch success as the pre-existing local travel path; current bytecode analysis belongs to core."
+  ],
+  "supported_http_room_start_trigger_found": false,
+  "wire_handshake_or_body_recovered": false
+}

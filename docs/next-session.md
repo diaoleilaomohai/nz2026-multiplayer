@@ -2,6 +2,24 @@
 
 更新：2026-12-03（Asia/Shanghai）。Project ID `nz2026-multiplayer`，代号 `COOP26`；工作目录 `D:\work\nz2026-multiplayer`，文档 `<projectId>/docs`。先读此页与根 [AGENTS.md](../AGENTS.md)，无需回看全部聊天。
 
+**最新里程碑：真实room1已创建并收到Start0xa113，索引阻塞后已受控停止。** [v2启动](../reports/admin-listen-v2-uac-launch.json)、[358.532秒原报告](../reports/admin-ordinary-20261203-201642-654.json)、[精确stop](../reports/owned-stop-admin-ordinary-20261203-201642-654.json)：本轮房间mode260/map540/sub4097，强制练习门槛越过；不把level100对照当唯一原因。runtime/root确认Go localmatch catalog的WalkDir不follow overlay `Maps`根Junction，造成假missing；原AD43/AD34文件实际存在，不能写资产缺失已实锤。20:22:35精确提前停/全清，正常进图/监听仍未验。
+
+**当前新活动：20:26:47启动controller31472，600秒SourceCatalog对照运行中**（[启动记录](../reports/admin-listen-v2-sourcecatalog-uac-launch.json)）。经core最终review，仅分离服务端`CatalogGameRoot`和客户端`ClientGameRoot`：server只读原Client资产建立索引，限制Ordinary/smoke=true禁native allocator；entry仍workspace v2候选，DB/config/log仍workspace。`SourceCatalog`代码稳定并纳本节点，真实索引/正常开局/地图/listen与最终清理尚待本轮报告。勿另起GUI/UAC、不热改。
+
+core20:10:43用真实IsFinishTrain循环确认native150/0x96为整数`<`；旧v1“<=2”与旧evaluator误标，实际`NetMode<2`排除ListenServer2，guard通过结论撤销。v1于20:10:42刚起controller43716/entry36984/TGame43324后静态阻断，[精确held stop](../reports/interrupted-candidate-owned-stop.json)让entry退出/原controller finally清理，[226.352秒更正](../reports/listen-overlay-v2-correction.json)确认独立进程/TCP/目标UDP0、原save未变；没有有效房间/功能结论，不是从未运行。
+
+[正式更正](../core/reports/listen-guard-correction.json)保留v1报告/包；源码改`NetMode<3`，v2完整hash见启动记录，[6项重测](../core/reports/listen-candidate-v2-verification.json)新增真实IsFinishTrain array-loop独立交叉；[v2独立复现review](../reports/listen-v2-independent-review.json)已另立，旧v1review保留错误不沿用。20:15停服替换物理overlay，v2/原包hash匹配、原包未改。当前guard以<3为准，新的功能证据另验，禁止热改或重复GUI/UAC。
+
+[600秒人工练习简报](../reports/human-pve-practice-summary.json)、[原报告](../reports/admin-ordinary-20261203-194837-234.json)、[启动记录](../reports/admin-human-pve-uac-launch.json)：controller23248→entry38680→TGame38708，窗口1053106，459样本目标UDP55108阳性0、约607秒结束，持句柄确认退出/归属明确/清理错误0，独立游戏/entry/TCP/本次游戏所有UDP空、原save未变；该轮无客户端补丁/image采样，已经结束。
+
+**路径更正：用户尝试自建房间，被新账号流程强制带入练习。** 19:50:45见PVE过场、19:51:58及19:54:11见新手HUD/计时/“穿过下水道区域”任务；用户称“大都会”，精确Map/Mode/Sub与NetMode未核。正常房间start/NotifyStartMatch/travel日志未观测，因此不是正常建房或房间路径通过。运行时曾见7个归属本次游戏的未分类UDP端口，未做主动包探测，不能把UDP55108=0写成全程无任何UDP，也不能把这些端口当NetDriver。
+
+下一最小工作：runtime的测试账号成熟进度对照经core审阅无阻断，方案仅修改workspace测试DB一行到level100/exp9574910，保留本机备份/前后/恢复；原个人存档不动，不让用户刷练习。**是否解除强制练习仍待真实UI核验**，不发布不必要的原等级/原账号行。
+
+当前v2在私有`sandbox/listen-candidate-v2`，候选/回滚同为115973244B，306B差异仅4个函数体（双表NotifyStartMatch、双表TGGame.InitGame）；31B `?listen?MaxPlayers=8?Port=55108`利用NOP空间等长加入，原NZ选项保留；InitGame仅NZLocalRoom opt-in的整数`NetMode<3`允许Standalone0/DS1/Listen2并拒绝Client3，不写NetMode。6项组件包括真实循环native语义交叉、两图URL与jump检查。包表/offset/serialized/VMsize不变不等于引擎已监听；未知active表选择仍未解码。
+
+实体overlay原20:09准备记录仍留[历史v1报告](../reports/listen-overlay-preparation.json)；[20:15更正](../reports/listen-overlay-v2-correction.json)确认已停服将物理UTGame替换v2。195文件symlink/28目录junction、D盘实体UTGame/原E盘不同fileID/卷与原包hash不变的隔离结构继续有效；旧源CookedPC.source-link保留。回滚停机后用[脚本Restore](../host/prepare-cooked-overlay.ps1)，只移除精确CookedPC junction本身并将source-link改回，不递归删除/写入链接目标。候选115MB/回滚/DB/完整manifest均ignore，Git只存源码/精简证据；门槛/正常房间/监听分项验，启动前问runtime实时状态。
+
 ## 目标与分工
 
 - 用户要求主代理**只指挥**，技术工作全部由 subagent 执行。
@@ -45,7 +63,7 @@ host已抽出 [entry-ownership.ps1](../host/entry-ownership.ps1)，九项[组件
 
 **只读image真实尝试已完成，结果是访问拒绝**。工具[7项验证](../core/reports/image-sampler-verification.json)对象仅一次性复制Python child/模拟handoff；[runtime独立review](../reports/image-sampler-independent-review.json)通过后，host一次采样集成已由core复审并运行。最新[300秒运行简报](../reports/image-ui-runtime-summary.json)、[原报告](../reports/admin-ordinary-20261203-192707-499.json)：真实游戏PID33936/父40712/创建时间/路径与mapping已核验，OpenProcess(0x410)后首个PEB8B的ReadProcessMemory报Win32=5、read=0、sections为空，没有dump/改保护/绕过。236样本目标UDP0；约307秒控制器完成，同轮游戏/entry/controller/sampler与TCP/UDP独立无残留，归属明确/清理错误0、原save未变。
 
-该轮真实大厅可见，但“自建房间/单机训练”定点点击工具返回无错、画面未转换；输入投递未证实，不能判PVE按钮或F8不可用。[CUA静态复核](../reports/cua-input-review.json)未见明显坐标/遮挡错误，但缺foreground/DPI/送达确认，未证明UIPI根因。所读computer-use指导明确要求同回合不混用直接PowerShell UI Automation，仅用支持的Computer Use JS API；不写自造Win32/UIA替代来绕过限制。先由root/相关agent确定支持的输入投递最小区分实验，不重复被拒绝的采样、不盲按/猜argv。没有当前活动实例；再次启动前先向runtime取实时状态，避免重复GUI/UAC。
+该历史轮真实大厅可见，但“自建房间/单机训练”定点点击工具返回无错、画面未转换；输入投递未证实，不能判PVE按钮或F8不可用。[CUA静态复核](../reports/cua-input-review.json)未见明显坐标/遮挡错误，但缺foreground/DPI/送达确认，未证明UIPI根因。所读computer-use指导明确要求同回合不混用直接PowerShell UI Automation，仅用支持的Computer Use JS API；不写自造Win32/UIA替代来绕过限制。当前人工基线见页首；不重复被拒绝的采样、不盲按/猜argv。
 
 **不能自行重复启动或弹UAC**；先向host取得实时状态。下面命令是已完成的可复现实验，不是要求下一agent立即重跑。
 
@@ -59,7 +77,7 @@ host已抽出 [entry-ownership.ps1](../host/entry-ownership.ps1)，九项[组件
 
 ## 下一验收顺序与常见误判
 
-1. 300秒image/UI轮已清理闭环：先与runtime/core会诊支持的输入投递方式和正常PVE进图路径，明确一次最小实验与负责人。工具无错不等于输入送达；未见Console前不执行open，Win32=5不重复读或绕保护。继续核对目标世界/NetMode、UDP55108归属与地图完成，同轮结束核验精确清理/原save。此前server/listen/F8/采样均已完成，不因旧命令仍在文档而重跑。
+1. 真实room1/Start0xa113已证（map540，不是原目标457），下一先核验服务端只读catalog根分离后的索引/选图行为；entry/DB/log仍workspace，smoke禁native allocator。确认实际mode/map/sub、Notify/travel、UDP所有权/NetMode/地图完成，停止后精确清理/原save。成熟等级对照本轮越过练习门槛但因果未独立隔离，不再让用户刷练习；旧v1语义错误/stop保留，不把目录索引漏项写成原文件缺失。
 2. 真实房间链路：两个不同身份create/join/ready/start，双方收到同一DS endpoint，再完成真实UE3连接。[核心接口与限制](../core/README.md)、[房间TDR静态表](../core/reports/room-tdr.json)可用；`memory_bytes`不是wire偏移，认证/加密封包不能假定已恢复。
 3. 两端共同观察玩家、敌人、伤害/生命、死亡/复活、波次/目标、结算，随后跨LAN/Radmin再测。验收逐项在[矩阵](validation.md)记录，最后再扩PVE/PVP与人数。
 
@@ -71,6 +89,6 @@ host已抽出 [entry-ownership.ps1](../host/entry-ownership.ps1)，九项[组件
 
 ## Git与治理接力
 
-用户已授权推送上述远端，当前project_docs_v2独占index/commit/push。作者`Codex <codex@openai.com>`使用仓库本地配置。首快照`ca22cc6`与[续快照31fc13d](https://github.com/diaoleilaomohai/nz2026-multiplayer/commit/31fc13d46f9918b905119aad89d601da5e0ec87a)均已push并SSH远端复核；续快照22文件/155829B，包含Listen/F8闭环及image组件。最新image/UI运行节点纳稳定host集成与必要精简报告，实际哈希/push结果以git log及SSH远端复核确认，不把暂存当已上传。
+用户已授权推送上述远端，当前project_docs_v2独占index/commit/push。作者`Codex <codex@openai.com>`使用仓库本地配置。首快照`ca22cc6`、[续快照31fc13d](https://github.com/diaoleilaomohai/nz2026-multiplayer/commit/31fc13d46f9918b905119aad89d601da5e0ec87a)及[真实image/UI节点c363424](https://github.com/diaoleilaomohai/nz2026-multiplayer/commit/c363424d464676e0a56691920725546df9c71e9f)均已push并SSH远端复核；后两次分别22文件/155829B、12文件/123201B。人工PVE与双表研究按完整实质节点再固定稳定清单，实际哈希/push结果以git log及SSH远端复核确认，不把暂存当已上传。
 
 仅提交源码、项目文档和必要精简证据；不纳入sandbox/资产/存档/依赖/复制或构建EXE/个人全局指令。文档有稳定快照窗口，暂存前与project_docs协同。用户全局开发偏好已在本机用户.codex/AGENTS维护，不入仓库；工程规范见[development.md](development.md)。后续新事项先由模型评估Git价值，成熟工程实践/必要测试review/可靠回滚推进；默认用户不会编码，agents负责执行，遇阻先开相关agent技术讨论，不把困难甩给用户。

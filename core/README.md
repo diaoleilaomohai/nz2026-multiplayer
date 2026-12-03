@@ -133,12 +133,17 @@ this evidence using only the original container decoder's read function.
 
 1. Establish the isolated ordinary administrator baseline with real ROLE
    authentication and lobby initialization. This protocol baseline has now
-   succeeded; direct screen acceptance is still separate. Host owns engine runs.
+   succeeded; the sandbox lobby has also been visually confirmed. Host owns runs.
 2. Run one bounded native server/entry comparison for map 457. Collect exact
    PID, UDP owner, map completion and network mode evidence. Preserve failures.
    The valid 151-sample comparison reached lobby initialization but observed
-   no UDP 55108 or AD34 world/listen. A separately recorded listen-URL comparison
-   follows; the missing original helper's use of startup-url remains unknown.
+   no UDP 55108 or AD34 world/listen. The 149-sample listen-URL comparison also
+   observed no target UDP/world. A visible console was not observed after F8,
+   but input delivery to the elevated game remains unverified. A read-only image
+   sampler passed seven disposable-child tests; its first actual game read of
+   the 8-byte PEB image-base field failed with Win32 error 5, with no image dump.
+   Current investigation follows the existing room start notification and actual
+   local travel bytecode, checking both export tables before any isolated patch.
 3. Put two distinct sandbox UINs in the same real ZONE room; create, join, ready
    and start through the shipped client protocol. Confirm both start notices
    describe the same DS endpoint and both real clients complete UE3 connection.
@@ -158,3 +163,15 @@ command/entry routes above are the implemented and reviewable alternatives.
 Support verification: run `test_helper_support.py` with the bundled Python.
 It tests Windows API ownership/lifecycle and evidence predicates, not game
 multiplayer. See `reports/core-status.md` for current outcomes and limits.
+
+The current room-travel experiment is built with `build_listen_candidate.py`.
+It accepts only the reviewed original package hash, patches both export-table
+variants in a private same-size output, and retains a rollback copy. Use only
+the v2 candidate hash from `reports/listen-candidate-v2-verification.json`;
+v1's mistaken native-operator interpretation is retained and corrected in
+`reports/listen-guard-correction.json`. Six offline checks validate selected
+bytecode semantics and layout; they do not establish runtime networking.
+Run the candidate only through a stopped physical package overlay. The shipped
+smoke catalog must read a real Maps directory: Go WalkDir does not follow the
+overlay Maps junction. Keep its read-only resource catalog separate from the
+isolated executable, save, config, log and patched-package paths.

@@ -1,0 +1,22 @@
+{
+  "project": "COOP26",
+  "level": "Correction of withdrawn v1 static candidate; no original game write",
+  "v1_sha256": "3116d05ad6a9e35220c41d9031daf0c09b56f22de0e98f80779e394062ca9ec9",
+  "v2_sha256": "2af8c4d175571ca4d91e41a7b76491f03c251d0db1975fa97b703582257f3d96",
+  "error": "Native 150 (0x96) was initially mislabeled <=; it is integer <. V1 effectively permitted NetMode<2, excluding ListenServer=2.",
+  "independent_evidence": {
+    "source": "TGameGfxUI_New.u",
+    "function": "TGUI_ModeGuide_New.IsFinishTrain",
+    "serial_offset": "0x29e7fd",
+    "actual_loop": "i < stPlayLocalMatchInfo.MatchInfoList.Length",
+    "comparison_native": 150,
+    "entire_function_vm_size_verified": 240
+  },
+  "fix": "Keep native 150 and change byte constant from 2 to 3 in both InitGame variants; retain NZLocalRoom=1 opt-in.",
+  "v2_meaning": "WorldInfo.NetMode < 3, allowing 0/1/2 and excluding network Client=3",
+  "v2_components_passed": 6,
+  "v2_components_failed": 0,
+  "v1_evidence_retained": true,
+  "native_world_verified": false,
+  "v1_execution_status": "Consult host correction report; core did not launch either candidate."
+}

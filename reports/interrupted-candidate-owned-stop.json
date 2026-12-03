@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-03T20:22:35.9550660+08:00",
+  "progress": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-ordinary-20261203-201642-654\\progress.json",
+  "owned_game": {
+    "image_path_visible": false,
+    "process_handle_held": true,
+    "created": "2026-12-03T20:16:43.9264930+08:00",
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "pid": 38704,
+    "parent_pid": 12740,
+    "mapping_verified": true
+  },
+  "operation": "Stop only the attested held game so the waiting entry exits and its original controller runs finally cleanup",
+  "success": true,
+  "game_exit_verified": true,
+  "entry_exit_observed": true
+}

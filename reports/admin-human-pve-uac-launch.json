@@ -1,0 +1,10 @@
+{
+  "RequestedAt": "2026-12-03T19:48:36.8738180+08:00",
+  "ControllerPid": 23248,
+  "ControllerCreated": "2026-12-03T11:48:36.8492702Z",
+  "Mode": "Ordinary",
+  "DurationSeconds": 600,
+  "Mechanism": "Normal Windows RunAs",
+  "Purpose": "Human-assisted existing isolated PVE map-entry control; no client patch; no image sampler",
+  "HumanParticipation": "User explicitly available; agents launch, capture, guide and clean own processes"
+}
