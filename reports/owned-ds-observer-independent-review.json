@@ -1,0 +1,44 @@
+{
+  "project": "COOP26",
+  "status": "Final incremental independent source/controller review passed; implementation-owner synthetic fixture7 passed at exact reviewed hash; production receiver run pending",
+  "observer_sha256": "2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248d277",
+  "controller_sha256": "21e95b8e7b465b20b4eb6011898e627a391ff9451af9a5ea7605ef19d2f1da92",
+  "reviewer": "core agent; not implementation owner",
+  "checks": [
+    "AST has one bind/one recvfrom and no send/sendto/sendall/connect/connect_ex/listen/accept",
+    "Only fixed IPv4 loopback65008 UDP uses exclusive ownership with preexisting-port rejection",
+    "Held query-only game identity validates creation time, current parent/name and entry mapping; visible image path must match workspace",
+    "Each packet attribution requires source127 plus exactly one matching UDP table row belonging to alive held game; ambiguity rejects without packet metadata",
+    "Only attributed time/sourceport/length/SHA256 persisted; no packet bytes/hex or unverified source metadata",
+    "TCP rows filter held PID and remote127.0.0.1:65008; no TCP listener",
+    "Duration<=600 and attributed packet count<=4096 bound lifetime/output",
+    "Controller hook requires single-owner experiment and SourceCatalog; exact observer process handle retained",
+    "Controller finally stops held game then grants observer5secondflush before exact held fallback kill, before hoststop",
+    "Socket and process handle close and atomic report flush are in observerfinally",
+    "Blackhole/ICMP change and one-second TCP missed-RST limitations stated"
+  ],
+  "api_readonly_validation": {
+    "udp_owner_rows_read": 72,
+    "tcp_owner_rows_read": 206,
+    "sockets_bound": 0,
+    "network_packets_sent": 0
+  },
+  "limitations": [
+    "Negative TCP samples do not exclude brief loopback attempts",
+    "Listener binding changes closed-port ICMP/retry behavior",
+    "PID table attribution is sampled after receive; very brief source sockets can be safely rejected rather than attributed",
+    "This observer is diagnostic evidence only, never readiness"
+  ],
+  "previous_reviewed_observer_sha256": "fce795e2a7f487db1616e2cf32e913ff9be63ee1c83d5c3c168267d419088e78",
+  "incremental_checks": [
+    "receive_window extraction retains source owner attribution, privacy, liveness and bounds; production observe still fixes TGame path,65008 and exact smoke host/server hash",
+    "QueryOnlyGame expected-executable basename is parameterized only for real synthetic child fixture; production passes fixed workspace TGame path without a bypass CLI",
+    "receive_started_utc records the exact base of per-packet relative seconds after identity/server checks",
+    "Controller treats observer exit after held game exit as normal flush; cleanup order and held fallback termination unchanged",
+    "Reviewed fixture source: real owned child and ephemeral UDP, exact hash, unknown-source metadata rejection, injected ambiguous row rejection, wrong parent/creation rejection, no replies, bounded close/rebind and child exit",
+    "Fixture evidence matches final observer hash; synthetic entry attestation and injected ambiguity are explicit limitations; not represented as native game evidence"
+  ],
+  "fixture_evidence": "reports/owned-ds-observer-fixture.json",
+  "fixture_execution_owner": "runtime agent; core independently reviewed source and exact-hash fixture report",
+  "ready_for_scoped_run": true
+}

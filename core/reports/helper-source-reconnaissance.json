@@ -1,0 +1,30 @@
+{
+  "project": "COOP26",
+  "date": "2026-12-03",
+  "scope": "Bounded read-only filename/archive-member search within D:/work, E:/夸克/NZ2026, known NZ26-named drive-root directories and paths explicitly referenced by game documentation",
+  "searched_names": ["probe_engine_command.py", "*.go", "go.mod", "go.sum", "nz-re directory", "source/recovery/源码 directories or archives"],
+  "results": [
+    {"root":"D:/work", "matches":["nz2026-multiplayer/core/probe_engine_command.py", "nz2026-multiplayer/sandbox/host-pve-01/nz-re/probe_engine_command.py"], "assessment":"Both are this project's already-known replacement helper; no Go source found"},
+    {"root":"E:/夸克/NZ2026", "assessment":"No installed original helper, Go source or nz-re path found by filename search"},
+    {"archive":"E:/夸克/NZ2026/本体/NZ2026.7z", "read_with":"C:/Windows/system32/tar.exe --list", "member_count":20772, "relevant_names":[], "extracted":false},
+    {"archive":"更新包-解压覆盖到游戏根目录.zip", "member_count":135, "relevant_names":[], "extracted":false},
+    {"archive":"NZ26_圣冕套装取消无限V+伤害恢复到正常低水平（按需替换文件）.zip", "member_count":9, "relevant_names":[], "extracted":false},
+    {"archive":"NZ26_塔防补丁.zip", "member_count":57, "relevant_names":[], "extracted":false},
+    {"archive":"NZ26_战甲一键解锁_凌空腾风（只适合新建账号的人用）.zip", "member_count":7, "relevant_names":[], "extracted":false},
+    {"root":"E:/NZ26-用户端-v105", "assessment":"Player-only launcher folder discovered by NZ26 drive-root name match; filename search found no helper, Go source, source archives or nz-re. Client is a junction to the same source game. Its README explicitly leaves actual game start/room/multiplayer unverified; it adds no networking success evidence. Its PS5 instructions were read as historical data only and were not executed."},
+    {"root":"E:/夸克/NZ2026/本体/NZ26/_本地补丁备份", "assessment":"Only v67 runtime/config backup layout, no matching source/helper filename"}
+  ],
+  "documentation_referenced_paths": [
+    {"path":"E:/NZ2026-源码恢复", "exists":false},
+    {"path":"E:/NZ2026-修复归档", "exists":false},
+    {"path":"D:/NZ26", "exists":false},
+    {"path":"D:/NZ2026-单机版-v27", "exists":false}
+  ],
+  "limits": [
+    "No global filesystem or user-session/chat/credential scan",
+    "Archive directory metadata only; no extraction or unknown executable invocation",
+    "No source game, backups, personal saves or launcher folder changed",
+    "Negative result applies only to the named local scope; it does not establish that no source backup exists elsewhere"
+  ],
+  "conclusion":"The original native helper and maintainable Go service source were not recovered in this scope. Continue evidence-driven current binary/script work and the reviewed narrow endpoint observer."
+}

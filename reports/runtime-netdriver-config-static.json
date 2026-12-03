@@ -1,0 +1,92 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-03T14:43:13.904728+00:00",
+  "level": "Read-only copied runtime engine config; active native driver not observed",
+  "files": [
+    {
+      "file": "Engine\\Config\\BaseEngine.ini",
+      "sha256": "39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7",
+      "selected": [
+        {
+          "line": 17,
+          "section": "[Engine.Engine]",
+          "text": "NetworkDevice=IpDrv.TcpNetDriver"
+        },
+        {
+          "line": 240,
+          "section": "[Engine.DemoRecDriver]",
+          "text": "ConnectionTimeout=15.0"
+        },
+        {
+          "line": 241,
+          "section": "[Engine.DemoRecDriver]",
+          "text": "InitialConnectTimeout=30.0"
+        },
+        {
+          "line": 400,
+          "section": "[IpDrv.TcpNetDriver]",
+          "text": "[IpDrv.TcpNetDriver]"
+        },
+        {
+          "line": 402,
+          "section": "[IpDrv.TcpNetDriver]",
+          "text": "ConnectionTimeout=15.0"
+        },
+        {
+          "line": 403,
+          "section": "[IpDrv.TcpNetDriver]",
+          "text": "InitialConnectTimeout=180.0"
+        }
+      ]
+    },
+    {
+      "file": "TGame\\Config\\DefaultEngine.ini",
+      "sha256": "92f31eabbbc0da067746968c43dc9728aa2dcd25f8ef021a1bb160fa99fa1f96",
+      "selected": [
+        {
+          "line": 500,
+          "section": "[UTGame.TGOnlineSubsystem]",
+          "text": "bMultiThreadPing=true"
+        }
+      ]
+    },
+    {
+      "file": "TGame\\Config\\DefaultEngineG4WLive.ini",
+      "sha256": "aff1c601a8645b55b94f674bfe29802b90852297633c0aa6a02198f20f9bef65",
+      "selected": []
+    },
+    {
+      "file": "TGame\\Config\\DefaultEngineG4WLiveDedicatedServer.ini",
+      "sha256": "357d2eb6ee7ce9feb4fffb3f31bc6efffef1aa97527105f88bc0c20868eb921a",
+      "selected": []
+    },
+    {
+      "file": "TGame\\Config\\DefaultEngineGameSpy.ini",
+      "sha256": "d2392a05231495f2802f213667095227d787b9a88a03145a72edd38fccc596bd",
+      "selected": []
+    },
+    {
+      "file": "TGame\\Config\\DefaultEnginePC.ini",
+      "sha256": "8e1ea82501ac61d6356a38d8f1dbd9059fa226a31cb566234fbe4686c5c9203c",
+      "selected": []
+    },
+    {
+      "file": "TGame\\Config\\DefaultEnginePIB.ini",
+      "sha256": "09e7be370769a47006c2289096a5254f675d5f3d76412a8019611dc2aac1aaf3",
+      "selected": []
+    },
+    {
+      "file": "TGame\\Config\\DefaultEngineUDK.ini",
+      "sha256": "5c77f17b8e1e6a88ecf8e43a163d824e4e90027cb3ff7d4c7c4b6a97f9875232",
+      "selected": []
+    }
+  ],
+  "findings": [
+    "BaseEngine.ini [Engine.Engine] NetworkDevice=IpDrv.TcpNetDriver is the configured class; [IpDrv.TcpNetDriver] InitialConnectTimeout=180.0 and ConnectionTimeout=15.0.",
+    "No NetworkDevice or NetDriver class override was found in the copied TGame DefaultEngine variants scanned. DefaultEngine has TGOnlineSubsystem bMultiThreadPing=true.",
+    "The configured class name TcpNetDriver does not establish runtime TCP transport. UE3 class/native implementation and the actual active driver remain unobserved; owned UDP7777 exists in these experiments.",
+    "No timeout/native error event has been captured; the ~180-second return timing does not by itself prove which driver or callback causes it."
+  ],
+  "decoder_source_sha256": "0c3a0701c99e57bf753fdc6f830b4142b1ea74ff486bfc9087bdd5c37436fcfd",
+  "native_runtime_driver_proven": false
+}

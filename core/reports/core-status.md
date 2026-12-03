@@ -232,6 +232,16 @@ PCs, so this is strictly an existing smoke-one-owner experiment, not a product
 identity gate. See `host-ui-experiment-rationale.json` and
 `host-ui-candidate-verification.json`; absence of failure alone is insufficient.
 
+That UI experiment actually started map540 at 22:23:38, reported the expected
+NetMode2/guardLocal0 at 22:23:43, then again reached Character/Real callbacks at
+22:26:38 and ClientMatchStat at 22:26:41. Owned UDP7777 was released by 22:27:16.
+The previous a213 no longer appeared past its prior window, but no playable
+world/HUD resulted. The UI gate changes error presentation, not the underlying
+world failure. Further guard broadening is unsupported. A read-only review of
+the independent native ping endpoint path is in `pingds-endpoint-static.json`;
+its protocol and 180-second timeout cause remain unproved. Runtime is preparing
+a narrowly scoped no-response loopback65008 observer before any endpoint change.
+
 Keys identify InitGame positive control (-229), PBP NetMode (-230), PBP actual
 local-controller state (-239), ServerLoad query failure (-231), ordinary
 CharacterProcessing timer branch (-232), and RealCharacterProcessing (-233).

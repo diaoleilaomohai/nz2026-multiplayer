@@ -1,0 +1,22 @@
+{
+  "project": "COOP26",
+  "level": "Synthetic owned-process loopback fixture; no game or65008 bind",
+  "passed": true,
+  "production_source_sha256": "2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248d277",
+  "checks": [
+    "Real child handle/path/parent/creation verification succeeded; attestation is explicitly synthetic",
+    "wrong parent rejected",
+    "wrong creation rejected",
+    "owned: correct attribution/rejection, zero response, bounded exit and exclusive port reusable",
+    "unknown source: correct attribution/rejection, zero response, bounded exit and exclusive port reusable",
+    "ambiguous owner: correct attribution/rejection, zero response, bounded exit and exclusive port reusable",
+    "Production observer AST contains no sends, connections or TCP listener"
+  ],
+  "synthetic_child_exited": true,
+  "production65008_bound": false,
+  "limitations": [
+    "The fixture entry mapping text is synthetic; real game attestation remains a runtime check.",
+    "An extra owner row is deliberately injected into the otherwise real Windows table for the ambiguity rejection case.",
+    "This verifies receive-loop ownership/privacy/noresponse/timeout mechanics, not native game packets or engine behavior."
+  ]
+}

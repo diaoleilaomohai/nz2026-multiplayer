@@ -1,0 +1,19 @@
+{
+  "Project": "COOP26",
+  "At": "2026-12-03T22:50:15.4568720+08:00",
+  "Level": "Static integration plus synthetic owned-process fixture; no real game/65008 receiver run",
+  "ObserverSha256": "2D84DCE0FFBE0615546D16AF2C23F8E68A1DCE9C84A5FEA395876DAA8248D277",
+  "ControllerSha256": "21E95B8E7B465B20B4EB6011898E627A391FF9451AF9A5EA7605EF19D2F1DA92",
+  "Fixture": "reports/owned-ds-observer-fixture.json",
+  "PowerShellVersion": "7.7.0",
+  "ParsePassed": true,
+  "ValidateOnlyPassed": true,
+  "DedicatedAccountCount": 1,
+  "DedicatedUin": 100001,
+  "Udp65008Before": 0,
+  "RuntimeProcessCount": 0,
+  "OverlaySha256": "0BABA026A48C8AF157DD02AD2978DC2012FE8F82597BBA79BEC2439B0A64627C",
+  "OriginalPackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "ReadyRequires": "Before user starts room: private owned-ds-observer.json identity_verified=true, bound=true, no error, receive_started_utc present; active controller/game/observer held identity visible",
+  "RuntimeVerified": false
+}

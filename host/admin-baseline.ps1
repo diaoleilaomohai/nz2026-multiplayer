@@ -8,6 +8,7 @@ param(
     [switch]$SourceCatalog,
     [switch]$ExperimentalSingleOwnerUi,
     [string]$SingleOwnerPython,
+    [switch]$ObserveOldDsUdp,
     [switch]$DryRun,
     [switch]$ValidateOnly
 )
@@ -21,6 +22,7 @@ $game=Join-Path $client 'Binaries\Win64\TGame.exe'
 $catalogRoot=if($SourceCatalog){Join-Path ((Get-Content -LiteralPath (Join-Path $instance 'instance.json') -Raw | ConvertFrom-Json).source_root) 'Client'}else{$client}
 if($SourceCatalog -and $Mode -ne 'Ordinary'){throw 'SourceCatalog is only supported for the ordinary client with native-disabled smoke infrastructure.'}
 if($ExperimentalSingleOwnerUi -and ($Mode -ne 'Ordinary' -or -not $SourceCatalog -or $Uin -notin @(0,100001))) { throw 'Private UI experiment requires Ordinary, SourceCatalog and the dedicated owner UIN.' }
+if($ObserveOldDsUdp -and -not $ExperimentalSingleOwnerUi){throw 'Old-DS observer is limited to the reviewed one-owner UI experiment.'}
 $stamp=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $run=Join-Path $instance "Logs\admin-$($Mode.ToLower())-$stamp"
 $nativeLog=Join-Path $run 'native.log'
@@ -42,6 +44,7 @@ $plan=[ordered]@{
     effects=@('Uses only copied runtime, dedicated Data and task-owned processes.','Read-only use of CookedPC/Movies/Splash resource junctions.','No original Data, system settings, firewall or existing VM changes.','Stops its own engine, entry and host when the bounded probe finishes.')
     native_multiplayer_verified=$false
     experimentalSingleOwnerUi=[bool]$ExperimentalSingleOwnerUi
+    observeOldDsUdp=[bool]$ObserveOldDsUdp
     lifecycle_controls=@('A candidate process is assigned ownership only after mapping, parent, name and held-handle creation-time checks.','Game, entry, descendants and host cleanup are independent error-handled steps.','Unknown ownership is reported as unresolved; invisible image paths are not counted as zero.','No preexisting game/entry/managed host is reused or terminated.')
 }
 if($ImageSamplePython) {
@@ -83,7 +86,7 @@ if(-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrat
 }
 New-Item -ItemType Directory -Path $run,(Join-Path $instance 'Temp') -Force | Out-Null
 $stdout=Join-Path $run 'entry-stdout.log';$stderr=Join-Path $run 'entry-stderr.log'
-$hostStarted=$false;$entryProcess=$null;$ownedGame=$null;$ownedGameHandle=$null;$ownedHostPid=0;$fatal=$null;$cleanupErrors=@();$sampleProcess=$null;$sampleAttempted=$false
+$hostStarted=$false;$entryProcess=$null;$ownedGame=$null;$ownedGameHandle=$null;$ownedHostPid=0;$fatal=$null;$cleanupErrors=@();$sampleProcess=$null;$sampleAttempted=$false;$dsObserverProcess=$null;$dsObserverAttempted=$false
 $sourceSave=Join-Path ((Get-Content -LiteralPath (Join-Path $instance 'instance.json') -Raw | ConvertFrom-Json).source_root) 'Data\save.sqlite3'
 $sourceSaveBefore=(Get-FileHash -LiteralPath $sourceSave -Algorithm SHA256).Hash
 $controllerStarted=[DateTime]::UtcNow
@@ -111,6 +114,17 @@ try {
             $ownership=Get-CoopOwnedGame $entryProcess $game $stdout
             if($ownership){$ownedGameHandle=$ownership.Process;$ownedGame=$ownership.Snapshot;$report.owned_game_identity=$ownership.Identity}
         }
+        if($ObserveOldDsUdp -and $ownedGameHandle -and -not $dsObserverAttempted) {
+            $dsObserverAttempted=$true
+            $observerOutput=Join-Path $run 'owned-ds-observer.json'
+            $observerArgs=@('-X','utf8','-B',(Join-Path $PSScriptRoot 'observe-owned-ds.py'),'--pid',[string]$ownedGameHandle.Id,'--parent-pid',[string]$entryProcess.Id,'--host-pid',[string]$ownedHostPid,'--created-utc',$ownedGameHandle.StartTime.ToUniversalTime().ToString('o'),'--entry-log',$stdout,'--output',$observerOutput,'--seconds',[string]$Seconds)
+            foreach($arg in $observerArgs){if($arg.Contains('"')){throw 'Unsupported quoted observer argument.'}}
+            $observerQuoted=($observerArgs | ForEach-Object {'"'+$_.TrimEnd('\')+'"'}) -join ' '
+            $dsObserverProcess=Start-Process -FilePath $SingleOwnerPython -ArgumentList $observerQuoted -WorkingDirectory $root -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $run 'observer-stdout.log') -RedirectStandardError (Join-Path $run 'observer-stderr.log')
+            $dsObserverProcess.Handle | Out-Null
+            $report.old_ds_observer=@{pid=$dsObserverProcess.Id;parent_pid=$PID;created_utc=$dsObserverProcess.StartTime.ToUniversalTime().ToString('o');process_handle_held=$true;output_private=$observerOutput;receive_only=$true;udp='127.0.0.1:65008';tcp='Only owned PID remote127.0.0.1:65008 state snapshots';raw_payload_stored=$false}
+        }
+        if($dsObserverProcess -and $dsObserverProcess.HasExited -and -not $ownedGameHandle.HasExited -and -not $entryProcess.HasExited){throw 'Receive-only observer exited during the active experiment; inspect its private status.'}
         if($ImageSamplePython -and $ownedGameHandle -and -not $sampleAttempted -and (Read-CoopLiveText (Join-Path $instance 'Logs\host-stderr.log')) -match '\[zone\].*uin=') {
             $sampleAttempted=$true
             $sampleArgs=@('-X','utf8','-B',(Join-Path $root 'core\sample_owned_image.py'),'--pid',[string]$ownedGameHandle.Id,'--parent-pid',[string]$entryProcess.Id,'--created-utc',$ownedGameHandle.StartTime.ToUniversalTime().ToString('o'),'--expected-exe',$game,'--entry-log',$stdout,'--output-root',(Join-Path $run 'image-sample'),'--sandbox-root',$instance)
@@ -186,6 +200,18 @@ try {
         if($entryProcess -and -not $entryProcess.HasExited) {
             $entryProcess.Kill();$entryProcess.WaitForExit(5000) | Out-Null
             if(-not $entryProcess.HasExited){throw 'Owned entry did not confirm exit.'}
+        }
+    } catch { $cleanupErrors+=$_.Exception.Message }
+    try {
+        if($dsObserverProcess) {
+            # Its loop exits when the independently held game exits. Give it a
+            # bounded chance to flush metadata, then clean only this held child.
+            $dsObserverProcess.WaitForExit(5000) | Out-Null
+            if(-not $dsObserverProcess.HasExited){$dsObserverProcess.Kill();$dsObserverProcess.WaitForExit(5000) | Out-Null}
+            if(-not $dsObserverProcess.HasExited){throw 'Owned UDP observer did not confirm exit.'}
+            $report.old_ds_observer.exited=$true
+            $report.old_ds_observer.exit_code=$dsObserverProcess.ExitCode
+            $dsObserverProcess.Dispose()
         }
     } catch { $cleanupErrors+=$_.Exception.Message }
     try { if($hostStarted) { & (Join-Path $PSScriptRoot 'host.ps1') -Action Stop -ExpectedPid $ownedHostPid | Out-Host } } catch { $cleanupErrors+=$_.Exception.Message }
