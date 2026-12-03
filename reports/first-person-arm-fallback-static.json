@@ -1,0 +1,107 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-03T15:45:13.691372+00:00",
+  "level": "Independent actual bytecode arm-resource initialization chain; no runtime branch reachability claim",
+  "package_sha256": "b18d0d6b85cffc3d04aa8fd1a577094daee9ae5f272f3a710c718938bcb59e17",
+  "functions": [
+    {
+      "function": "TGGameReplicationInfo.ProcessCharacterCreation",
+      "script_offset": "0x6329b1d",
+      "script_bytes": 5069,
+      "vm": 6937,
+      "full_decode": true,
+      "absolute_jumps_valid": true
+    },
+    {
+      "function": "TGPlayerReplicationInfo.SetFirstPersonArmInfo",
+      "script_offset": "0x139cd2b",
+      "script_bytes": 185,
+      "vm": 281,
+      "full_decode": true,
+      "absolute_jumps_valid": true
+    },
+    {
+      "function": "TGGameReplicationInfo.TickCharacterMeshCreation",
+      "script_offset": "0x11733cf",
+      "script_bytes": 7434,
+      "vm": 10446,
+      "full_decode": true,
+      "absolute_jumps_valid": true
+    }
+  ],
+  "missing_arm_flow": [
+    {
+      "vm": 4724,
+      "operation": "ArmMesh = SkeletalMesh(FindObject(ArmMeshName))"
+    },
+    {
+      "vm": 4881,
+      "operation": "If ArmMesh None, take existing jump4896→6792"
+    },
+    {
+      "vm": 6792,
+      "operation": "If WorldInfo.IsPlayingDemo, original jump6826→4930"
+    },
+    {
+      "vm": 6829,
+      "operation": "Otherwise require actual int(WorldInfo.NetMode)==0; false4978"
+    },
+    {
+      "vm": 6870,
+      "operation": "Require current AvatarCharStatus[I].PRI.IsLocalPlayerPRI(); false4978"
+    },
+    {
+      "vm": 6933,
+      "operation": "Jump4930: original ArmMesh=DynamicLoadObject(ArmMeshName,SkeletalMesh)"
+    },
+    {
+      "vm": 4978,
+      "operation": "If ArmMesh remainsNone, log warning; continue original processing"
+    },
+    {
+      "vm": 5300,
+      "operation": "Original current PRI.SetFirstPersonArmInfo(ArmMesh,ArmMaterial,ForeArmMesh)"
+    }
+  ],
+  "setter": {
+    "function": "TGPlayerReplicationInfo.SetFirstPersonArmInfo",
+    "vm_assignments": [
+      {
+        "vm": 0,
+        "field": "FirstPersonArmMesh",
+        "source": "ArmMesh"
+      },
+      {
+        "vm": 19,
+        "field": "FirstPersonArmMaterial",
+        "source": "ArmMaterial"
+      },
+      {
+        "vm": 38,
+        "field": "FirstPersonForeArmMesh",
+        "source": "ForeArmMesh"
+      }
+    ],
+    "subsequent": "Iterate existing TGPawns with matching PRI/vehiclePRI and NotifyArmMeshChanged",
+    "netmode_guard": false,
+    "requires_existing_pawn_before_assignment": false
+  },
+  "tick_arm_path": {
+    "function": "TGGameReplicationInfo.TickCharacterMeshCreation",
+    "flow": [
+      "Existing local first-person status selects ArmAssetStore",
+      "Wait NumPendingPackages==0",
+      "FindFirstArmsMesh or existing default arm names",
+      "FindObject arm/forearm; existing DynamicLoadObject only where original code allows",
+      "Existing SetFirstPersonArmInfo call or cached replacement mesh copy"
+    ],
+    "no_netmode0_or1_arm_gate_found_in_tick_body": true
+  },
+  "minimum_candidate": "Change only the existing ProcessCharacterCreation tail NM0 arm DynamicLoadObject permission to includeNM2 while retaining same current PRI.IsLocalPlayerPRI and unchanged demo path. Do not alter cache/readiness guards, watchdog, forced mesh fields, Pawn or loading flags.",
+  "limitations": [
+    "Runtime has not shown whether ProcessCharacterCreation reaches this missing-arm fallback. Static permission gap is a concrete candidate, not a demonstrated cause.",
+    "Earlier ProcessCharacterCreation readiness/cache gates can still prevent reaching this path; those are separate hypotheses and must not be changed simultaneously.",
+    "Current map540 configuration selects AD43 naming/mode260 mapping, and TGAD43Game.RestartPlayer actual76B/VM112 delegates super without NetMode guard. Effective in-process GameInfo class is not observed directly.",
+    "No asset is synthesized and no missing-resource warning is suppressed. The intended path uses the existing engine DynamicLoadObject and PRI setter."
+  ]
+}

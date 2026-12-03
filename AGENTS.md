@@ -50,7 +50,9 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 **object-state实测/清理完整，仍无可玩PVE，无活动实例。** [简报](reports/object-state-runtime-summary.json)/[raw](reports/admin-ordinary-20261203-232924-977.json)/[stop](reports/owned-stop-admin-ordinary-20261203-232924-977.json)：27208→entry42432→held game45704，23:30:37 Map540 start；42早NM2/itemUIN0、maskPlayerID0=24（PRI/GRI位1），身份0不可关联。23:33:37=180秒晚-232/-233 itemUIN100001/NM2，邻maskPlayerID257=27（Player/LocalPlayer/PRI/GRI位1、Pawn位0）；early0和late257不能硬合并PC。first-player位0也含UTGRI cast失败默认false，不单独认实际字段false；Initial位0在原true赋值前预期。40统计183秒→7777于23:34:04释放→35:11回大厅/创建房对话框，无第二start/HUD/任务计时。23:35:12heldstop/17finally，352.36秒/319样本，53独立进程TCP/观察UDP全空，原save/包/Base180不变、overlay仍b18d。
 
-下一只读收窄**GRI角色处理watchdog/FirstPersonArmMesh**，未新候选/未GUI。core已汇报完整`TGGameReplicationInfo.SendCharacterProcessingNotification`1215B/VM1507：localPC.PRI存在、FirstPersonArmMeshNone等待角色；未processed且RealTime-PostBeginSetCharTime>MaxSetCharTime时设1秒ForceReturnRoom，跳过Cache/AsyncPreLoad/BeginProcess。现查MaxSetCharTime默认是否180、原Standalone/NM0差异及本轮实际是否命中，**尚未确证根因**；runtime追FirstPersonArmMesh赋值与NetMode条件。晚LocalPlayer已存在，不造新PC/强Restart或强写Pawn/GRI，不盲增timeout/清UI；目标找原单机角色处理的最小适配点。
+**GRI角色处理watchdog静态链已确认，窄候选准备中/未新部署或GUI。** [core实际证据](core/reports/character-processing-watchdog-static.json)完整解析Default__TGGameReplicationInfo 11tags/6819B至None，typed MaxSetCharTime Float4确为180（非由时间猜）；PostBeginPlay记录起点并对<=10重置180。SendCharacterProcessingNotification在localPRI/缺FirstPersonArmMesh、未processed且elapsed>Max时设1秒ForceReturnRoom，跳过原Cache/AsyncPreLoad/BeginProcess；回房函数标记load-char-error。与180/183秒相符但**尚未正控本轮命中/实际GRI类型，不写根因**。下一只准备原缺臂fallback NM0→NM0/2且保LocalPRI/demo，不动watchdog/两cache-ready门槛/SkipAllProcessing菜单捷径，不强资源/Loading/Restart或造新PC。
+
+runtime[独立arm静态](reports/first-person-arm-fallback-static.json)已核3实际函数：FindObject缺臂时仅demo或NM0&&当前LocalPRI允许原DynamicLoadObject，NM2 local许可缺口具体；原setter先赋arm资源再通知已有Pawn，不先依赖Pawn。前置cache/readiness仍可能阻断，不能同时改多处。RestartPlayer先等loading完成通知再spawn；viewport仍需GRI first-player/Pawn条件，晚人物回调不等加载完成。候选待组件/独立review，当前overlay仍b18d。
 
 **上轮timeout15诊断阴性且已精确恢复180/清理闭环。** [简报](reports/timeout-probe-runtime-summary.json)/[raw](reports/admin-ordinary-20261203-230813-031.json)/[stop](reports/owned-stop-admin-ordinary-20261203-230813-031.json)/[恢复](reports/timeout-probe-postrun-restore.json)：31580→entry32436→held game46644，23:09:32 Map540 start→23:12:32人物232/233均2（180秒）→34统计（182秒），7777于23:13:09已释放；23:14:02仅失败结算/未通关，无HUD/任务计时。与同observeroff的22:22 hostUI基线相比人物时序偏移0，不支持所选文件/property直接控制该180秒事件；in-process有效值未直读，仍不能断言实际driver或排除全部网络等待。23:14:04heldstop，356.556秒/324样本，23:14:29独立game/entry/server/controller/端口全空，workspace config exact回原180 SHA39a359…e4750a7，overlay0baba/源config/包/save不变。15不保留默认，不继续猜改其他timeout。
 
@@ -66,7 +68,7 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 当前物理overlay为object-state-v1，SHA`b18d0d6b85cffc3d04aa8fd1a577094daee9ae5f272f3a710c718938bcb59e17`，回滚为hostUI 0baba…64627c；只停机替换。SourceCatalog只server只读原Client资产，entry/DB/config/log仍workspace，Ordinary/smoke=true禁native allocator；ROLE/ZONE/GM55105/55106/55180，广告65008不是真实DS，临时7777不是ready。实际图AD43/Map540；首候选AD34/Map457不能混用。账号`COOP26_baseline`当前UIN100001，workspace level一行有精确备份/恢复，原个人save不动。非smoke成员/endpoint/token仍独立待解，不能关smoke就称多人。
 
-Git最新已push并SSH精确复核为`c4a386a9219f16dbea1fb8e1c6a5fb9c3068c833`（object-state源码/双审/部署/启动，14files/168172B）。`07a2c00`为timeout阴性/完整清理/恢复180，`5853c34`为observer真实阴性/完整清理；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
+Git最新已push并SSH精确复核为`1533a86383b301e4b1ce702b0eb4b0c67f9db7bc`（object-state实际结果/完整清理，9files/164351B）。`c4a386a`为object-state准备/启动，`07a2c00`为timeout阴性/恢复180；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
 
 ## 运行与记录规则
 

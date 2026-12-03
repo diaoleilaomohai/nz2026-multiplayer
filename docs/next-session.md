@@ -16,13 +16,15 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 [原包同图普通房间对照](../reports/original-room-control-runtime-summary.json)真正进入Map540/Mode260/Sub4097普通PVE世界/HUD/下水道任务，计时28:42→26:55，非练习；319.788s精确清理/独立无残留/原save原包不变。listen v2/v3仍加载失败（矩阵E41/E46），目录WalkDir不follow junction造成的旧falsemissing已更正（E40）；不可再当素材缺失。尚无原生DS、双客户端同局、共享AI/伤害/死亡/进度成功。
 
-1. **下一只读聚焦GRI角色处理watchdog/FirstPersonArmMesh，未新candidate/未GUI。** core已汇报完整`TGGameReplicationInfo.SendCharacterProcessingNotification`1215B/VM1507：localPC.PRI存在但FirstPersonArmMeshNone时等待角色，未processed且RealTime-PostBeginSetCharTime>MaxSetCharTime会设1秒ForceReturnRoom，并跳过CacheCharacterItemData/AsyncPreLoad/BeginProcess。core查MaxSetCharTime默认是否180及原Standalone/NM0差异，runtime追FirstPersonArmMesh赋值/NetMode条件；本轮实际命中未确证，不能写根因。晚LocalPlayer已存在，不CreatePlayer/SpawnPlayActor造新PC，不强Restart/强写Pawn或GRI，不盲增timeout/清UI；先取实际调用/身份/null证据再找最小单机角色处理适配点，用户目前无需操作。
+1. **GRI角色处理watchdog静态链已确认，下一仅缺臂fallback窄候选准备/未新部署或GUI。** [core证据](../core/reports/character-processing-watchdog-static.json)完整解析Default__TGGameReplicationInfo 11tags/6819B至None，typed Float4 MaxSetCharTime=180；PostBeginPlay记录起点并对<=10重置180。实际SendCharacterProcessingNotification缺FirstPersonArmMesh/未processed且elapsed>Max时设1秒ForceReturnRoom，跳过原Cache/AsyncPreLoad/BeginProcess；回房函数标记load-char-error。时间链与180/183相符，**实际GRI subclass/本轮分支命中仍未证**。下一候选只将原请求ArmMesh的同步fallback许可NM0扩NM0/2，保同LocalPRI/demo/真实DynamicLoadObject和setter；不动watchdog、两处cache/readiness、SkipAllProcessing菜单捷径，不强资源/Loading/Restart或造新PC。先组件/独立review再部署/运行，用户目前无需操作。
 2. runtime已完成[269顶层copied配置有界搜索](../reports/loading-watchdog-config-static.json)，只有TGNet5000/无关武器load2，未找到native180因果证据；后续仅具体TG watchdog/MaxLoadingTime/native函数名线索，不为180扫全世界。保留[配置层](../core/reports/timeout-config-layer-static.json)及[独立review](../reports/timeout-probe-independent-review.json)中的effective配置未知限制；65008阴性也不支持盲改endpoint。不上调/关闭timeout、不压ping或伪握手/ready。
 3. 每个稳定实测节点由docs形成最小allowlist并正常commit/push/SSH复核，不等下一候选；root只指挥。只有主机真正进图/持续监听/NetMode有证据后，才恢复真实成员/endpoint/token并做双端，不能关smoke即称多人。
 
 [LocalPlayer接口静态补证](../core/reports/local-player-interface-static.json)：CreatePlayer非exec且会创建额外LocalPlayer，nativeLocal0不足以盲调或强写Pawn/GRI。实际InitInputSystem完整1696B/2312VM可在GRI ready时VM845调用Character，晚人物标记不等ServerLoad query失败；下一只读关联现有对象，当前不改包/decoder/console。
 
 当前包[组件](../core/reports/object-state-diagnostics-verification.json)/[独立review](../reports/object-state-independent-review.json)为b18d基0baba三scripts238B，768/12288+131独立cases。schema：`-239` item=PRI.PlayerID、value七bitmask，bit0..6=Player/LocalPlayer/Pawn/PRI/GRI/first-player/InitialComplete；NMstage item=PC.TGPRI.Uin（缺/不可解析0），正控仍map540。late在Initial=true前，bit6false预期，bit5cast失败默认false；早晚UIN/ID零或冲突不合并，关联非native地址唯一性证明，勿和旧localbool/mapitem混用。
+
+[独立arm fallback静态](../reports/first-person-arm-fallback-static.json)已核3实际函数全VM+jump：FindObject缺臂时只有demo或NM0&&sameLocalPRI能DynamicLoadObject，NM2 local许可缺口具体；原setter先赋资源再通知已有Pawn，不先要求Pawn。RestartPlayer先等loading完成，NotifyClientLoadingProcessComplete才清等待并Restart；viewport还需GRI first-player/Pawn条件。前置cache/readiness仍可能让fallback不可达，不能一起扩。当前候选准备、无新部署或GUI，现overlay仍b18d。
 
 ## 当前物理状态与回滚
 
@@ -64,7 +66,7 @@ C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pws
 
 ## Git与可执行接力
 
-用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已push并SSH精确复核为`c4a386a9219f16dbea1fb8e1c6a5fb9c3068c833`（object-state源码/双审/部署/启动，14files/168172B），`07a2c00`为timeout阴性/完整清理/恢复180，`5853c34`为observer真实阴性/完整清理；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
+用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已push并SSH精确复核为`1533a86383b301e4b1ce702b0eb4b0c67f9db7bc`（object-state实际结果/完整清理，9files/164351B），`c4a386a`为object-state准备/启动，`07a2c00`为timeout阴性/恢复180；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
 
 仅纳明确allowlist源码/文档/精简证据；不纳sandbox、原包/115MB候选/回滚、DB/save、deps/wheel、54MB解包、截图/完整日志/个人全局AGENTS。ignore已核查不替代实际暂存/敏感/大小审查。不要为每个文字改动单独commit，按实质节点提交。[工程规则](development.md)。
 
