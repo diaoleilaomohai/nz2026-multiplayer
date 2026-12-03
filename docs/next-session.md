@@ -2,9 +2,15 @@
 
 更新：2026-12-03（Asia/Shanghai）。Project ID `nz2026-multiplayer`，代号 `COOP26`；工作目录 `D:\work\nz2026-multiplayer`，文档 `<projectId>/docs`。先读此页与根 [AGENTS.md](../AGENTS.md)，无需回看全部聊天。
 
+**最新原包同Map540普通房间对照已成功进图并清理，无活动实例。** [最终简报](../reports/original-room-control-runtime-summary.json)、[原报告](../reports/admin-ordinary-20261203-204953-200.json)、[精确stop](../reports/owned-stop-admin-ordinary-20261203-204953-200.json)：controller41176/entry43588/TGame43512。仅workspace物理overlay UTGame从v2换私有原包hash3cb…748b，[准备](../reports/original-room-control-preparation.json)和[启动](../reports/admin-original-room-control-uac-launch.json)确认同账号/等级对照/DB/sourcecatalog/Map540 mode260 sub4097，其余不变，原包/原save未动。
+
+20:51:02 room1→20:51:05同smokeStart AD43/65008；20:52:48真实普通PVE场景/人物HUD/“穿过下水道区域”任务、计时28:42→20:54:36为26:55，HP10000/attack200/雷达敌标可见。无known7777/55108/65008，9989与动态UDP仅作记录。未验伤害/共享AI/双端。319.788s受控提前清理、288样本、held退出/归属明确/无错误，独立game/entry/server/TCP/UDP空、原save/原包hash未变。
+
+**对照结论**：相同图/账号/catalog/房间链原包能进入普通可玩PVE，v2 listen加载约40%报失败；问题收窄到候选listen路径，确切初始化机制仍未证。root/core/runtime决定下一合并最小host-only init适配+诊断，人物OnlineDS/PC/GRI为主，不泛guard/不UI bypass，尚未候选完成/未修功能。下一GUI等稳定审阅/组件证据与root调度，不自行重复实例。
+
 **最新里程碑：真实room1已创建并收到Start0xa113，索引阻塞后已受控停止。** [v2启动](../reports/admin-listen-v2-uac-launch.json)、[358.532秒原报告](../reports/admin-ordinary-20261203-201642-654.json)、[精确stop](../reports/owned-stop-admin-ordinary-20261203-201642-654.json)：本轮房间mode260/map540/sub4097，强制练习门槛越过；不把level100对照当唯一原因。runtime/root确认Go localmatch catalog的WalkDir不follow overlay `Maps`根Junction，造成假missing；原AD43/AD34文件实际存在，不能写资产缺失已实锤。20:22:35精确提前停/全清，正常进图/监听仍未验。
 
-**SourceCatalog轮已完整清理，无活动游戏实例；未有PVE就绪结论。** [最终简报](../reports/listen-v2-room-runtime-summary.json)、[545样本原报告](../reports/admin-ordinary-20261203-202647-884.json)：controller31472→entry30084→TGame28240，run`admin-ordinary-20261203-202647-884`。20:30:49 room1 mode260/map540/sub4097，20:30:52 realStart members1 smoke（广告端口65008非真实DS），20:30:58客户端local参数，影溯加载页约40%。**准确端口时间线**：20:31:52本次ownedUDP7777阳性、20:33:02仍有、20:34:38释放；20:35:56回大厅/房间背景。target55108全545样本0，临时7777不是持续到清理。
+此前**v2 SourceCatalog轮已完整清理，未有PVE就绪结论**：[最终简报](../reports/listen-v2-room-runtime-summary.json)、[545样本原报告](../reports/admin-ordinary-20261203-202647-884.json)，controller31472→entry30084→TGame28240。20:30:49 room1 mode260/map540/sub4097，20:30:52 realStart members1 smoke（广告65008非真实DS），20:30:58客户端local参数，影溯加载约40%。准确端口时间线为20:31:52/20:33:02 owned7777、20:34:38释放、20:35:56回大厅；target55108全545样本0，非持续到清理。
 
 **地图从未确认完成、NetMode未核、无双端**，临时UDP不是listen/联网通过。Port未SetPort→默认7777仍只静态解释；[TDR与core独立解析补证](../reports/room-load-return-tdr.json)确认20:33:55的423d为ClientMatchStat，20:34:02的a213为ReqStartMatchFail，42B解析指向127.0.0.1:65008/ReqCmd0xa11a/FailReason0/TeamMemberNum0。客户端明确报开局失败，**准确机制仍未证，不猜确定超时**；memory_bytes不是wire offset。605.893s后held退出/归属明确/cleanup0，独立game/entry/server/controller/TCP/7777/55108/65008全空，原save/原包hash未变。
 
@@ -81,7 +87,7 @@ host已抽出 [entry-ownership.ps1](../host/entry-ownership.ps1)，九项[组件
 
 ## 下一验收顺序与常见误判
 
-1. root下一计划为**同Map540原包真实房间对照**：仅撤候选overlay UTGame，账号/sourcecatalog保留；停机后恢复实体overlay原包并校验hash，再由runtime正常启动/用户必要UI，功能与清理另记。core并行仅Log→Warn诊断候选，关注人物OnlineDS/PC/GRI，不泛改guard、不UI bypass。当前NetMode2既不本地初始化又走DSPing、ServerLoadPlayerCharacter缺OnlineDS是静态强线索，未证根因/未修复；不自行GUI，先向root/runtime取实时调度。AD34/map457仍后续候选。
+1. 原包同Map540房间对照已成功/清理，与v2形成可区分证据。收core/runtime会诊的最小host-only初始化适配+诊断候选：明确OnlineDS/PC/GRI条件、只作用host的opt-in、包/VM/jump/回滚与组件/独立review；候选尚未完成，不泛guard/不UI bypass。NetMode2未本地Init而DSPing/缺OnlineDS是静态强线索而非已证根因；下一GUI等root调度，单人原包成功不当多人通过。
 2. 真实房间链路：两个不同身份create/join/ready/start，双方收到同一DS endpoint，再完成真实UE3连接。[核心接口与限制](../core/README.md)、[房间TDR静态表](../core/reports/room-tdr.json)可用；`memory_bytes`不是wire偏移，认证/加密封包不能假定已恢复。
 3. 两端共同观察玩家、敌人、伤害/生命、死亡/复活、波次/目标、结算，随后跨LAN/Radmin再测。验收逐项在[矩阵](validation.md)记录，最后再扩PVE/PVP与人数。
 

@@ -1,0 +1,13 @@
+{
+  "At": "2026-12-03T20:48:24.1394526+08:00",
+  "Purpose": "Same-map normal-room original-package control",
+  "OverlayPath": "D:\\work\\nz2026-multiplayer\\sandbox\\asset-overlay-listen-v1\\UTGame.u",
+  "OverlayPhysical": true,
+  "OverlaySha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SourcePackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SourceUnchanged": true,
+  "SourceCatalogReadOnly": true,
+  "OnlyVariable": "Candidate v2 package replaced with private original bytes; same isolated identity/DB/sourcecatalog/map selection",
+  "SourceSaveUnchanged": true,
+  "RunningProcesses": 0
+}

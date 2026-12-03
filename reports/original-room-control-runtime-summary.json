@@ -1,0 +1,72 @@
+{
+  "Project": "COOP26",
+  "At": "2026-12-03T20:56:00.0899404+08:00",
+  "Level": "Real original-package same-map authenticated PVE room control; no multiplayer claim",
+  "RawReport": "D:\\work\\nz2026-multiplayer\\reports\\admin-ordinary-20261203-204953-200.json",
+  "Run": "admin-ordinary-20261203-204953-200",
+  "Package": "Private original bytes in physical overlay",
+  "PackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "OwnedGame": {
+    "created": "2026-12-03T20:49:54.507479+08:00",
+    "image_path_visible": true,
+    "process_handle_held": true,
+    "parent_pid": 43588,
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "pid": 43512,
+    "mapping_verified": true
+  },
+  "ConstantsHeld": [
+    "COOP26_baseline mature-level100 comparison",
+    "workspace identity DB/runtime/log/config",
+    "SourceCatalog read-only original Client",
+    "same map540/mode260/sub4097",
+    "native-disabled smoke infrastructure"
+  ],
+  "Room": {
+    "start_at": "2026-12-03T20:51:05+08:00",
+    "map": 540,
+    "advertised_smoke_port": 65008,
+    "created_at": "2026-12-03T20:51:02+08:00",
+    "mode": 260,
+    "package": "AD43-Europe_AD43_PBR_Main",
+    "submode": 4097,
+    "members": 1,
+    "id": 1
+  },
+  "Visual": {
+    "Task": "穿过下水道区域",
+    "Difficulty": "普通",
+    "DamageOrSharedAiVerified": false,
+    "LaterTimer": "26:55",
+    "MapSceneAndPlayerView": true,
+    "AttackPercent": 200,
+    "LaterScreenshotPartlyOccluded": true,
+    "FirstTimer": "28:42",
+    "PlayableHudVerified": true,
+    "EnemyRadarMarksVisible": true,
+    "FirstAt": "2026-12-03T20:52:48.788+08:00",
+    "LaterAt": "2026-12-03T20:54:36.012+08:00",
+    "HP": 10000
+  },
+  "EngineAiAttachmentWarnings": true,
+  "Network": {
+    "KnownPorts7777_55108_65008Observed": false,
+    "ActiveWireProbeSent": false,
+    "Port9989AndDynamicSocketsObserved": true,
+    "AllGameUdpRecordedPrivate": "sandbox/host-pve-01/Logs/admin-ordinary-20261203-204953-200/original-room-network-observation.json"
+  },
+  "ComparisonConclusion": "Original same-map normal room reaches playable ordinary PVE HUD and timer progression; listen-v2 same conditions previously loaded then reported start failure. This isolates the regression to candidate listen behavior, with exact initialization cause still under investigation.",
+  "Stop": "Authorized early stop after success evidence; held attested game exit caused waiting entry/controller finally cleanup",
+  "Samples": 288,
+  "OwnedGameExited": true,
+  "OwnershipUnresolved": false,
+  "CleanupErrors": [],
+  "ControllerElapsedSeconds": 319.788,
+  "SourceSaveUnchanged": true,
+  "SourcePackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SourcePackageUnchanged": true,
+  "IndependentResidualProcesses": [],
+  "IndependentTcp": [],
+  "IndependentUdp": [],
+  "TwoClientPveVerified": false
+}

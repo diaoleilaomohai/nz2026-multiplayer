@@ -29,6 +29,7 @@
 | D23 | 真实房间Start后遇地图漏索引，分离只读catalog根与候选客户端根 | v2 room1 mode260/map540/sub4097/Start0xa113已证，练习门槛本轮越过但level100因果未隔离。WalkDir不follow overlay Maps根Junction使catalog报missing，原AD43/AD34存在，先停机；下一仅server catalog读原Client资产、smoke=true禁native allocator，entry仍workspace候选、DB/log仍workspace，不以改原游戏来解决索引问题。SourceCatalog修订与运行验证另记，不拖延已稳定Git节点 |
 | D24 | 临时ownedUDP7777及释放/回大厅的完整时间线保留，不凭占口通过 | SourceCatalog真room/start/local参数后约40%加载，20:31:52/20:33:02见7777、20:34:38释放、20:35:56回大厅，非持续到清理；地图从未完成/NetMode未核。Port未SetPort→默认7777仅静态解释，cmd423d/a213映射中不猜确定超时；下一只读查listen加载/玩家Init guard，限时精确清理，不强改进度 |
 | D25 | 明确客户端开局失败后，先同图原包对照/最小日志诊断，避免泛改guard | 423d已映射ClientMatchStat，a213为ReqStartMatchFail且独立42B解析指向smoke65008/ReqCmda11a/FailReason0，精确机制未证。下一只撤候选overlay UTGame、保留账号/sourcecatalog做Map540原包真实房间；core仅Log→Warn诊断人物OnlineDS/PC/GRI，不UI bypass。NetMode2未本地Init而DSPing/缺OnlineDS是强静态线索，不能先写根因或修复完成 |
+| D26 | 原包同图对照成功后，合并最小host-only初始化适配与诊断 | 相同Map540/mode260/sub4097/账号/sourcecatalog/房间链，原包能进入普通PVE场景/人物HUD/任务计时推进，v2 listen加载失败，回归收窄到候选路径；精确初始化机制仍未证。core/runtime会诊合并最小host-only init与诊断，关注OnlineDS/PC/GRI，不泛guard/不UI bypass，先组件/独立review后真实实验，避免纯诊断后再功能两轮用户成本 |
 
 ## 当前待验证假设
 

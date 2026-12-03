@@ -48,6 +48,8 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 ## 当前继续工作入口
 
+**最新原包同图对照成功且已清理，无活动实例**（[简报](reports/original-room-control-runtime-summary.json)）：只把workspace物理overlay UTGame从v2换私有原包hash3cb…748b，同账号/Map540/mode260/sub4097/sourcecatalog。20:51:02 room1→20:51:05同smokeStart AD43/65008，20:52:48真实普通PVE场景/人物HUD/任务“穿过下水道区域”/HP及计时28:42，20:54:36计时26:55；无7777、仅9989/动态UDP。319.788s授权精确提前停、288样本/独立进程TCP/UDP全空、原save/原包未变，未验伤害/共享AI/双端。原包可进与v2加载失败形成同图区分，回归收窄到候选listen路径，确切初始化原因未证。core/runtime会诊下一合并**最小host-only初始化适配+诊断**，尚未候选完成/功能未修，避免为纯诊断再多占用户一轮；不泛改guard/不UI bypass。
+
 **最新SourceCatalog轮已闭环，无活动游戏实例**（[简报](reports/listen-v2-room-runtime-summary.json)）：真实room1 mode260/map540/sub4097→realStart1 smoke→local参数，影溯加载约40%后回大厅。ownedUDP7777仅20:31:52/20:33:02见、20:34:38释放，20:35:56回大厅；545样本target55108阳性0。605.893s后held exit/归属明确/无清理错误，独立game/entry/server/controller/TCP/7777/55108/65008全空，原save/原包未变。地图完成/NetMode未核/无双端，不凭临时UDP验成功。[TDR补证](reports/room-load-return-tdr.json)：423d=ClientMatchStat，a213=ReqStartMatchFail，core独立42B解析指向127.0.0.1:65008/ReqCmd0xa11a/FailReason0，**客户端明确报开局失败，但确切机制仍未证**。
 
 下一root计划同Map540原包真实房间对照：只撤候选overlay UTGame，账号/sourcecatalog不变，先停机/实体overlay/hash核验；core并行仅Log→Warn诊断候选，关注人物OnlineDS/PC/GRI，不泛改guard/不UI bypass。静态强线索是NetMode2不走本地初始化而走DSPing，ServerLoadPlayerCharacter缺OnlineDS；这不是已证根因或修复完成。下一GUI由root/runtime协调，避免重复实例。

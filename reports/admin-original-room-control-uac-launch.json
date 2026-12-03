@@ -1,0 +1,14 @@
+{
+  "At": "2026-12-03T20:49:52.8551022+08:00",
+  "ControllerPid": 41176,
+  "CreatedUtc": "2026-12-03T12:49:52.8289572Z",
+  "Mode": "Ordinary",
+  "Seconds": 600,
+  "Package": "original",
+  "PackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SourceCatalogReadOnly": "E:\\夸克\\NZ2026\\本体\\NZ26\\Client",
+  "ClientRoot": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client",
+  "SmokeInfrastructure": true,
+  "Comparison": "Original same-map540 real-room control",
+  "NativeMultiplayerVerified": false
+}
