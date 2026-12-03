@@ -1,0 +1,10 @@
+{
+  "RequestedAt": "2026-12-03T19:27:07.1090939+08:00",
+  "ControllerPid": 39944,
+  "ControllerCreated": "2026-12-03T11:27:07.0798560Z",
+  "Mode": "Ordinary",
+  "DurationSeconds": 300,
+  "Mechanism": "Normal Windows RunAs",
+  "Purpose": "One read-only executable image sample after real ZONE; observe legal isolated PVE UI",
+  "SamplerTimeoutSeconds": 30
+}

@@ -1,0 +1,52 @@
+{
+  "Project": "COOP26",
+  "At": "2026-12-03T19:39:29.3437767+08:00",
+  "Level": "Static review of recorded CUA selection, screenshots and supported API; no new game run",
+  "Window": {
+    "Selection": "Unique returned game window, exact isolated executable, separately attested child ownership",
+    "id": 2496116,
+    "app": "process:D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "ActivatedBeforeObservation": true
+  },
+  "LastScreenshotGeometry": {
+    "zIndex": 0,
+    "originX": 322,
+    "height": 747,
+    "count": 1,
+    "originY": 180,
+    "width": 1282
+  },
+  "Coordinates": {
+    "local_training": [
+      1209,
+      91
+    ],
+    "review": "Both points are inside visible target tab centers in recorded full-window screenshot; no screen-origin offset was added",
+    "visible_overlay": false,
+    "space": "API documents window-relative x/y",
+    "custom_room": [
+      950,
+      91
+    ]
+  },
+  "ApiEvidence": {
+    "unavailable_diagnostics": [
+      "foreground-process confirmation",
+      "DPI/scale factor",
+      "cursor coordinates",
+      "input-delivery acknowledgement",
+      "elevated/UIPI support statement"
+    ],
+    "activation": "API states input methods activate their target window automatically",
+    "focused_element": "Root game window only; no in-game control accessibility"
+  },
+  "SkillPath": "C:\\Users\\Admin（无密码）\\.codex\\plugins\\cache\\openai-bundled\\computer-use\\26.1123.101703\\skills\\computer-use\\SKILL.md",
+  "GuidancePath": "C:\\Users\\Admin（无密码）\\.codex\\plugins\\cache\\openai-bundled\\computer-use\\26.1123.101703\\docs\\guidance.md",
+  "GuidanceQuote": "Do not mix direct PowerShell UI Automation code in the same turn as Computer Use. Use only the Computer Use JS APIs for Windows app automation.",
+  "InputDeliveryVerified": false,
+  "UipiCauseProven": false,
+  "ConsoleUnavailableProven": false,
+  "PveButtonUnavailableProven": false,
+  "RecommendedSmallestDiscriminator": "In a future precisely identified isolated test window, one human click on Custom Room, then agent reads screenshot/log result; no command or coding required",
+  "NewRunStarted": false
+}

@@ -24,7 +24,7 @@ C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pws
 1. 玩家端已编译，20+10项组件检查通过；[交付记录](../reports/toolchain-launcher.md)。不等于联机游戏完成。
 2. 隔离基础ROLE/ZONE/GM回环端口 `55105/55106/55180` 在PS7真实起停通过，原save未变；[报告](../reports/host-infrastructure-ps7.json)。smoke模式禁用native DS。
 3. 原安装 [说明](<E:/夸克/NZ2026/安装说明.txt>) 原文要求：“解压完成后右键管理员启动打开【GM登录器】，选择【使用原有单机存档】，启动游戏”。此前RunAsInvoker早退不满足该权限条件，不能据此判UE3不支持server。
-4. 修正真实PS7并正常RunAs后，Ordinary隔离客户端确实初始化并产生真实ZONE大厅查询。**普通引擎/大厅协议基线已恢复，画面未直接验收。** [更正汇总](../reports/admin-ordinary-corrected-summary.json)是最新结论；[180秒原报告](../reports/admin-ordinary-20261203-183847-538.json)保留其false标志，不改历史。
+4. 修正真实PS7并正常RunAs后，Ordinary隔离客户端确实初始化并产生真实ZONE大厅查询。该历史轮只验到**普通引擎/大厅协议**、未直接看画面，见[更正汇总](../reports/admin-ordinary-corrected-summary.json)；[180秒原报告](../reports/admin-ordinary-20261203-183847-538.json)保留其false标志，不改历史。后续F8/image轮才确认当前大厅画面，见下文。
 5. Ordinary曾漏清受保护TGame36588：`ExecutablePath=null` 导致路径过滤漏清并误报残留0。后来[专门管理员核验清理](../reports/admin-ordinary-owned-game-cleanup.json)确认退出。新脚本持句柄/不可见路径不当0已在有效Native运行检验：退出确认、归属明确/无错误，独立游戏/入口/TCP/UDP0，原save未变；见[最终汇总](../reports/native-server-valid-summary.json)。
 6. 专用账号为 `COOP26_baseline`，按当前隔离库解析；preflight历史UIN100003，Ordinary实际UIN100001，不硬编码。隔离Data与原个人存档分开。
 7. 配置解码曾生成任务自身的Python缓存，前agent已清除，原decoder源码未改；后续读取器已禁用bytecode。保留[缓存更正](../reports/decoder-cache-correction.json)，不把原源码/存档未改扩大为原目录历史绝对零写入。
@@ -43,7 +43,9 @@ host已抽出 [entry-ownership.ps1](../host/entry-ownership.ps1)，九项[组件
 
 补充限制：后续定点“自建房间/单机训练”点击也未改变画面，computer-use向受保护管理员游戏的输入投递尚未证实。因此这只是未观察到Console，不能宣称F8不可用；下一轮先确认输入实际生效，不盲重复点击。
 
-**自有隔离TGame只读image工具已达到组件阶段**：[源码](../core/sample_owned_image.py)、[7项验证](../core/reports/image-sampler-verification.json)。验证对象为一次性复制Python子进程，模拟handoff仅fixture，不是真实游戏。runtime已独立读全工具/测试及证据，未发现重大阻断：0x410 QUERY+VM_READ、PEB8B/有限PE头/EXEC节、PID/父/精确创建时间/路径或交接、sandbox与大小边界。当前runtime准备host一次采样集成（30秒超时）及下一300秒Ordinary/PVE合法UI观察；集成修订尚待core复审，旧已暂存host仅含Listen功能。先向负责人取实时稳定版本和运行状态，不照旧快照猜新参数或自行启动。目标定位Exec/LoadMap/内部cmdline/NetMode；不读heap/凭据/存档、不注入写入/改保护。原始image仅sandbox私有、不入Git，失败留Win32证据。真实游戏采样未验，工具完成不等于联机成功。
+**只读image真实尝试已完成，结果是访问拒绝**。工具[7项验证](../core/reports/image-sampler-verification.json)对象仅一次性复制Python child/模拟handoff；[runtime独立review](../reports/image-sampler-independent-review.json)通过后，host一次采样集成已由core复审并运行。最新[300秒运行简报](../reports/image-ui-runtime-summary.json)、[原报告](../reports/admin-ordinary-20261203-192707-499.json)：真实游戏PID33936/父40712/创建时间/路径与mapping已核验，OpenProcess(0x410)后首个PEB8B的ReadProcessMemory报Win32=5、read=0、sections为空，没有dump/改保护/绕过。236样本目标UDP0；约307秒控制器完成，同轮游戏/entry/controller/sampler与TCP/UDP独立无残留，归属明确/清理错误0、原save未变。
+
+该轮真实大厅可见，但“自建房间/单机训练”定点点击工具返回无错、画面未转换；输入投递未证实，不能判PVE按钮或F8不可用。[CUA静态复核](../reports/cua-input-review.json)未见明显坐标/遮挡错误，但缺foreground/DPI/送达确认，未证明UIPI根因。所读computer-use指导明确要求同回合不混用直接PowerShell UI Automation，仅用支持的Computer Use JS API；不写自造Win32/UIA替代来绕过限制。先由root/相关agent确定支持的输入投递最小区分实验，不重复被拒绝的采样、不盲按/猜argv。没有当前活动实例；再次启动前先向runtime取实时状态，避免重复GUI/UAC。
 
 **不能自行重复启动或弹UAC**；先向host取得实时状态。下面命令是已完成的可复现实验，不是要求下一agent立即重跑。
 
@@ -57,7 +59,7 @@ host已抽出 [entry-ownership.ps1](../host/entry-ownership.ps1)，九项[组件
 
 ## 下一验收顺序与常见误判
 
-1. 先向runtime取得一次采样集成/core复审与下一300秒Ordinary轮次的实时状态。F8轮已闭环，不重复盲按；只观察自有窗口的合法PVE进图UI，真实控制台未见前不执行open。采样取最小image，不读heap；核对目标世界/NetMode、UDP55108归属与地图完成，同轮结束核验句柄清理、未知进程不能报0、原save与资源联接未写。此前server/listen均已完成，不因旧命令仍在文档而重跑。
+1. 300秒image/UI轮已清理闭环：先与runtime/core会诊支持的输入投递方式和正常PVE进图路径，明确一次最小实验与负责人。工具无错不等于输入送达；未见Console前不执行open，Win32=5不重复读或绕保护。继续核对目标世界/NetMode、UDP55108归属与地图完成，同轮结束核验精确清理/原save。此前server/listen/F8/采样均已完成，不因旧命令仍在文档而重跑。
 2. 真实房间链路：两个不同身份create/join/ready/start，双方收到同一DS endpoint，再完成真实UE3连接。[核心接口与限制](../core/README.md)、[房间TDR静态表](../core/reports/room-tdr.json)可用；`memory_bytes`不是wire偏移，认证/加密封包不能假定已恢复。
 3. 两端共同观察玩家、敌人、伤害/生命、死亡/复活、波次/目标、结算，随后跨LAN/Radmin再测。验收逐项在[矩阵](validation.md)记录，最后再扩PVE/PVP与人数。
 
@@ -69,6 +71,6 @@ host已抽出 [entry-ownership.ps1](../host/entry-ownership.ps1)，九项[组件
 
 ## Git与治理接力
 
-用户已授权将相关进度和研究提交并推送 `git@github.com:diaoleilaomohai/nz2026-multiplayer.git`；当前由project_docs_v2负责文档/Git并独占index/commit/push，core回PVE主线。提交身份为用户选择的 `Codex <codex@openai.com>`，仓库本地配置，不改全局Git身份。首push已完成且SSH远端复核：[ca22cc6dc921b146aea1839dbaf3781475f3a59d](https://github.com/diaoleilaomohai/nz2026-multiplayer/commit/ca22cc6dc921b146aea1839dbaf3781475f3a59d)，main→origin/main。本阶段快照纳入Listen/F8闭环、只读采样组件及文档；运行者正修改的下一版host不重加暂存。每个提交的实际哈希/push结果由`git log/status`及SSH远端复核确认，不把暂存当已上传。
+用户已授权推送上述远端，当前project_docs_v2独占index/commit/push。作者`Codex <codex@openai.com>`使用仓库本地配置。首快照`ca22cc6`与[续快照31fc13d](https://github.com/diaoleilaomohai/nz2026-multiplayer/commit/31fc13d46f9918b905119aad89d601da5e0ec87a)均已push并SSH远端复核；续快照22文件/155829B，包含Listen/F8闭环及image组件。最新image/UI运行节点纳稳定host集成与必要精简报告，实际哈希/push结果以git log及SSH远端复核确认，不把暂存当已上传。
 
 仅提交源码、项目文档和必要精简证据；不纳入sandbox/资产/存档/依赖/复制或构建EXE/个人全局指令。文档有稳定快照窗口，暂存前与project_docs协同。用户全局开发偏好已在本机用户.codex/AGENTS维护，不入仓库；工程规范见[development.md](development.md)。后续新事项先由模型评估Git价值，成熟工程实践/必要测试review/可靠回滚推进；默认用户不会编码，agents负责执行，遇阻先开相关agent技术讨论，不把困难甩给用户。

@@ -21,6 +21,7 @@
 | D15 | 下一最小区分实验为自有隔离引擎只读可执行image采样 | 两轮argv路线均到大厅但未见目标世界，原始helper可能涉及的内部命令机制仍未知。sync实现只读工具、host独立review并普通管理员180秒采样一次，目标找Exec/LoadMap/内部cmdline/NetMode入口；限定QUERY+VM_READ、完整归属/句柄，失败留Win32证据，不读heap/凭据/存档、不注入写入/禁保护。原始image仅sandbox私有，不入库；定位线索不等于联机通过 |
 | D16 | 配置线索出现后，优先更小的真实F8控制台验证 | 只读配置确认ConsoleKey=F8/UTConsole/TGEngine/LocalMap UTFrontEnd，但不能推定运行可用或启动URL被覆盖。先确认自有隔离窗口身份/焦点并截图，真实控制台可用才一次open AD34?listen；不盲发按键、F8无响应不等于无Exec。可同轮image采样，不为工具延迟最小实验 |
 | D17 | F8阴性闭环后，下一轮结合一次只读image采样与合法PVE UI观察 | 自有隔离大厅已截图确认，一次F8后仍大厅、未见控制台，未执行open；144样本目标UDP0且清理通过。采样工具7项非游戏fixture及runtime独立审阅通过；host一次采样集成（30秒上限）待core复审后，准备300秒Ordinary观察。工具组件不替代真实游戏采样/地图/双端验收，不绕过保护或盲注入Exec |
+| D18 | 真实采样首读拒绝后不重复读/绕保护；先确认受支持的输入投递 | 300秒轮身份核验通过，首PEB8B读取Win32=5、read0，无dump；236样本UDP0且清理通过。CUA两次PVE页签点击无可见变化，工具无错不等于输入送达，静态复核未证UIPI。遵守computer-use支持的JS接口及不混用直接PowerShell UI Automation指导，先会诊最小输入/正常进图区分实验，不把阴性当功能不存在 |
 
 ## 当前待验证假设
 

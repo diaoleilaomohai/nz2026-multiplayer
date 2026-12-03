@@ -48,7 +48,7 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 ## 当前继续工作入口
 
-1. 有效server/listen探测151/149样本、目标UDP均0，目标AD34世界未证实，清理通过。后续180秒隔离Ordinary轮次已确认自有窗口与真实大厅；一次F8及延迟刷新均未见控制台，未执行open（[简报](reports/console-f8-runtime-summary.json)），144样本目标UDP0、清理通过/原save未变。此阴性不证明无Exec，不盲发更多按键或猜argv。只读可执行image工具已完成7项非游戏fixture验证并经runtime独立审阅，无重大阻断（[组件证据](core/reports/image-sampler-verification.json)）；真实TGame采样仍未验。当前runtime准备一次采样（30秒上限）与300秒Ordinary/PVE合法UI观察，集成修订尚待core复审；先取实时状态，不自行另起GUI/UAC。限定QUERY+VM_READ/归属句柄，不读heap凭据、不注入写入或改保护；原始image/截图仅sandbox不入Git，失败保留Win32证据，工具完成不代表联机成功。
+1. 有效server/listen探测151/149样本、目标UDP均0，目标AD34世界未证实。后续F8轮已确认真实大厅，一次F8未见Console/未执行open，144样本UDP0、清理通过（[简报](reports/console-f8-runtime-summary.json)）。只读image工具7项非游戏fixture及独立review通过；host一次采样集成已复审并完成真实300秒轮次：[最新简报](reports/image-ui-runtime-summary.json)。当前游戏身份核验成功，但首个PEB 8B读即Win32=5、read=0/sections空，没有dump，未绕保护；236样本UDP0、控制器约307秒后持句柄清理通过，游戏/entry/controller/sampler/TCP/UDP独立无残留、原save未变。PVE“自建房间/单机训练”定点点击无可见变化，输入投递未证实。下一步先由root/相关agent区分受支持的输入投递和正常进图路径，不重复访问拒绝采样、不盲猜argv或另起GUI/UAC；静态复核未证明UIPI根因。仅用受支持的computer-use API控制UI，不自行混用PowerShell UI Automation替代。仍无native世界或双端PVE成功。
 2. 修正 host/core 的环境变量、helper 位置和 stop-file 生命周期契约；审阅项必须在 native 托管验收前闭环。
 3. 引擎真正加载地图并监听后，再连接真实房间/角色链路；随后安排两个不同身份的客户端进入同一 PVE 实例。
 4. 分别验收玩家、敌人、伤害、死亡/复活、波次/任务进度与结算，再扩展模式。
@@ -61,7 +61,7 @@ F8结果有输入投递限制：后续定点UI点击同样未改变大厅画面�
 
 完整状态见 [任务看板](docs/taskboard.md)，实测边界见 [证据矩阵](docs/validation.md)。
 
-Git首快照已推送：`ca22cc6dc921b146aea1839dbaf3781475f3a59d`，main→origin/main。用户已将文档/全局记忆/Git跟踪与后续提交推送交由 `project_docs` 全权负责，sync回PVE核心。project_docs独占index/commit/push，开发agent只在声明稳定窗口后纳入快照，禁止并行写index。全局个人文件与备份仅保存在本机用户 `.codex`，绝不暂存到本仓库。
+Git首快照`ca22cc6`与Listen/F8/image组件续快照`31fc13d46f9918b905119aad89d601da5e0ec87a`已推送main并经SSH远端复核；续快照22文件/155829B，无dump/截图/沙箱/全局个人文件。后续实际运行节点继续阶段提交，以git log和远端复核为准。当前`project_docs_v2`独占index/commit/push，开发agent声明稳定清单后才纳入，禁止并行写index。全局个人文件及备份仅在本机`.codex`，绝不暂存本仓库。
 
 ## 运行与记录规则
 

@@ -4,6 +4,7 @@ param(
     [ValidateSet('Ordinary','NativeWorld','ListenWorld')][string]$Mode='Ordinary',
     [ValidateRange(15,300)][int]$Seconds=180,
     [uint32]$Uin=0,
+    [string]$ImageSamplePython,
     [switch]$DryRun,
     [switch]$ValidateOnly
 )
@@ -34,6 +35,11 @@ $plan=[ordered]@{
     native_multiplayer_verified=$false
     lifecycle_controls=@('A candidate process is assigned ownership only after mapping, parent, name and held-handle creation-time checks.','Game, entry, descendants and host cleanup are independent error-handled steps.','Unknown ownership is reported as unresolved; invisible image paths are not counted as zero.','No preexisting game/entry/managed host is reused or terminated.')
 }
+if($ImageSamplePython) {
+    if($Mode -ne 'Ordinary') { throw 'Image sampling is supported only on the ordinary isolated baseline.' }
+    if(-not (Test-Path -LiteralPath $ImageSamplePython -PathType Leaf)) { throw 'Explicit verified Python executable is missing.' }
+    $plan.image_sample=@{python=$ImageSamplePython;tool=(Join-Path $root 'core\sample_owned_image.py');trigger='first observed ZONE activity with an attested held game handle';timeout_seconds=30;access='QUERY_INFORMATION | VM_READ';output_private=$true;once=$true}
+}
 if($DryRun) { $plan | ConvertTo-Json -Depth 6; exit 0 }
 foreach($path in @($entry,$game,(Join-Path $client 'TGame\Config'),(Join-Path $client 'TGame\Logs'))) {
     $item=Get-Item -LiteralPath $path
@@ -62,7 +68,7 @@ if(-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrat
 }
 New-Item -ItemType Directory -Path $run,(Join-Path $instance 'Temp') -Force | Out-Null
 $stdout=Join-Path $run 'entry-stdout.log';$stderr=Join-Path $run 'entry-stderr.log'
-$hostStarted=$false;$entryProcess=$null;$ownedGame=$null;$ownedGameHandle=$null;$ownedHostPid=0;$fatal=$null;$cleanupErrors=@()
+$hostStarted=$false;$entryProcess=$null;$ownedGame=$null;$ownedGameHandle=$null;$ownedHostPid=0;$fatal=$null;$cleanupErrors=@();$sampleProcess=$null;$sampleAttempted=$false
 $sourceSave=Join-Path ((Get-Content -LiteralPath (Join-Path $instance 'instance.json') -Raw | ConvertFrom-Json).source_root) 'Data\save.sqlite3'
 $sourceSaveBefore=(Get-FileHash -LiteralPath $sourceSave -Algorithm SHA256).Hash
 $controllerStarted=[DateTime]::UtcNow
@@ -90,6 +96,21 @@ try {
             $ownership=Get-CoopOwnedGame $entryProcess $game $stdout
             if($ownership){$ownedGameHandle=$ownership.Process;$ownedGame=$ownership.Snapshot;$report.owned_game_identity=$ownership.Identity}
         }
+        if($ImageSamplePython -and $ownedGameHandle -and -not $sampleAttempted -and (Read-CoopLiveText (Join-Path $instance 'Logs\host-stderr.log')) -match '\[zone\].*uin=') {
+            $sampleAttempted=$true
+            $sampleArgs=@('-X','utf8','-B',(Join-Path $root 'core\sample_owned_image.py'),'--pid',[string]$ownedGameHandle.Id,'--parent-pid',[string]$entryProcess.Id,'--created-utc',$ownedGameHandle.StartTime.ToUniversalTime().ToString('o'),'--expected-exe',$game,'--entry-log',$stdout,'--output-root',(Join-Path $run 'image-sample'),'--sandbox-root',$instance)
+            foreach($arg in $sampleArgs) { if($arg.Contains('"')) { throw 'Unsupported quoted sampling argument.' } }
+            $sampleQuoted=($sampleArgs | ForEach-Object {'"'+$_.TrimEnd('\')+'"'}) -join ' '
+            $report.image_sample=@{started_utc=[DateTime]::UtcNow.ToString('o');timeout_seconds=30;private_directory=(Join-Path $run 'image-sample');trigger='observed ZONE uin activity';process_writes=$false;heap_read=$false}
+            $sampleProcess=Start-Process -FilePath $ImageSamplePython -ArgumentList $sampleQuoted -WorkingDirectory $root -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $run 'sample-stdout.log') -RedirectStandardError (Join-Path $run 'sample-stderr.log')
+            $sampleProcess.Handle | Out-Null
+            $report.image_sample.sampler_identity=@{pid=$sampleProcess.Id;parent_pid=$PID;created_utc=$sampleProcess.StartTime.ToUniversalTime().ToString('o');executable=$ImageSamplePython;handle_held=$true}
+            $report.image_sample.timed_out=(-not $sampleProcess.WaitForExit(30000))
+            if(-not $sampleProcess.HasExited) {$sampleProcess.Kill();$sampleProcess.WaitForExit(5000) | Out-Null}
+            $report.image_sample.exited=$sampleProcess.HasExited
+            $report.image_sample.exit_code=if($sampleProcess.HasExited){$sampleProcess.ExitCode}else{$null}
+            $report.image_sample.completed_utc=[DateTime]::UtcNow.ToString('o')
+        }
         $udp=@(Get-NetUDPEndpoint -LocalPort 55108 -ErrorAction SilentlyContinue | Select-Object LocalAddress,LocalPort,OwningProcess)
         $report.samples+=@{at_utc=[DateTime]::UtcNow.ToString('o');entry_alive=(-not $entryProcess.HasExited);game_pid=if($ownedGame){$ownedGame.ProcessId}else{$null};udp=$udp}
         $progress=@{at_utc=[DateTime]::UtcNow.ToString('o');mode=$Mode;entry_pid=$entryProcess.Id;owned_game=$report.owned_game_identity;latest_sample=$report.samples[-1];native_multiplayer_verified=$false}
@@ -102,6 +123,7 @@ try {
     $report.native_log_present=(Test-Path -LiteralPath $nativeLog)
     $report.note='Evidence collection only. Review engine/ROLE logs for actual authentication and map load; process survival is insufficient. NativeWorld is a direct probe, not a joined multiplayer room.'
 } catch { $fatal=$_; $report.error=$_.Exception.Message } finally {
+    try {if($sampleProcess -and -not $sampleProcess.HasExited){$sampleProcess.Kill();$sampleProcess.WaitForExit(5000) | Out-Null;if(-not $sampleProcess.HasExited){throw 'Owned sampler did not confirm exit.'}}}catch{$cleanupErrors+=$_.Exception.Message}
     if($entryProcess -and -not $ownedGameHandle) {
         try{$ownership=Get-CoopOwnedGame $entryProcess $game $stdout;if($ownership){$ownedGameHandle=$ownership.Process;$ownedGame=$ownership.Snapshot;$report.owned_game_identity=$ownership.Identity}}catch{$cleanupErrors+=$_.Exception.Message}
     }
