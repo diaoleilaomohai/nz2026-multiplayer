@@ -1,0 +1,174 @@
+{
+  "argument_template": [
+    {
+      "i": 0,
+      "ptr": "0x14068c03d",
+      "len": 2,
+      "str": "-X"
+    },
+    {
+      "i": 1,
+      "ptr": "0x14068c736",
+      "len": 4,
+      "str": "utf8"
+    },
+    {
+      "i": 2,
+      "ptr": "0x0",
+      "len": 0,
+      "str": null
+    },
+    {
+      "i": 3,
+      "ptr": "0x140691955",
+      "len": 13,
+      "str": "--server-mode"
+    },
+    {
+      "i": 4,
+      "ptr": "0x14068e89a",
+      "len": 9,
+      "str": "--seconds"
+    },
+    {
+      "i": 5,
+      "ptr": "0x14068cb3d",
+      "len": 5,
+      "str": "86400"
+    },
+    {
+      "i": 6,
+      "ptr": "0x14068e8a3",
+      "len": 9,
+      "str": "--command"
+    },
+    {
+      "i": 7,
+      "ptr": "0x0",
+      "len": 0,
+      "str": null
+    },
+    {
+      "i": 8,
+      "ptr": "0x140691962",
+      "len": 13,
+      "str": "--startup-url"
+    },
+    {
+      "i": 9,
+      "ptr": "0x0",
+      "len": 0,
+      "str": null
+    },
+    {
+      "i": 10,
+      "ptr": "0x140690076",
+      "len": 11,
+      "str": "--role-port"
+    },
+    {
+      "i": 11,
+      "ptr": "0x0",
+      "len": 0,
+      "str": null
+    },
+    {
+      "i": 12,
+      "ptr": "0x14068e8ac",
+      "len": 9,
+      "str": "--ds-port"
+    },
+    {
+      "i": 13,
+      "ptr": "0x0",
+      "len": 0,
+      "str": null
+    },
+    {
+      "i": 14,
+      "ptr": "0x140690b55",
+      "len": 12,
+      "str": "--native-log"
+    },
+    {
+      "i": 15,
+      "ptr": "0x0",
+      "len": 0,
+      "str": null
+    },
+    {
+      "i": 16,
+      "ptr": "0x140690b61",
+      "len": 12,
+      "str": "--ready-file"
+    },
+    {
+      "i": 17,
+      "ptr": "0x0",
+      "len": 0,
+      "str": null
+    },
+    {
+      "i": 18,
+      "ptr": "0x140690081",
+      "len": 11,
+      "str": "--stop-file"
+    },
+    {
+      "i": 19,
+      "ptr": "0x0",
+      "len": 0,
+      "str": null
+    },
+    {
+      "i": 20,
+      "ptr": "0x140690b6d",
+      "len": 12,
+      "str": "--parent-pid"
+    },
+    {
+      "i": 21,
+      "ptr": "0x0",
+      "len": 0,
+      "str": null
+    }
+  ],
+  "config_template": [
+    {
+      "i": 0,
+      "ptr": "0x0",
+      "len": 0,
+      "str": null
+    },
+    {
+      "i": 1,
+      "ptr": "0x0",
+      "len": 0,
+      "str": null
+    },
+    {
+      "i": 2,
+      "ptr": "0x14068de8c",
+      "len": 8,
+      "str": "../nz-re"
+    },
+    {
+      "i": 3,
+      "ptr": "0x140693adc",
+      "len": 16,
+      "str": "../nz-re/runtime"
+    },
+    {
+      "i": 4,
+      "ptr": "0x0",
+      "len": 0,
+      "str": null
+    },
+    {
+      "i": 5,
+      "ptr": "0x0",
+      "len": 0,
+      "str": null
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "map": "AD34-Capital_340_Main",
+  "mode": 260,
+  "submode": 4097,
+  "map_id": 457,
+  "probe_mode": "server",
+  "argv": [
+    "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\client-entry.exe",
+    "-game-root",
+    "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client",
+    "-server",
+    "127.0.0.1",
+    "-port",
+    "55105",
+    "-uin",
+    "424242",
+    "-wait=true",
+    "--",
+    "server",
+    "AD34-Capital_340_Main?Port=55108?ModeId=260?MapId=457?SubModeId=4097?Flags=0",
+    "-unattended",
+    "-nosound",
+    "-abslog=D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\ad34-entry-server-dependencies.log"
+  ],
+  "compatibility_layer": "RunAsInvoker (child environment only)",
+  "native_multiplayer_verified": false,
+  "samples": [
+    {
+      "seconds": 0.01,
+      "udp_owners": []
+    },
+    {
+      "seconds": 1.02,
+      "udp_owners": []
+    },
+    {
+      "seconds": 2.02,
+      "udp_owners": []
+    },
+    {
+      "seconds": 3.02,
+      "udp_owners": []
+    },
+    {
+      "seconds": 4.02,
+      "udp_owners": []
+    }
+  ],
+  "launcher_pid": 41524,
+  "launcher_exit_code": 0,
+  "elapsed_seconds": 4.02,
+  "log_evidence": {
+    "map_loaded": [],
+    "network": [],
+    "failures": []
+  },
+  "launcher_stdout": "identity: uin=424242 name=\"uin424242\" nickname=\"\"\ngame    : D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe\ngame args: [\"server\" \"AD34-Capital_340_Main?Port=55108?ModeId=260?MapId=457?SubModeId=4097?Flags=0\" \"-unattended\" \"-nosound\" \"-abslog=D:\\\\work\\\\nz2026-multiplayer\\\\sandbox\\\\host-pve-01\\\\Logs\\\\ad34-entry-server-dependencies.log\"]\ngame pid=41584 mapping=TCLS_SHAREDMEMEMORY41584 blob=4077B\nblob written into shared memory\nprocess resumed\ngame exited cleanly\n"
+}

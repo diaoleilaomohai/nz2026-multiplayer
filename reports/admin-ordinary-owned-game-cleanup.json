@@ -1,0 +1,14 @@
+{
+  "target_pid": 36588,
+  "parent_pid": 41880,
+  "creation_time": "2026-12-03T18:38:49.4703030+08:00",
+  "process_name": "TGame",
+  "mapping_log": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-ordinary-20261203-183847-538\\entry-stdout.log",
+  "expected_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+  "executable_visibility": null,
+  "identity_verified": true,
+  "dryrun": false,
+  "operation": "Terminate only the verified task-owned game process; no host/user/VM targets.",
+  "exited": true,
+  "success": true
+}

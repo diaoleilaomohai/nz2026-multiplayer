@@ -1,0 +1,5 @@
+# Only the optional read-only reverse-engineering tools need these packages.
+# probe_engine_command.py and its support tests use the Python standard library.
+capstone==5.0.9
+pefile==2024.8.26
+pycryptodome==4.7.0

@@ -1,0 +1,13 @@
+{
+  "RequestedAt": "2026-12-03T18:56:43.4135409+08:00",
+  "ControllerPid": 39432,
+  "Mode": "NativeWorld",
+  "DurationSeconds": 180,
+  "Map": "AD34-Capital_340_Main",
+  "ModeId": 260,
+  "MapId": 457,
+  "SubModeId": 4097,
+  "DS_UDP": 55108,
+  "Mechanism": "Normal Windows RunAs",
+  "MonitoringFixValidated": true
+}

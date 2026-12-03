@@ -1,0 +1,27 @@
+{
+  "source_report": "reports/admin-nativeworld-20261203-185643-803.json",
+  "controller_elapsed_seconds": 186.207,
+  "monitoring_error": null,
+  "sample_count": 151,
+  "udp_positive_sample_count": 0,
+  "owned_game_identity": {
+    "process_handle_held": true,
+    "parent_pid": 3384,
+    "created": "2026-12-03T18:56:45.27499+08:00",
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "image_path_visible": true,
+    "mapping_verified": true,
+    "pid": 11912
+  },
+  "game_exit_verified": true,
+  "ownership_unresolved": false,
+  "cleanup_errors": [],
+  "source_save_unchanged": true,
+  "remaining_game_processes": 0,
+  "remaining_entry_processes": 0,
+  "remaining_tcp_listeners": 0,
+  "remaining_native_udp": 0,
+  "native_log_present": false,
+  "world_readiness": "Not observed: no AD34 map completion/native listen evidence and no target UDP ownership during the bounded run.",
+  "native_multiplayer_verified": false
+}

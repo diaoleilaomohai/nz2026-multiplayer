@@ -1,0 +1,156 @@
+#requires -Version 7.0
+[CmdletBinding()]
+param(
+    [ValidateSet('Ordinary','NativeWorld')][string]$Mode='Ordinary',
+    [ValidateRange(15,300)][int]$Seconds=180,
+    [uint32]$Uin=0,
+    [switch]$DryRun,
+    [switch]$ValidateOnly
+)
+$ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'entry-ownership.ps1')
+$root=Split-Path $PSScriptRoot -Parent
+$instance=Join-Path $root 'sandbox\host-pve-01'
+$client=Join-Path $instance 'Client'
+$entry=Join-Path $instance 'client-entry.exe'
+$game=Join-Path $client 'Binaries\Win64\TGame.exe'
+$stamp=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
+$run=Join-Path $instance "Logs\admin-$($Mode.ToLower())-$stamp"
+$nativeLog=Join-Path $run 'native.log'
+$gameArgs=if($Mode -eq 'Ordinary') { @('-windowed','-ResX=1280','-ResY=720',"-abslog=$nativeLog") } else {
+    @('server','AD34-Capital_340_Main?Port=55108?ModeId=260?MapId=457?SubModeId=4097?Flags=0','-unattended','-nosound',"-abslog=$nativeLog")
+}
+$identityArgs=if($Uin){@('-uin',"$Uin")}else{@('-account','COOP26_baseline')}
+$entryArgs=@('-game-root',$client)+$identityArgs+@('-server','127.0.0.1','-port','55105','-panel','http://127.0.0.1:55180','-wait=true','--')+$gameArgs
+$plan=[ordered]@{
+    project='COOP26'; mode=$Mode; instance=$instance; entry=$entry; entry_args=$entryArgs; engine=$game
+    engine_working_directory=(Split-Path $game -Parent); seconds=$Seconds; log_directory=$run
+    host_command=@('host.ps1','-Action','Start','-GameRoot',$client)
+    host_mode='infrastructure-only-smoke; native world is a separate direct engine probe'
+    ports=@{role_tcp=55105;zone_tcp=55106;panel_tcp=55180;native_probe_udp=55108}
+    effects=@('Uses only copied runtime, dedicated Data and task-owned processes.','Read-only use of CookedPC/Movies/Splash resource junctions.','No original Data, system settings, firewall or existing VM changes.','Stops its own engine, entry and host when the bounded probe finishes.')
+    native_multiplayer_verified=$false
+    lifecycle_controls=@('A candidate process is assigned ownership only after mapping, parent, name and held-handle creation-time checks.','Game, entry, descendants and host cleanup are independent error-handled steps.','Unknown ownership is reported as unresolved; invisible image paths are not counted as zero.','No preexisting game/entry/managed host is reused or terminated.')
+}
+if($DryRun) { $plan | ConvertTo-Json -Depth 6; exit 0 }
+foreach($path in @($entry,$game,(Join-Path $client 'TGame\Config'),(Join-Path $client 'TGame\Logs'))) {
+    $item=Get-Item -LiteralPath $path
+    if($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Writable/runtime path must be physical: $path" }
+}
+# Reject a junction in any executable ancestor. Resource-only junctions are intentionally separate.
+$cursor=Get-Item -LiteralPath (Split-Path $game -Parent)
+while($cursor -and $cursor.FullName.StartsWith($instance,[StringComparison]::OrdinalIgnoreCase)) {
+    if($cursor.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Executable ancestor is a junction: $($cursor.FullName)" }
+    $cursor=$cursor.Parent
+}
+$before=@(Get-Process -Name 'TGame','client-entry' -ErrorAction SilentlyContinue)
+if($before.Count) { throw 'An existing game/entry is running. Baseline refuses to risk overlapping a user session; no process was changed.' }
+$statePath=Join-Path $instance 'host-state.json'
+if(Test-Path -LiteralPath $statePath) {
+    $previous=Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+    $previousProcess=Get-Process -Id $previous.pid -ErrorAction SilentlyContinue
+    if($previousProcess -and $previousProcess.Path -eq $previous.executable -and $previousProcess.StartTime.ToUniversalTime().Ticks -eq ([datetime]$previous.started_utc).ToUniversalTime().Ticks) {
+        throw 'A managed host already exists. This baseline run will not reuse or stop it.'
+    }
+}
+if($ValidateOnly) { $plan.validation_passed=$true; $plan | ConvertTo-Json -Depth 6; exit 0 }
+$principal=[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
+if(-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    throw 'Administrator context required by the original installation instructions and TGame manifest. No UAC prompt was opened. Run this reviewed script in an administrator PowerShell 7 session.'
+}
+New-Item -ItemType Directory -Path $run,(Join-Path $instance 'Temp') -Force | Out-Null
+$stdout=Join-Path $run 'entry-stdout.log';$stderr=Join-Path $run 'entry-stderr.log'
+$hostStarted=$false;$entryProcess=$null;$ownedGame=$null;$ownedGameHandle=$null;$ownedHostPid=0;$fatal=$null;$cleanupErrors=@()
+$sourceSave=Join-Path ((Get-Content -LiteralPath (Join-Path $instance 'instance.json') -Raw | ConvertFrom-Json).source_root) 'Data\save.sqlite3'
+$sourceSaveBefore=(Get-FileHash -LiteralPath $sourceSave -Algorithm SHA256).Hash
+$controllerStarted=[DateTime]::UtcNow
+$report=[ordered]@{plan=$plan; elevated_admin=$true; samples=@();monitoring_warnings=@(); ordinary_baseline_verified=$false; native_multiplayer_verified=$false; lifecycle_validation=@{preflight_rejected_preexisting_sessions=$true;candidate_committed_only_after_held_identity_check=$true;cleanup_stages_independent=$true;actual_owned_exit_verified=$null}}
+try {
+    & (Join-Path $PSScriptRoot 'host.ps1') -Action Start -GameRoot $client | Out-Host
+    $hostStarted=$true
+    $ownedHostPid=[int]((Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json).pid)
+    $hostDeadline=[DateTime]::UtcNow.AddSeconds(15)
+    do {
+        $listeners=@(Get-NetTCPConnection -State Listen -LocalPort 55105,55106,55180 -ErrorAction SilentlyContinue | Where-Object OwningProcess -EQ $ownedHostPid)
+        if($listeners.Count -eq 3) { break }
+        if(-not (Get-Process -Id $ownedHostPid -ErrorAction SilentlyContinue)) { throw 'Isolated infrastructure process exited before becoming ready.' }
+        Start-Sleep -Milliseconds 200
+    } while([DateTime]::UtcNow -lt $hostDeadline)
+    if($listeners.Count -ne 3) { throw 'Isolated infrastructure did not acquire all three required loopback TCP ports.' }
+    $environment=@{NZ_GAME_ROOT=$instance;NZ_NATIVE_SANDBOX_ROOT=$instance;TEMP=(Join-Path $instance 'Temp');TMP=(Join-Path $instance 'Temp');__COMPAT_LAYER=$null}
+    foreach($arg in $entryArgs) { if($arg.Contains('"')) { throw 'Unsupported quoted argument.' } }
+    $quoted=($entryArgs | ForEach-Object {'"'+$_.TrimEnd('\')+'"'}) -join ' '
+    $entryProcess=Start-Process -FilePath $entry -ArgumentList $quoted -WorkingDirectory $instance -WindowStyle Hidden -PassThru -Environment $environment -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+    $report.entry_pid=$entryProcess.Id
+    $deadline=[DateTime]::UtcNow.AddSeconds($Seconds)
+    do {
+        if(-not $ownedGameHandle) {
+            $ownership=Get-CoopOwnedGame $entryProcess $game $stdout
+            if($ownership){$ownedGameHandle=$ownership.Process;$ownedGame=$ownership.Snapshot;$report.owned_game_identity=$ownership.Identity}
+        }
+        $udp=@(Get-NetUDPEndpoint -LocalPort 55108 -ErrorAction SilentlyContinue | Select-Object LocalAddress,LocalPort,OwningProcess)
+        $report.samples+=@{at_utc=[DateTime]::UtcNow.ToString('o');entry_alive=(-not $entryProcess.HasExited);game_pid=if($ownedGame){$ownedGame.ProcessId}else{$null};udp=$udp}
+        $progress=@{at_utc=[DateTime]::UtcNow.ToString('o');mode=$Mode;entry_pid=$entryProcess.Id;owned_game=$report.owned_game_identity;latest_sample=$report.samples[-1];native_multiplayer_verified=$false}
+        try{[IO.File]::WriteAllText((Join-Path $run 'progress.json'),($progress | ConvertTo-Json -Depth 6))}catch [IO.IOException]{$report.monitoring_warnings+=$_.Exception.Message}
+        if($entryProcess.HasExited) { break }
+        Start-Sleep -Milliseconds 1000
+    } while([DateTime]::UtcNow -lt $deadline)
+    $report.entry_exited=$entryProcess.HasExited
+    $report.entry_exit_code=if($entryProcess.HasExited){$entryProcess.ExitCode}else{$null}
+    $report.native_log_present=(Test-Path -LiteralPath $nativeLog)
+    $report.note='Evidence collection only. Review engine/ROLE logs for actual authentication and map load; process survival is insufficient. NativeWorld is a direct probe, not a joined multiplayer room.'
+} catch { $fatal=$_; $report.error=$_.Exception.Message } finally {
+    if($entryProcess -and -not $ownedGameHandle) {
+        try{$ownership=Get-CoopOwnedGame $entryProcess $game $stdout;if($ownership){$ownedGameHandle=$ownership.Process;$ownedGame=$ownership.Snapshot;$report.owned_game_identity=$ownership.Identity}}catch{$cleanupErrors+=$_.Exception.Message}
+    }
+    # Restrict cleanup by both parent identity and the exact isolated executable path.
+    try { if($entryProcess) {
+        $snapshot=@(Get-CimInstance Win32_Process)
+        $parents=@($entryProcess.Id);$owned=@()
+        do {
+            $next=@($snapshot | Where-Object { $parents -contains [int]$_.ParentProcessId -and (($_.ExecutablePath -and $_.ExecutablePath.StartsWith($instance+'\',[StringComparison]::OrdinalIgnoreCase)) -or ($ownedGameHandle -and $_.ProcessId -eq $ownedGameHandle.Id)) })
+            $owned+=$next;$parents=@($next | ForEach-Object { [int]$_.ProcessId })
+        } while($parents.Count)
+        [array]::Reverse($owned)
+        foreach($child in $owned) {
+            if($ownedGameHandle -and $child.ProcessId -eq $ownedGameHandle.Id) { continue }
+            $live=Get-Process -Id $child.ProcessId -ErrorAction SilentlyContinue
+            if($live -and $live.Path -eq $child.ExecutablePath -and [Math]::Abs($live.StartTime.ToUniversalTime().Ticks-$child.CreationDate.ToUniversalTime().Ticks) -lt 10000) {
+                Stop-Process -Id $live.Id -ErrorAction SilentlyContinue
+                $live.WaitForExit(5000) | Out-Null
+            }
+        }
+    } } catch { $cleanupErrors+=$_.Exception.Message }
+    try {
+        if($ownedGameHandle -and -not $ownedGameHandle.HasExited) {
+            $ownedGameHandle.Kill();$ownedGameHandle.WaitForExit(10000) | Out-Null
+            if(-not $ownedGameHandle.HasExited){throw 'Owned game did not confirm exit.'}
+        }
+    } catch { $cleanupErrors+=$_.Exception.Message }
+    try {
+        if($entryProcess -and -not $entryProcess.HasExited) {
+            $entryProcess.Kill();$entryProcess.WaitForExit(5000) | Out-Null
+            if(-not $entryProcess.HasExited){throw 'Owned entry did not confirm exit.'}
+        }
+    } catch { $cleanupErrors+=$_.Exception.Message }
+    try { if($hostStarted) { & (Join-Path $PSScriptRoot 'host.ps1') -Action Stop -ExpectedPid $ownedHostPid | Out-Host } } catch { $cleanupErrors+=$_.Exception.Message }
+    foreach($name in @('host-stdout.log','host-stderr.log')) {
+        $path=Join-Path $instance ('Logs\'+$name)
+        try { if(Test-Path -LiteralPath $path) { Copy-Item -LiteralPath $path -Destination (Join-Path $run $name) } } catch { $cleanupErrors+=$_.Exception.Message }
+    }
+    $report.source_save_unchanged=((Get-FileHash -LiteralPath $sourceSave -Algorithm SHA256).Hash -eq $sourceSaveBefore)
+    $report.owned_game_exited=if($ownedGameHandle){$ownedGameHandle.HasExited}else{$null}
+    $report.lifecycle_validation.actual_owned_exit_verified=$report.owned_game_exited
+    $report.ownership_unresolved=(-not [bool]$ownedGameHandle)
+    $report.residual_instance_game_processes=if($ownedGameHandle){[int](-not $ownedGameHandle.HasExited)}else{$null}
+    if($ownedGameHandle){$ownedGameHandle.Dispose()}
+    $report.tcp_listeners_after_stop=@(Get-NetTCPConnection -LocalPort 55105,55106,55180 -State Listen -ErrorAction SilentlyContinue).Count
+    $report.cleanup_errors=$cleanupErrors
+    $report.controller_elapsed_seconds=[Math]::Round(([DateTime]::UtcNow-$controllerStarted).TotalSeconds,3)
+    $text=$report | ConvertTo-Json -Depth 10
+    [IO.File]::WriteAllText((Join-Path $run 'report.json'),$text)
+    [IO.File]::WriteAllText((Join-Path $root "reports\admin-$($Mode.ToLower())-$stamp.json"),$text)
+    Write-Output "Evidence saved: $run\report.json"
+}
+if($fatal) { throw $fatal }
+if($cleanupErrors.Count) { throw ('Cleanup errors: '+($cleanupErrors -join '; ')) }

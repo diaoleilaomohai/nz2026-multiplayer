@@ -1,0 +1,49 @@
+{
+  "project": "COOP26",
+  "mode": "Ordinary",
+  "instance": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01",
+  "entry": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\client-entry.exe",
+  "entry_args": [
+    "-game-root",
+    "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client",
+    "-account",
+    "COOP26_baseline",
+    "-server",
+    "127.0.0.1",
+    "-port",
+    "55105",
+    "-panel",
+    "http://127.0.0.1:55180",
+    "-wait=true",
+    "--",
+    "-windowed",
+    "-ResX=1280",
+    "-ResY=720",
+    "-abslog=D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-ordinary-20261203-183510-466\\native.log"
+  ],
+  "engine": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+  "engine_working_directory": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64",
+  "seconds": 180,
+  "log_directory": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-ordinary-20261203-183510-466",
+  "host_command": [
+    "host.ps1",
+    "-Action",
+    "Start",
+    "-GameRoot",
+    "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client"
+  ],
+  "host_mode": "infrastructure-only-smoke; native world is a separate direct engine probe",
+  "ports": {
+    "zone_tcp": 55106,
+    "role_tcp": 55105,
+    "native_probe_udp": 55108,
+    "panel_tcp": 55180
+  },
+  "effects": [
+    "Uses only copied runtime, dedicated Data and task-owned processes.",
+    "Read-only use of CookedPC/Movies/Splash resource junctions.",
+    "No original Data, system settings, firewall or existing VM changes.",
+    "Stops its own engine, entry and host when the bounded probe finishes."
+  ],
+  "native_multiplayer_verified": false
+}

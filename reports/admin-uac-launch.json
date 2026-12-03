@@ -1,0 +1,11 @@
+{
+  "RequestedAt": "2026-12-03T18:37:22.8461054+08:00",
+  "Mode": "Ordinary",
+  "RequestedExecutable": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+  "Mechanism": "Start-Process -Verb RunAs -WindowStyle Hidden",
+  "Started": false,
+  "Pid": null,
+  "Error": "ShellExecute failed immediately: system cannot find the file specified.",
+  "Retried": false,
+  "NativeMultiplayerVerified": false
+}

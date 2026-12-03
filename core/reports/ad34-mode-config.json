@@ -1,0 +1,27 @@
+{
+  "source": "E:\\夸克\\NZ2026\\本体\\NZ26\\Client\\TGame\\Config\\DefaultEngine.ini",
+  "source_sha256": "92f31eabbbc0da067746968c43dc9728aa2dcd25f8ef021a1bb160fa99fa1f96",
+  "decoder_source": "E:\\夸克\\NZ2026\\本体\\NZ26\\rate_tool\\rate_switch.py",
+  "decoder_sha256": "0c3a0701c99e57bf753fdc6f830b4142b1ea74ff486bfc9087bdd5c37436fcfd",
+  "map": "AD34-Capital_340_Main",
+  "map_index": 270,
+  "map_id": 457,
+  "mode_id": 260,
+  "ordinary_submode_id": 4097,
+  "heroic_submode_id": 4099,
+  "evidence": [
+    {
+      "line": 702,
+      "text": "+TGMatchTypeMappings = (MatchTypeIndex = 19,MatchTypeName = \"僵尸猎场\",MatchTypeId = 260,WorldType = 0,ModeType = 1,ContainedType = 0,bVisible = True,SubModes=(1,3,5),Maps=(355,350,351,352,353,354,345,346,347,348,349,335,329,308,326,325,324,323,322,321,320,319,318,299,295,289,286,285,283,273,270,267,264,261,259,258,256,253,252,251,250,247,241,240,236,234,232,228,226,222,217,211,207,197,191,184,174,169,160,132,121,109,100,93),Rules=(),RoundRuleValues =(),TimeRuleValues = (),KillRuleValues = (),DefaultRuleIndexs = (),SuperCondition=(bSpecialMap=false,ScoreMin=2300000,PassTimesMin=5),bQuickGameVisible=True,bDisableSkillAndTalent=False,bDisableFriendlyDamage=True,bDisableThrowWeapon=True,bDefaultProhibitThrowWeapon=False,bDisableThirdView=True,bLoginLimit = False,bDisableFlashAndSmoke = True,bDefaultOpenFlashAndSmoke = False,bDisableDynamicBalance = True,bDisableShotHead = True,bDisableVedioRecord = True,bDisableMoreWatcher = True,bDisableJoinHalf = False,bDisableRebirth = False,RespawnTimes=(),MoneyTypeArray=(),PlayerCounts=(3),DefaultPlayerCountIndex = 0)"
+    },
+    {
+      "line": 1018,
+      "text": "+TGMapMappings = (MapIndex = 270,MapName = \"庆典狂澜\", MapId = 457,bNewMap = false,bQuickGameVisible = true,SubModes = (1,3))"
+    },
+    {
+      "line": 1128,
+      "text": "TGPVESubModeTypeMappings=(SubModeTypeNames=(\"简单\",\"普通\",\"困难\",\"英雄\",\"高级英雄\",\"炼狱\",\"艳后的宝藏\",\"法老的宝藏\",\"深渊难度1\", \"深渊难度2\", \"深渊难度3\", \"深渊难度4\", \"深渊难度5\", \"深渊难度6\", \"深渊难度7\", \"深渊难度8\", \"深渊难度9\", \"深渊难度10\", \"无尽深渊1\",\"无尽深渊2\",\"无尽深渊3\",\"无尽深渊4\",\"无尽深渊5\",\"无尽深渊6\",\"无尽深渊7\",\"无尽深渊8\",\"无尽深渊9\",\"无尽深渊10\",\"无尽深渊11\",\"无尽深渊12\",\"无尽深渊13\",\"无尽深渊14\",\"无尽深渊15\",\"无尽深渊16\",\"无尽深渊17\",\"无尽深渊18\",\"无尽深渊19\",\"无尽深渊20\",\"秘境\",\"纷争\",\"时光猎场\",\"永恒的宝藏\"),SubModeTypeValues=(4101,4097,4098,4099,4100,4102,12288,12289, 16385, 16386, 16387, 16388, 16389, 16390, 16391, 16392, 16393, 16394, 16395, 16396, 16397, 16398, 16399, 16400, 16401, 16402, 16403, 16404, 16405,16406, 16407, 16408, 16409, 16410, 16411, 16412, 16413, 16414,4106,4107,12291,12292))"
+    }
+  ],
+  "level": "static configuration evidence; not multiplayer validation"
+}

@@ -1,0 +1,15 @@
+{
+  "shell": "7.7.0",
+  "uac_triggered": false,
+  "game_started": false,
+  "registration_exit_code": 0,
+  "registration_output": "blob uin=100003 bytes=4077 -> D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Data\\COOP26-baseline.handoff.bin\r\n",
+  "handoff_bytes": 4077,
+  "dedicated_identity_ready": true,
+  "preexisting_host_refused": true,
+  "foreign_pid_refused": true,
+  "original_host_still_alive": true,
+  "non_admin_refused": true,
+  "remaining_host": false,
+  "passed": true
+}

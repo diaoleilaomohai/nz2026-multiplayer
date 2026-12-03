@@ -1,0 +1,16 @@
+{
+  "shell": "7.7.0",
+  "game_started": false,
+  "passed": true,
+  "checks": {
+    "missing_returns_empty": true,
+    "empty_returns_empty": true,
+    "empty_handoff_absent": true,
+    "null_handoff_absent": true,
+    "locked_returns_empty": true,
+    "partial_handoff_absent": true,
+    "complete_handoff_exact": true,
+    "mismatched_mapping_refused": true,
+    "wrong_path_refused": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "constants": {
+    "ERoomAllocMap_AD34_Capital_340_Main": 457,
+    "ERoomAllocMap_AD34_Capital_340_Main_A": 546,
+    "EEXGFortuneType_AD34BossFirst": 584,
+    "EEXGFortuneType_AD34Normal": 585,
+    "EEXGFortuneType_AD34Weapon": 586
+  },
+  "types": {}
+}

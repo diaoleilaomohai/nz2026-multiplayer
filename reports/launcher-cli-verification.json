@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "name": "valid Unicode identity and game-root normalization",
+      "passed": true,
+      "exit_code": 0,
+      "stdout": "\"D:\\work\\nz2026-multiplayer\\launcher\\bin\\client-entry.exe\" \"-server\" \"26.23.45.67\" \"-port\" \"55105\" \"-panel\" \"http://26.23.45.67:55180\" \"-account\" \"联调玩家_2\" \"-game-root\" \"E:\\夸克\\NZ2026\\本体\\NZ26\\Client\" \"-nickname\" \"测试名字\"",
+      "stderr": ""
+    },
+    {
+      "name": "reject invalid IPv4",
+      "passed": true,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[失败] 请输入有效的主机 IPv4，例如 Radmin 的 26.x.x.x 地址。"
+    },
+    {
+      "name": "reject host injection",
+      "passed": true,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[失败] 请输入有效的主机 IPv4，例如 Radmin 的 26.x.x.x 地址。"
+    },
+    {
+      "name": "reject zero port",
+      "passed": true,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[失败] 端口必须在 1–65535 之间。"
+    },
+    {
+      "name": "reject duplicated ports",
+      "passed": true,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[失败] 角色、区域和登录端口必须不同。"
+    },
+    {
+      "name": "reject identity argument injection",
+      "passed": true,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[失败] 账号需为 1–64 个 UTF-8 字节，只使用中文、字母、数字、下划线、点或短横线。"
+    },
+    {
+      "name": "reject missing game",
+      "passed": true,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[失败] 所选目录中没有 Binaries\\Win64\\TGame.exe，请重新选择游戏目录。"
+    },
+    {
+      "name": "reject overlong UTF8 nickname",
+      "passed": true,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[失败] 昵称最多 31 个 UTF-8 字节，不能含换行。"
+    },
+    {
+      "name": "reject unknown CLI argument",
+      "passed": true,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[失败] 未知或缺少参数：--not-a-real-option"
+    },
+    {
+      "name": "reject corrupt JSON",
+      "passed": true,
+      "exit_code": 1,
+      "stderr": "[失败] 反序列化对象 属于类型 NZ26LanPlayer.PlayerSettings 时出现错误。需要标记“\"”，但找到“b”。"
+    }
+  ],
+  "game_or_entry_launched": false,
+  "network_used": false,
+  "cli_sha256": "e61e9391d8df9eb69d8797b0b858650eef309fed2eccbbcfe1eab771d5a441c1"
+}

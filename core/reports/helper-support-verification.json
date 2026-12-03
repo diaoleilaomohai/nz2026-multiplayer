@@ -1,0 +1,24 @@
+{
+  "project": "COOP26",
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "level": "Windows support component tests; not game multiplayer",
+  "runner": "core/test_helper_support.py",
+  "python": "3.14.6",
+  "shell": "PowerShell 7.7.0 (verified actual Store executable)",
+  "passed": 5,
+  "failed": 0,
+  "checks": [
+    "Windows CommandLineToArgvW preserves quoted paths",
+    "Actual IPv4 UDP endpoint owning PID lookup and release",
+    "Owned child handle identity, termination and confirmed exit",
+    "Map-start and echoed command are insufficient readiness evidence",
+    "Protected-image fallback requires exact entry path and PID/mapping attestation"
+  ],
+  "native_world_verified": false,
+  "two_client_pve_verified": false,
+  "limitations": [
+    "Protected TGame fallback has not yet been tested against a live native game by this core test suite",
+    "Encrypted native logs require independent decoding or verified actual-client world evidence"
+  ]
+}

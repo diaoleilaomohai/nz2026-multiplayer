@@ -1,0 +1,16 @@
+{
+  "project": "COOP26",
+  "date": "2026-12-03",
+  "level": "offline outer-frame component tests",
+  "runner": "core/test_tpdu.py",
+  "passed": 4,
+  "failed": 0,
+  "source_evidence": [
+    "core/frame-reader-auth.asm.txt: FrameReader.Read, first byte 0x55, big-endian lengths at 4/8, 4 MiB maximum",
+    "core/frame-startmatch.asm.txt: session.sendEnc, prefix 55 0e 00 04 and 12-byte header"
+  ],
+  "authentication_verified": false,
+  "shared_room_verified": false,
+  "native_world_verified": false,
+  "two_client_pve_verified": false
+}

@@ -1,0 +1,42 @@
+{
+  "tested_at": "2026-12-03T18:30:13.3183354+08:00",
+  "shell": "7.7.0",
+  "isolated_data": true,
+  "original_save_copied": false,
+  "native_ds_disabled": true,
+  "native_multiplayer_verified": false,
+  "pid": 30304,
+  "listeners": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 55180,
+      "OwningProcess": 30304
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 55106,
+      "OwningProcess": 30304
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 55105,
+      "OwningProcess": 30304
+    }
+  ],
+  "listener_ownership_ok": true,
+  "process_identity_status": {
+    "running": true,
+    "pid": 30304,
+    "role_tcp": true,
+    "zone_tcp": true,
+    "panel_tcp": true,
+    "register_tcp": false,
+    "requested_mode": "infrastructure-only-smoke",
+    "native_multiplayer_verified": false,
+    "gameplay": "UNVERIFIED: player replication, enemies, damage, death and progression require two-client tests."
+  },
+  "process_remaining": false,
+  "listener_count_after_stop": 0,
+  "source_save_unchanged": true,
+  "passed": true
+}

@@ -1,0 +1,76 @@
+{
+  "plan": {
+    "project": "COOP26",
+    "mode": "NativeWorld",
+    "instance": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01",
+    "entry": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\client-entry.exe",
+    "entry_args": [
+      "-game-root",
+      "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client",
+      "-account",
+      "COOP26_baseline",
+      "-server",
+      "127.0.0.1",
+      "-port",
+      "55105",
+      "-panel",
+      "http://127.0.0.1:55180",
+      "-wait=true",
+      "--",
+      "server",
+      "AD34-Capital_340_Main?Port=55108?ModeId=260?MapId=457?SubModeId=4097?Flags=0",
+      "-unattended",
+      "-nosound",
+      "-abslog=D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-nativeworld-20261203-185125-179\\native.log"
+    ],
+    "engine": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "engine_working_directory": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64",
+    "seconds": 180,
+    "log_directory": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-nativeworld-20261203-185125-179",
+    "host_command": [
+      "host.ps1",
+      "-Action",
+      "Start",
+      "-GameRoot",
+      "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client"
+    ],
+    "host_mode": "infrastructure-only-smoke; native world is a separate direct engine probe",
+    "ports": {
+      "role_tcp": 55105,
+      "panel_tcp": 55180,
+      "native_probe_udp": 55108,
+      "zone_tcp": 55106
+    },
+    "effects": [
+      "Uses only copied runtime, dedicated Data and task-owned processes.",
+      "Read-only use of CookedPC/Movies/Splash resource junctions.",
+      "No original Data, system settings, firewall or existing VM changes.",
+      "Stops its own engine, entry and host when the bounded probe finishes."
+    ],
+    "native_multiplayer_verified": false,
+    "lifecycle_controls": [
+      "A candidate process is assigned ownership only after mapping, parent, name and held-handle creation-time checks.",
+      "Game, entry, descendants and host cleanup are independent error-handled steps.",
+      "Unknown ownership is reported as unresolved; invisible image paths are not counted as zero.",
+      "No preexisting game/entry/managed host is reused or terminated."
+    ]
+  },
+  "elevated_admin": true,
+  "samples": [],
+  "ordinary_baseline_verified": false,
+  "native_multiplayer_verified": false,
+  "lifecycle_validation": {
+    "cleanup_stages_independent": true,
+    "candidate_committed_only_after_held_identity_check": true,
+    "actual_owned_exit_verified": null,
+    "preflight_rejected_preexisting_sessions": true
+  },
+  "entry_pid": 40252,
+  "error": "调用“Match”并传入“2”个参数时发生异常：“Value cannot be null. (Parameter 'input')”",
+  "source_save_unchanged": true,
+  "owned_game_exited": null,
+  "ownership_unresolved": true,
+  "residual_instance_game_processes": null,
+  "tcp_listeners_after_stop": 0,
+  "cleanup_errors": []
+}

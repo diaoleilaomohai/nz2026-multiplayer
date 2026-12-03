@@ -1,0 +1,29 @@
+{
+  "game": "NZ26 逆战单机整合版",
+  "installed_version": 105,
+  "client_version": "1.0.1.154",
+  "engine": "Unreal Engine 3",
+  "architecture": "Win64",
+  "root": "E:\\夸克\\NZ2026\\本体\\NZ26",
+  "components": [
+    "Client",
+    "Server",
+    "Data",
+    "Logs"
+  ],
+  "server_language": "Go",
+  "available_native_ds_symbols": true,
+  "existing_local_smoke_disables_native_ds": true,
+  "existing_helper_missing": true,
+  "source_code_directories_available": false,
+  "package_constraint": "UTGame dual export table; documented equal-length patch requirement",
+  "current_goal": "PVE first; AD34 two-player co-op over LAN/virtual LAN",
+  "pve_candidate": {
+    "submode": 4097,
+    "mode_submode_verified": false,
+    "map_id": 457,
+    "map": "AD34-Capital_340_Main",
+    "mode": 260
+  },
+  "pvp_followup": "BM-City_2_Main asset present; full mode/map room mapping and multiplayer unverified"
+}

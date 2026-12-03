@@ -1,0 +1,389 @@
+{
+  "C2ZN_ReqCreateMatchRoom": [
+    {
+      "name": "Name",
+      "type_id": 21,
+      "memory_bytes": 32,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "MatchSettings",
+      "type_id": 1,
+      "memory_bytes": 90,
+      "array_capacity": 1,
+      "nested_type": "MatchSettings"
+    },
+    {
+      "name": "FighterCapacity",
+      "type_id": 3,
+      "memory_bytes": 1,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "ObserverCapacity",
+      "type_id": 3,
+      "memory_bytes": 1,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Password",
+      "type_id": 21,
+      "memory_bytes": 8,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "GameServerInfo",
+      "type_id": 1,
+      "memory_bytes": 153,
+      "array_capacity": 1,
+      "nested_type": "GameServerInfo"
+    }
+  ],
+  "C2ZN_ReqEnterMatchRoomById": [
+    {
+      "name": "RoomId",
+      "type_id": 12,
+      "memory_bytes": 8,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Password",
+      "type_id": 21,
+      "memory_bytes": 8,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "IsTracing",
+      "type_id": 2,
+      "memory_bytes": 1,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "MatchSettings",
+      "type_id": 1,
+      "memory_bytes": 90,
+      "array_capacity": 1,
+      "nested_type": "MatchSettings"
+    },
+    {
+      "name": "SeatType",
+      "type_id": 7,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    }
+  ],
+  "C2ZN_ReqSetReadyToMatch": [
+    {
+      "name": "Padding",
+      "type_id": 3,
+      "memory_bytes": 1,
+      "array_capacity": 1,
+      "nested_type": null
+    }
+  ],
+  "C2ZN_ReqStartMatch": [
+    {
+      "name": "Padding",
+      "type_id": 3,
+      "memory_bytes": 1,
+      "array_capacity": 1,
+      "nested_type": null
+    }
+  ],
+  "ZN2C_NtfStartMatch": [
+    {
+      "name": "Result",
+      "type_id": 6,
+      "memory_bytes": 2,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "DSInfo",
+      "type_id": 1,
+      "memory_bytes": 153,
+      "array_capacity": 1,
+      "nested_type": "GameServerInfo"
+    },
+    {
+      "name": "Count",
+      "type_id": 6,
+      "memory_bytes": 2,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Members",
+      "type_id": 1,
+      "memory_bytes": 4160,
+      "array_capacity": 32,
+      "nested_type": "PersonMatch_LodingMember"
+    }
+  ],
+  "MatchSettings": [
+    {
+      "name": "ModeId",
+      "type_id": 7,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "MapId",
+      "type_id": 5,
+      "memory_bytes": 2,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "MapString",
+      "type_id": 21,
+      "memory_bytes": 32,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "SubModeId",
+      "type_id": 7,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Flags",
+      "type_id": 8,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Type",
+      "type_id": 5,
+      "memory_bytes": 2,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Value",
+      "type_id": 5,
+      "memory_bytes": 2,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "RespawnTime",
+      "type_id": 5,
+      "memory_bytes": 2,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "RecodeType",
+      "type_id": 5,
+      "memory_bytes": 2,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "LiveDelaySec",
+      "type_id": 5,
+      "memory_bytes": 2,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "InitialMoney",
+      "type_id": 5,
+      "memory_bytes": 2,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "ClientVersion",
+      "type_id": 21,
+      "memory_bytes": 32,
+      "array_capacity": 1,
+      "nested_type": null
+    }
+  ],
+  "GameServerInfo": [
+    {
+      "name": "Ip",
+      "type_id": 19,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Port",
+      "type_id": 5,
+      "memory_bytes": 2,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "DSKeyCnt",
+      "type_id": 5,
+      "memory_bytes": 2,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "DSKey",
+      "type_id": 3,
+      "memory_bytes": 16,
+      "array_capacity": 16,
+      "nested_type": null
+    },
+    {
+      "name": "Domain",
+      "type_id": 21,
+      "memory_bytes": 128,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "IsUseDomain",
+      "type_id": 3,
+      "memory_bytes": 1,
+      "array_capacity": 1,
+      "nested_type": null
+    }
+  ],
+  "PersonMatch_LodingMember": [
+    {
+      "name": "Uin",
+      "type_id": 12,
+      "memory_bytes": 8,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Alias",
+      "type_id": 21,
+      "memory_bytes": 12,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Nickname",
+      "type_id": 21,
+      "memory_bytes": 32,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "PMTitleName",
+      "type_id": 21,
+      "memory_bytes": 32,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Camp",
+      "type_id": 3,
+      "memory_bytes": 1,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "LestChampion",
+      "type_id": 3,
+      "memory_bytes": 1,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Experience",
+      "type_id": 7,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "MainWeaponPropId",
+      "type_id": 7,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "MainWeaponSkinItemId",
+      "type_id": 7,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "RolePropId",
+      "type_id": 7,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "ReLiveFlag",
+      "type_id": 6,
+      "memory_bytes": 2,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Level",
+      "type_id": 5,
+      "memory_bytes": 2,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Flag",
+      "type_id": 8,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Flag1",
+      "type_id": 8,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "MarkLevel",
+      "type_id": 8,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "MarkExp",
+      "type_id": 8,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Flag2",
+      "type_id": 8,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    },
+    {
+      "name": "Flag3",
+      "type_id": 8,
+      "memory_bytes": 4,
+      "array_capacity": 1,
+      "nested_type": null
+    }
+  ]
+}

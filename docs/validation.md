@@ -1,0 +1,75 @@
+# 证据与模式支持矩阵
+
+更新：2026-12-03（Asia/Shanghai）。**没有经双客户端验证的联机模式。**
+
+## 证据级别
+
+| 级别 | 含义 | 不足以证明的内容 |
+| --- | --- | --- |
+| 静态 | 文件、参数、TDR 或反汇编中可证实的代码/配置 | 功能在当前环境可运行 |
+| 组件 | 自编工具、端口/参数/生命周期等可复现验证 | 真实游戏同局、共同战斗 |
+| 引擎 | 真实本次引擎地图加载及网络监听 | 第二玩家可以加入、玩法状态一致 |
+| 双端实战 | 不同身份客户端同一实例，共同战斗逐项观察 | 未测模式、人数和长时间稳定性 |
+
+## 已有证据
+
+| 编号 | 结论与边界 | 证据 | 级别/结果 |
+| --- | --- | --- | --- |
+| E01 | GM 服务含 native helper 的 22 项调用模板与固定相对路径 | [ds-recovered.json](../core/ds-recovered.json)、[DS 启动反汇编](../core/ds-start-main.asm.txt) | 静态，已恢复 |
+| E02 | 原服务等待 ready 约 55 秒，核对 map 与 UDP 空闲状态 | [ready 反汇编](../core/ds-ready.asm.txt) | 静态，已恢复 |
+| E03 | 玩家启动器可以构建，参数/编码/身份/路径/临时 TCP 检查通过 | [交付报告](../reports/toolchain-launcher.md)、[CLI 结果](../reports/launcher-cli-verification.json) | 组件，20+10 项通过；未运行入口或游戏 |
+| E04 | 隔离基础 ROLE/ZONE/GM 实际监听并按本实例身份清理 | game_recon 运行汇报；[host 工具](../host/host.ps1)与 `sandbox/host-pve-01/` 状态 | 组件，通过；使用 smoke=true，不含 native DS |
+| E05 | 裸 native server 在启动阶段要求提升 | [原始报告](../reports/native-ad34-probe-requireadmin.json) | 引擎尝试，失败 WinError 740 |
+| E06 | 子进程级 RunAsInvoker 后能创建 TGame，但约 3.77 秒退出 0，无 UDP/log/ready | [原始报告](../reports/native-ad34-probe.json) | 引擎尝试，失败；退出码 0 不能当作 DS 成功 |
+| E07 | 原生 helper 初版具备参数兼容、PID 端口归属、父进程与停止文件判据 | [helper](../core/probe_engine_command.py)，sync_recon 组件验证汇报 | 组件；真实 native 启动尚未通过 |
+| E08 | client-entry 会转交额外 argv，并挂起创建/建立共享映射/恢复 TGame | [入口反汇编](../core/client-entry.asm.txt) | 静态，待运行对照 |
+| E09 | AD34 地图包存在，TDR 常量给出 MapId 457；`_A` 变体 546 | [TDR 解析结果](../core/reports/ad34-tdr.json) | 静态；历史 E05/E06 仍保留当时 MapId 未恢复的原始内容 |
+| E10 | 真实入口完成 argv、TGame 子 PID、4077B 共享映射及 resume；仍约 4 秒退出 0，无地图/网络证据 | [入口运行报告](../reports/native-ad34-entry-probe.json) | 交接运行确认，原生实例失败 |
+| E11 | 补齐 TCLS/components/tiny_cache/其余 Engine/Pandora/PufferEifs 后，server 与普通窗口启动都约 4 秒退出；均无引擎日志/UDP | [server 对照](../reports/native-ad34-entry-server-dependencies.json)、[normal 对照](../reports/native-ad34-entry-normal-dependencies.json) | 隔离运行基线未通过；不能单凭该结果认定 native server 不支持 |
+| E12 | 用户指定原安装说明明确要求管理员启动 GM、选择“使用原有单机存档”再启动游戏 | [完整来源与历史条件](known-startup.md)；`E:\夸克\NZ2026\安装说明.txt` 单行全文已只读核实 | 文档事实；尚无按此权限条件完成的本项目隔离引擎验收 |
+| E13 | PS7 7.7.0 下基础服务回环监听、PID 归属、精确停止全部通过，原 save 未变，结束无监听残留 | [PS7 基础主机报告](../reports/host-infrastructure-ps7.json)，2026-12-03 18:30 +08:00 | 组件，通过；native DS 明确禁用 |
+| E14 | 管理员隔离脚本准备完成，DryRun 与非管理员拒绝通过，四项独立审阅已复核闭环 | [脚本](../host/admin-baseline.ps1)、[Ordinary DryRun](../reports/admin-ordinary-dryrun.json)、[Native DryRun](../reports/admin-native-dryrun.json)，复核结果由 sync_recon/root 汇报 | 计划/边界检查；后续一次180秒Ordinary管理员基准已调度，实际结果待返回 |
+| E15 | 专用隔离账号注册成功，UIN100003/4077B handoff；预存 host、错误 ExpectedPid、非管理员调用均拒绝，原 host 未受影响、结束无残留 | [admin preflight](../reports/admin-preflight-verification.json) | 组件，通过；本报告 `game_started=false`、`uac_triggered=false`，不代表随后管理员基准的状态 |
+| E16 | helper 可选现有入口桥接，验证真实子 PID/路径并持有进程句柄；Windows 参数/UDP归属/父进程/清理/日志判据支持检查通过 | [核心状态报告](../core/reports/core-status.md)、[支持检查源码](../core/test_helper_support.py) | 组件，不是游戏网络成功；未知原始进程内 Exec/解码模块仍缺 |
+| E17 | 首次正常 RunAs 立即失败：标准 `Program Files/PowerShell/7/pwsh.exe` 路径不存在，无 UAC、PID、游戏；实际本机使用 Store PS7 | [首次 RunAs 报告](../reports/admin-uac-launch.json)，18:37 +08:00；真实路径由 game_recon 只读确认 | 启动入口失败，不是管理员引擎测试；真实路径修正已调度，结果待返回 |
+| E18 | 真实 Store PS7 正常 RunAs `Started=true`；TGame已出现shader/引擎初始化且持续存活，认证/大厅及结束清理仍待核对 | [修正启动报告](../reports/admin-uac-launch-corrected.json)，18:38 +08:00；初始化现象由 root 汇报 | 真实普通引擎运行中，不先标基准通过，更不是 native DS/双端验收 |
+| E19 | 恢复 create/join/ready/start、GameServerInfo 与成员结构 | [room-tdr.json](../core/reports/room-tdr.json)、[帧静态证据](../core/frame-startmatch.asm.txt)、[接口说明](../core/README.md) | 静态；`memory_bytes`是元数据存储量，不能直接当wire偏移；认证/加密封包和实战尚未验收 |
+| E20 | 管理员普通引擎已运行；18:39:46–49出现专用账号UIN100001的真实ZONE查询/天赋8100；原save未变、资源联接修改0个。原报告清理为空已被独立复查推翻并另行更正 | [180秒原报告](../reports/admin-ordinary-20261203-183847-538.json)、[更正汇总](../reports/admin-ordinary-corrected-summary.json)；原始日志仅保留本机`sandbox/host-pve-01/Logs/admin-ordinary-20261203-183847-538`，不入库 | 普通引擎/大厅协议恢复，画面未直接验收；原TGame残留由E21清理，不改旧报告；不是native/多人结果 |
+| E21 | 后续正常管理员短清理核验PID/父PID/创建时间/映射、持句柄后仅终止本次36588，success/exited=true | [专门清理报告](../reports/admin-ordinary-owned-game-cleanup.json)；host独立复查TGame0/client-entry0/三个TCP监听0 | 清理闭环；不改E20原报告误报事实。生命周期持句柄修复待sync复审 |
+| E22 | 当前只读配置确认AD34普通为Mode260/Map457/Sub4097，英雄Sub4099 | [必要配置与原/解码器哈希](../core/reports/ad34-mode-config.json)、[可复现脚本](../core/recover_mode_config.py) | 静态配置；不是地图运行或多人验收 |
+| E23 | 首轮管理员NativeWorld被控制器异常中断：空stdout读取null触发Regex.Match，samples为空，归属未解析；finally提前终止入口可能影响游戏退出 | [首轮报告](../reports/admin-nativeworld-20261203-185125-179.json)；root/host独立复查游戏/入口/TCP/UDP均0、原save未变 | **无效引擎实验，需重测**，不能判定server支持/不支持。修复/复审后再跑一次有效实验 |
+| E24 | 读取/交接解析修复覆盖missing、empty/null、locked、partial以及完整/不匹配mapping/错误路径九项 | [live-read-verification.json](../reports/live-read-verification.json)、[entry-ownership.ps1](../host/entry-ownership.ps1) | PS7组件通过，`game_started=false`；不替代有效Native重跑 |
+| E25 | 有效管理员Native server探测完成，151有效样本、目标UDP55108阳性0；引擎进入大厅协议，AD34地图完成/listen未观测。持句柄清理确认游戏退出，归属明确/无错误，独立游戏/入口/TCP/UDP0，原save未变 | [最终汇总](../reports/native-server-valid-summary.json)、[原始采样报告](../reports/admin-nativeworld-20261203-185643-803.json) | 有效引擎探测；目标原生世界未证实。生命周期修复本轮通过；不能泛化为引擎没运行或UE3不支持，双端仍未验证 |
+
+组件汇报尚无独立结果文件的条目明确注明来源，不提升为双端实战结论。
+
+原安装说明及历史普通启动/进图条件见 [known-startup.md](known-startup.md)。其中历史普通运行 `NetMode=0`，以及历史 UE3 `Launch.log` 分块加密的记载，均不能当作当前 native 联机通过证据；当前排查也不能仅凭缺少明文日志判定引擎未运行。
+
+## 模式支持
+
+| 模式/地图 | 当前角色 | 地图加载/原生监听 | 两玩家同局 | AI/伤害/生命/进度 | 结论 |
+| --- | --- | --- | --- | --- | --- |
+| PVE：AD34-Capital_340_Main，MapId 457 | 第一候选；配置确认Mode260、普通4097、英雄4099 | 有效server探测为大厅协议，151样本目标UDP0，目标世界未观测 | 未验证 | 未验证 | 不可标记已支持 |
+| PVE：AD34 `_A` 变体，MapId 546 | 后续候选 | 未验证 | 未验证 | 未验证 | 未支持声明 |
+| 其他 PVE 模式 | 后续逐模式盘点 | 未验证 | 未验证 | 未验证 | 排在首条 PVE 之后 |
+| PVP 模式 | 保留目标 | 未验证 | 未验证 | 未验证 | 延后，未取消 |
+
+## PVE 双端验收清单
+
+每次运行记录版本、地图/模式、两端身份、主机/客户端日志、实际端口、开始与结束状态。以下各项单独记录通过、失败或未执行；不能以“玩家可见”替代后续项目。
+
+| 项目 | 要观察的事实 | 当前结果 |
+| --- | --- | --- |
+| 同一实例 | 两个不同身份进入同一 DS/地图，双方可见对方 | 未执行 |
+| 玩家复制 | 移动、转向、射击/动作在双方一致 | 未执行 |
+| 敌人 | 生成数量、位置、状态与死亡在双方一致 | 未执行 |
+| 伤害与生命 | 对敌与受击结果、生命变化一致，不重复结算 | 未执行 |
+| 死亡/复活 | 玩家死亡、观战/复活在双方一致 | 未执行 |
+| 进度 | 波次、机关/任务目标、Boss/关卡推进一致 | 未执行 |
+| 结束/结算 | 通关/失败判定与结算身份正确 | 未执行 |
+| 断线与退出 | 退出一个玩家不破坏剩余实例；停止只清理本次进程 | 未执行 |
+| LAN/虚拟 LAN | 跨实际端点连接，地址与 UDP 回程正确 | 未执行 |
+
+## VMware 盘点边界
+
+game_recon 只读确认 `D:\VM` 为 VMware 26 工具目录，并发现用户目录下已有运行中的 Windows Server 2019 VM（4 CPU、8 GiB、NAT、无快照）。未操作 guest、未改变 VM 状态，也尚未把它用于第二客户端验证。

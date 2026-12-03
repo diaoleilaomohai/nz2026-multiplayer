@@ -1,0 +1,16 @@
+{
+  "source_report": "reports/admin-ordinary-20261203-183847-538.json",
+  "elevated_runtime_verified": true,
+  "lobby_protocol_initialized": true,
+  "visual_lobby_verified": false,
+  "original_cleanup_claim_correct": false,
+  "original_cleanup_defect": "Protected TGame image path invisible; path filter missed the owned game.",
+  "cleanup_correction_report": "reports/admin-ordinary-owned-game-cleanup.json",
+  "cleanup_exited": true,
+  "independent_remaining_game_processes": 0,
+  "independent_remaining_entry_processes": 0,
+  "independent_remaining_tcp_listeners": 0,
+  "source_save_unchanged": true,
+  "asset_link_writes": 0,
+  "native_multiplayer_verified": false
+}

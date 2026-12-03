@@ -1,0 +1,10 @@
+{
+  "RequestedAt": "2026-12-03T18:38:46.9342510+08:00",
+  "Mode": "Ordinary",
+  "RequestedExecutable": "C:\\Program Files\\WindowsApps\\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\\pwsh.exe",
+  "Mechanism": "Normal Windows RunAs",
+  "Started": true,
+  "Pid": 2932,
+  "DurationSeconds": 180,
+  "NativeMultiplayerVerified": false
+}

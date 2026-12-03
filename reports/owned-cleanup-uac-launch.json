@@ -1,0 +1,7 @@
+{
+  "RequestedAt": "2026-12-03T18:46:45.5970887+08:00",
+  "CleanupScriptPid": 20644,
+  "TargetPid": 36588,
+  "Mechanism": "Normal Windows RunAs",
+  "Purpose": "Cleanup verified self-created game residual"
+}

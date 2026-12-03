@@ -1,0 +1,12 @@
+{
+  "PSVersion": "7.7.0",
+  "PSHome": "C:\\Program Files\\WindowsApps\\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe",
+  "ActualProcess": "C:\\Program Files\\WindowsApps\\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\\pwsh.exe",
+  "ActualExists": true,
+  "GetCommandSource": "C:\\Users\\Admin（无密码）\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.PowerShell_8wekyb3d8bbwe\\pwsh.exe",
+  "CurrentDirectory": "D:\\work",
+  "LiteralRequested": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+  "LiteralRequestedExists": false,
+  "ElevationRetried": false,
+  "ErrorMetadataNote": "Initial nonterminating invocation did not retain the exception object; no HResult/Win32 code is asserted."
+}

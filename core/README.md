@@ -1,0 +1,160 @@
+# COOP26 native core
+
+This directory restores the missing native-world helper interface and records
+static protocol evidence. It is an experimental component, not a validated
+multiplayer Mod. PVE is the first target; PVP follows a working PVE instance.
+
+## Runtime contract
+
+The shipped `nzserver-gm.exe` has a native DS allocator disabled by
+`-local-match-smoke`. Without that flag it resolves the map and launches:
+
+```text
+<python> -X utf8 ../nz-re/probe_engine_command.py
+  --server-mode --seconds 86400
+  --command "server <map>?Port=<udp>?ModeId=<mode>?MapId=<id>?SubModeId=<submode>?Flags=<flags> -unattended -nosound -abslog=<native-log>"
+  --startup-url "<map>?listen?MaxPlayers=8?Port=<udp>?ModeId=<mode>?MapId=<id>?SubModeId=<submode>?Flags=<flags>"
+  --role-port <tcp> --ds-port <udp>
+  --native-log <path> --ready-file <token.ready.json>
+  --stop-file <token.stop> --parent-pid <server-pid>
+```
+
+Paths are relative to the server's working directory. With cwd
+`<isolated-instance>/Server`, copy this helper to
+`<isolated-instance>/nz-re/probe_engine_command.py`. Runtime files belong in
+`<isolated-instance>/nz-re/runtime`. The Go binary's native log uses `os.TempDir`,
+so set the server's `TEMP` and `TMP` to `<isolated-instance>/Temp`.
+
+Set these only on the isolated server/helper process:
+
+| Variable | Meaning |
+| --- | --- |
+| `NZ_GAME_ROOT` | Physical isolated installation root or its `Client` directory |
+| `NZ_NATIVE_SANDBOX_ROOT` | Physical isolated instance root; writes and executable must remain inside |
+| `NZ_NATIVE_ENTRY` | Optional copied `client-entry.exe` to preserve the shipped TCLS handoff |
+| `NZ_NATIVE_UIN` | Dedicated registered sandbox account UIN for the entry bridge |
+
+The shipped Go `-game-root` flag expects the isolated **Client directory**.
+The helper can locate a copied `TGame.exe` from either the instance or Client
+root. Resource junctions are allowed only for read-only game assets; writable
+configuration, executable, logs, cache and save locations must be physical.
+
+The optional entry bridge forwards `-- server <URL> ...` through the existing
+entry executable. It verifies the real game child using parent PID and complete
+image path, holds its process handle, and checks that game's UDP ownership.
+The game wrapper can hide its executable path even from an administrator. In
+that case ownership additionally requires this run's entry stdout to attest the
+full expected isolated path and exact PID/TCLS mapping, the child's expected
+parent/name, and its held-handle creation time inside this launch. An unobserved
+child is reported as unobserved; it is never counted as zero residual processes.
+The existing entry does the suspended launch, `TCLS_SHAREDMEMEMORY<PID>` handoff
+and resume. This helper does not inject new code into the game.
+
+Both paths require the normal administrator context documented by the original
+installation. The helper does not request elevation or work around it. All shell
+scripts must run in a verified PowerShell 7 process; never use PowerShell 5.
+The current actual executable is
+`C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pwsh.exe`.
+
+## Readiness and lifecycle
+
+The original allocator waits approximately 55 seconds. It reads JSON `map`,
+requires the exact allocated map, and tests that the UDP port is not free.
+This helper additionally requires all of:
+
+1. The exact launched/verified game PID owns the allocated IPv4 UDP endpoint.
+2. The current run's log confirms that the requested map finished loading.
+3. The current log confirms native network/listen initialization, without a
+   fatal bind/listen failure. Echoed command lines do not count.
+
+Old logs are removed before launch. A map-loading start, UDP relay, another
+process's socket, timer, or process survival cannot create a ready file.
+`*.launch.json` records process IDs, commands, log/ready/stop paths, state,
+failure evidence and the observation limit. A parent exit, stop-file or timeout
+ends the owned game and removes ready state. Cleanup uses held handles for a
+verified entry child, preventing termination of an unrelated recycled PID.
+
+Historical game `Launch.log` can be encrypted chunks. `log_format` and
+`observation_limit` distinguish missing/binary logs. No plaintext signal means
+readiness is unobserved; it does not prove that the engine did not run.
+An alternate readiness path is not implemented until a reliable log decoder,
+verified native state reader, or actual UE3 welcome/world verification exists.
+There is no override to fabricate readiness. First-load shader work may exceed
+55 seconds; resolve load timing separately without weakening the criteria.
+
+## Recovered room and DS protocol
+
+`reports/room-tdr.json` was read directly from the installation's x64 TDR table;
+`tdr_metadata.py` reproduces it. Its `memory_bytes` values describe metadata
+storage and must not be blindly treated as encoded wire offsets or lengths.
+
+| Message | Recovered fields |
+| --- | --- |
+| `C2ZN_ReqCreateMatchRoom` | Name, MatchSettings, FighterCapacity, ObserverCapacity, Password, GameServerInfo |
+| `C2ZN_ReqEnterMatchRoomById` | RoomId, Password, IsTracing, MatchSettings, SeatType |
+| `C2ZN_ReqSetReadyToMatch` | Padding |
+| `C2ZN_ReqStartMatch` | Padding |
+| `ZN2C_NtfStartMatch` | Result, DSInfo, Count, Members (capacity 32) |
+| `GameServerInfo` | Ip, Port, DSKeyCnt, DSKey (capacity 16), Domain, IsUseDomain |
+| `MatchSettings` | ModeId, MapId, MapString, SubModeId, Flags, Type, Value, RespawnTime, RecodeType, LiveDelaySec, InitialMoney, ClientVersion |
+
+Static `frame.Parse` reads a 12-byte outer header: byte 2 and byte 3 fields,
+big-endian uint32 at offset 4 used as the app-section boundary, and big-endian
+uint32 at offset 8 used as the following section length. Parsing alone does not
+establish a live authenticated session; encrypted envelope framing, the command
+ID/sequence, and session key exchange must be recovered/observed before sending
+synthetic requests. `frame-startmatch.asm.txt` is the exact static evidence.
+`frame-reader-auth.asm.txt` additionally confirms the first-byte `0x55` guard,
+header length >=12, and total <=4 MiB. `sendEnc` builds prefix `55 0e 00 04`,
+header length 12 and encrypted-body length in network byte order. `tpdu.py`
+implements only these confirmed outer bytes, streaming fragmentation and
+coalescing. Four `test_tpdu.py` checks pass against explicit byte vectors and
+malformed lengths; authentication/application data remain opaque.
+
+Documented historical create/start command IDs are `0xa10a` / `0xa113`.
+The current binary's `wire.ZNStartMatch` builds native `DSInfo` with advertised
+IPv4, allocated UDP port and DS key. This identifies where each room member must
+receive the same native endpoint; opening two local maps is not that behavior.
+
+| PVE candidate | Confirmed map ID | Mode/submode |
+| --- | --- | --- |
+| `AD34-Capital_340_Main` | 457 | Current configuration confirms ModeId 260, ordinary 4097, heroic 4099 |
+| `AD34-Capital_340_Main_A` single boss | 546 | Mode/submode not yet separately validated for this variant |
+
+The map IDs are TDR constants in `reports/ad34-tdr.json`. Historical map 113 was
+`AD-Capital_20_Main`, so it must not be reused as AD34.
+`reports/ad34-mode-config.json` contains the three selected current configuration
+lines with source/decoder hashes: map 457 has MapIndex 270, mode 260 contains map
+index 270, and its submode indexes 1/3 resolve to 4097/4099. The full decrypted
+configuration is deliberately not retained. `recover_mode_config.py` reproduces
+this evidence using only the original container decoder's read function.
+
+## Next validation sequence
+
+1. Establish the isolated ordinary administrator baseline with real ROLE
+   authentication and lobby initialization. This protocol baseline has now
+   succeeded; direct screen acceptance is still separate. Host owns engine runs.
+2. Run one bounded native server/entry comparison for map 457. Collect exact
+   PID, UDP owner, map completion and network mode evidence. Preserve failures.
+   The valid 151-sample comparison reached lobby initialization but observed
+   no UDP 55108 or AD34 world/listen. A separately recorded listen-URL comparison
+   follows; the missing original helper's use of startup-url remains unknown.
+3. Put two distinct sandbox UINs in the same real ZONE room; create, join, ready
+   and start through the shipped client protocol. Confirm both start notices
+   describe the same DS endpoint and both real clients complete UE3 connection.
+4. If logs are encrypted, obtain a decoded current-run log or real native UE3
+   welcome identifying map/game plus independent in-world observation. A
+   fabricated packet or a successful lobby connection does not count.
+5. Verify in two real clients: player movement, the same enemy state, damage,
+   health, death/respawn, wave/objective progress and result behavior. Use the
+   same controlled enemy/actions and record discrepancies and disconnect cases.
+6. Repeat over LAN/virtual LAN. Only after PVE works expand modes and PVP.
+
+The original `probe_engine_command.py` and any companion modules for its unknown
+in-process engine Exec, startup state or encrypted-log decoder remain absent.
+The filename is not evidence of a particular injection mechanism. The standard
+command/entry routes above are the implemented and reviewable alternatives.
+
+Support verification: run `test_helper_support.py` with the bundled Python.
+It tests Windows API ownership/lifecycle and evidence predicates, not game
+multiplayer. See `reports/core-status.md` for current outcomes and limits.
