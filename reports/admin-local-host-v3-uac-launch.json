@@ -1,0 +1,12 @@
+{
+  "At": "2026-12-03T21:13:32.9636454+08:00",
+  "ControllerPid": 37704,
+  "CreatedUtc": "2026-12-03T13:13:32.9438801Z",
+  "Mode": "Ordinary",
+  "Seconds": 600,
+  "Candidate": "local-host-v3",
+  "CandidateSha256": "28B0BF4647048C7237EDDF43D983EFEC5973626729CC69DB4406B6300F5262C4",
+  "SourceCatalogReadOnly": true,
+  "SmokeInfrastructure": true,
+  "NativeMultiplayerVerified": false
+}

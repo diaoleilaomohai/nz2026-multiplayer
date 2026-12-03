@@ -137,6 +137,9 @@ class Decoder:
         elif token==0x49:
             node["skip"]=self.number(2)
             children=[self.expr(),self.expr()]
+        elif token==0x43:
+            node["delegate_name"]=self.name()
+            node["delegate_property"]=self.obj()
         elif token>=0x60:
             node["native"]=((token-0x60)*256+self.number(1)) if token<0x70 else token
             children=self.args()

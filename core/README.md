@@ -175,3 +175,14 @@ Run the candidate only through a stopped physical package overlay. The shipped
 smoke catalog must read a real Maps directory: Go WalkDir does not follow the
 overlay Maps junction. Keep its read-only resource catalog separate from the
 isolated executable, save, config, log and patched-package paths.
+
+The local host initialization candidate is `build_local_host_candidate.py`;
+its guard and actual UI override checks are recorded in
+`reports/local-host-candidate-verification.json`. It includes ten existing log
+calls converted to warnings by `build_loading_diagnostics.py`, and adds only
+local ListenServer initialization to two existing guards. No loading, Pawn,
+GRI or replication state is forced. `test_local_host_candidate.py` checks every
+byte NetMode value and both local-controller states. The compressed UI evidence
+needed by that test can be reproduced with `read_compressed_ui.py` into
+`sandbox/TGameGfxUI-allchunks.private`; its concatenated chunks are private
+analysis data with unrecovered virtual padding, never a deployable package.

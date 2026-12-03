@@ -1,0 +1,95 @@
+{
+  "project": "COOP26",
+  "reviewer": "pve_runtime_v2",
+  "candidate_sha256": "28b0bf4647048c7237eddf43d983efec5973626729cc69db4406b6300f5262c4",
+  "level": "Independent v3 source, byte reproduction, truth table and actual UI override review; runtime pending",
+  "exact_reproduced": true,
+  "same_size": true,
+  "changed_physical_bodies": 3,
+  "diagnostic_sites": 10,
+  "truth_table": [
+    {
+      "netmode": 0,
+      "local_pc": false,
+      "old_pbp_client_branch": false,
+      "new_pbp_client_branch": false,
+      "old_loader_local": false,
+      "new_loader_local": false
+    },
+    {
+      "netmode": 0,
+      "local_pc": true,
+      "old_pbp_client_branch": false,
+      "new_pbp_client_branch": false,
+      "old_loader_local": true,
+      "new_loader_local": true
+    },
+    {
+      "netmode": 1,
+      "local_pc": false,
+      "old_pbp_client_branch": false,
+      "new_pbp_client_branch": false,
+      "old_loader_local": false,
+      "new_loader_local": false
+    },
+    {
+      "netmode": 1,
+      "local_pc": true,
+      "old_pbp_client_branch": false,
+      "new_pbp_client_branch": false,
+      "old_loader_local": false,
+      "new_loader_local": false
+    },
+    {
+      "netmode": 2,
+      "local_pc": false,
+      "old_pbp_client_branch": false,
+      "new_pbp_client_branch": false,
+      "old_loader_local": false,
+      "new_loader_local": false
+    },
+    {
+      "netmode": 2,
+      "local_pc": true,
+      "old_pbp_client_branch": false,
+      "new_pbp_client_branch": true,
+      "old_loader_local": false,
+      "new_loader_local": true
+    },
+    {
+      "netmode": 3,
+      "local_pc": false,
+      "old_pbp_client_branch": true,
+      "new_pbp_client_branch": true,
+      "old_loader_local": false,
+      "new_loader_local": false
+    },
+    {
+      "netmode": 3,
+      "local_pc": true,
+      "old_pbp_client_branch": true,
+      "new_pbp_client_branch": true,
+      "old_loader_local": false,
+      "new_loader_local": false
+    }
+  ],
+  "findings": [
+    "PBP (NetMode|BoolToInt(IsLocalPC))==3 preserves modes0/1/3 and only adds mode2 localPC to the existing client initialization branch.",
+    "ServerLoad ((NetMode|2)==2) with existing IsLocalPC selects only local mode0/2, preserving mode1/3 and nonlocal behavior.",
+    "NOP storage and VM edit maps validate all absolute jump destinations; existing call names/order preserved.",
+    "No NetMode write, loading state force, new Pawn/GRI assignment or all-client guard broadening."
+  ],
+  "runtime_verified": false,
+  "UiOverrideReview": {
+    "PrivatePackage": "sandbox/TGameGfxUI-allchunks.private",
+    "AllAbsoluteJumpsValid": true,
+    "DecodedVmBytes": 1965,
+    "ScriptOffset": "0x7796e9",
+    "NoNetModeWrite": true,
+    "ActualBodyOffset": "0x7796b9",
+    "NoOpenTravelConsoleCommandOrStartStandalone": true,
+    "LogicalChunkPaddingLimitation": "Private sequential decompression lacks640B logical padding; selected actual body found by header/signature, not incorrect original serial offset",
+    "StorageBytes": 1369,
+    "CallPurpose": "Close room UI, set in-match status, clear task buffers, record memory/crash metadata; base StartMatch empty stub"
+  }
+}

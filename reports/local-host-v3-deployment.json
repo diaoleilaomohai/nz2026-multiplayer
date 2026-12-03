@@ -1,0 +1,11 @@
+{
+  "At": "2026-12-03T21:13:32.5046408+08:00",
+  "Candidate": "local-host-v3",
+  "Manifest": "sandbox/local-host-candidate-v1/manifest.json",
+  "OverlayPhysical": true,
+  "OverlayPath": "D:\\work\\nz2026-multiplayer\\sandbox\\asset-overlay-listen-v1\\UTGame.u",
+  "CandidateSha256": "28B0BF4647048C7237EDDF43D983EFEC5973626729CC69DB4406B6300F5262C4",
+  "SourceSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SourceUnchanged": true,
+  "RuntimeVerified": false
+}

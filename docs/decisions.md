@@ -30,6 +30,7 @@
 | D24 | 临时ownedUDP7777及释放/回大厅的完整时间线保留，不凭占口通过 | SourceCatalog真room/start/local参数后约40%加载，20:31:52/20:33:02见7777、20:34:38释放、20:35:56回大厅，非持续到清理；地图从未完成/NetMode未核。Port未SetPort→默认7777仅静态解释，cmd423d/a213映射中不猜确定超时；下一只读查listen加载/玩家Init guard，限时精确清理，不强改进度 |
 | D25 | 明确客户端开局失败后，先同图原包对照/最小日志诊断，避免泛改guard | 423d已映射ClientMatchStat，a213为ReqStartMatchFail且独立42B解析指向smoke65008/ReqCmda11a/FailReason0，精确机制未证。下一只撤候选overlay UTGame、保留账号/sourcecatalog做Map540原包真实房间；core仅Log→Warn诊断人物OnlineDS/PC/GRI，不UI bypass。NetMode2未本地Init而DSPing/缺OnlineDS是强静态线索，不能先写根因或修复完成 |
 | D26 | 原包同图对照成功后，合并最小host-only初始化适配与诊断 | 相同Map540/mode260/sub4097/账号/sourcecatalog/房间链，原包能进入普通PVE场景/人物HUD/任务计时推进，v2 listen加载失败，回归收窄到候选路径；精确初始化机制仍未证。core/runtime会诊合并最小host-only init与诊断，关注OnlineDS/PC/GRI，不泛guard/不UI bypass，先组件/独立review后真实实验，避免纯诊断后再功能两轮用户成本 |
+| D27 | 先核动态UI StartMatch再部署；阻断解除后授权同图受控v3测试 | v3三body同长/2048全byte×local/原native语义/VM+jump/独立byteexact通过；实际TGGfxUISceneClient.StartMatch完整VM1965无travel/NetMode访问，解除原唯一阻断。只扩mode2 localPC现有init，保DS1/remote3，无强写/泛guard/UIbypass。用户可配合，runtime获停机实体overlay部署+Ordinary600/SourceCatalog/100级/Map540；实际HUD/人物日志/监听仍待本轮，不当组件通过等于修复，不纳依赖/展开包 |
 
 ## 当前待验证假设
 

@@ -1,0 +1,60 @@
+{
+  "Project": "COOP26",
+  "At": "2026-12-03T21:07:07.7701139+08:00",
+  "Level": "Finite static server control-flow review; no wire replay, hook or multiplayer runtime",
+  "Binary": "sandbox/host-pve-01/Server/nzserver-gm.exe",
+  "BinarySha256": "4AB06DF2AD48BA515019CB9BDD702F2FB8168F637A42A0C5512E5D97848FE709",
+  "ReuseCandidates": [
+    {
+      "Function": "nzserver/internal/session.startMatch",
+      "Boundary": "Existing authenticated room/session is reusable; changing allocator alone does not repair member/DSInfo generation",
+      "Address": "0x1405dd8a0",
+      "Evidence": "Non-smoke branch calls ds.Allocator.Allocate at0x1405dd9c5; smoke calls localSmokeMatch at0x1405dda28; both converge before ZNStartMatch and sendEnc"
+    },
+    {
+      "Function": "nzserver/internal/ds.(*Allocator).start",
+      "Boundary": "Current helper standard argv starts a separate native probe; no proven mechanism binds already-running owner listen host",
+      "Address": "0x1401dfa20",
+      "Evidence": "Calls ds.randomToken at0x1401dfaf8, builds native helper CLI/ready/log/stop lifecycle; passes role/ds ports and startup URL"
+    },
+    {
+      "Function": "nzserver/internal/wire.ZNStartMatch",
+      "Boundary": "Not a complete multi-member builder, including when reached from non-smoke path",
+      "Address": "0x140575800",
+      "Evidence": "Calls LoadingMember once at0x140575844, runtime.rand at0x1405758b3; Count one and Members single-element slice at0x140575c9f before ZNSchema0x140575d24"
+    },
+    {
+      "Function": "nzserver/internal/session.startMatch call site",
+      "Boundary": "No explicit allocator randomToken passed to current builder observed; generated DSKey relation requires further proof",
+      "Address": "0x1405ddff2",
+      "Evidence": "Reads allocated match+0x18 port at0x1405ddfd0 as argument; builder receives per-current-session loading identity"
+    }
+  ],
+  "Schema": {
+    "DsInfoFields": [
+      "Ip",
+      "Port",
+      "DSKeyCnt",
+      "DSKey[16]",
+      "Domain",
+      "IsUseDomain"
+    ],
+    "Fields": [
+      "Result",
+      "DSInfo:GameServerInfo",
+      "Count",
+      "Members:PersonMatch_LodingMember[32]"
+    ],
+    "Notification": "ZN2C_NtfStartMatch",
+    "MemoryBytesAreNotWireOffsets": true
+  },
+  "RequiredNarrowFollowup": [
+    "Recover complete current builder ABI and exact true room member iteration/broadcast recipient path",
+    "Bind one shared real owner listen endpoint and DS token to every authenticated participant",
+    "Restore peer native connect behavior instead of making every participant open its own listen map",
+    "Preserve allocator/helper lifetime and readiness evidence, avoiding fake ready"
+  ],
+  "NoCurrentPlanToRewriteServer": true,
+  "NoBlindPortOrKeyPatch": true,
+  "NativeMultiplayerVerified": false
+}

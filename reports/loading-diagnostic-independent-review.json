@@ -1,0 +1,19 @@
+{
+  "project": "COOP26",
+  "reviewer": "pve_runtime_v2",
+  "level": "Independent diagnostic source/AST review and byte reproduction; shipping visibility unverified",
+  "candidate_sha256": "b79322622c2325950fa11ffc8837808e910a24bf4fcbf7a8bf1b1119e3da0e5c",
+  "from_base_changed_bytes": 30,
+  "selected_log_sites": 10,
+  "exact_reproduced": true,
+  "same_file_size": true,
+  "findings": [
+    "Selected native231 LogInternal calls all verify message+empty-tag+EndFunctionParms shape.",
+    "Conversion uses native232,message,EndFunctionParms plus root NOP; original whole message AST remains equal.",
+    "All script VM sizes, later root positions and absolute jump destinations validate.",
+    "Existing native232 NZDIFF calls independently substantiate one-message signature.",
+    "No gameplay/loading state, Pawn, GRI, NetMode, player authorization or function flow changes."
+  ],
+  "runtime_log_visibility_verified": false,
+  "gameplay_fix": false
+}

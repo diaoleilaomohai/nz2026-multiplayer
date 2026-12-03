@@ -2,11 +2,19 @@
 
 更新：2026-12-03（Asia/Shanghai）。Project ID `nz2026-multiplayer`，代号 `COOP26`；工作目录 `D:\work\nz2026-multiplayer`，文档 `<projectId>/docs`。先读此页与根 [AGENTS.md](../AGENTS.md)，无需回看全部聊天。
 
+**当前实际活动：v3已21:13:32启动controller37704，600秒Ordinary/SourceCatalog/100级/smoke。** [部署](../reports/local-host-v3-deployment.json)物理overlay hash28b0…5262c4/原包hash不变，[启动](../reports/admin-local-host-v3-uac-launch.json)只证本次运行已起；实际hallready/房间/map540/HUD/人物日志/UDP/NetMode及最终清理待runtime。勿另起GUI/UAC、不热改、不提前标host功能成功。
+
 **最新原包同Map540普通房间对照已成功进图并清理，无活动实例。** [最终简报](../reports/original-room-control-runtime-summary.json)、[原报告](../reports/admin-ordinary-20261203-204953-200.json)、[精确stop](../reports/owned-stop-admin-ordinary-20261203-204953-200.json)：controller41176/entry43588/TGame43512。仅workspace物理overlay UTGame从v2换私有原包hash3cb…748b，[准备](../reports/original-room-control-preparation.json)和[启动](../reports/admin-original-room-control-uac-launch.json)确认同账号/等级对照/DB/sourcecatalog/Map540 mode260 sub4097，其余不变，原包/原save未动。
 
 20:51:02 room1→20:51:05同smokeStart AD43/65008；20:52:48真实普通PVE场景/人物HUD/“穿过下水道区域”任务、计时28:42→20:54:36为26:55，HP10000/attack200/雷达敌标可见。无known7777/55108/65008，9989与动态UDP仅作记录。未验伤害/共享AI/双端。319.788s受控提前清理、288样本、held退出/归属明确/无错误，独立game/entry/server/TCP/UDP空、原save/原包hash未变。
 
-**对照结论**：相同图/账号/catalog/房间链原包能进入普通可玩PVE，v2 listen加载约40%报失败；问题收窄到候选listen路径，确切初始化机制仍未证。root/core/runtime决定下一合并最小host-only init适配+诊断，人物OnlineDS/PC/GRI为主，不泛guard/不UI bypass，尚未候选完成/未修功能。下一GUI等稳定审阅/组件证据与root调度，不自行重复实例。
+**对照结论**：相同图/账号/catalog/房间链原包能进入普通可玩PVE，v2 listen加载约40%报失败；问题收窄到候选listen路径，确切初始化机制仍未证。后续合并最小host-only init+诊断现已生成v3，但仍有下面动态override阻断，未修功能；下一GUI等完整审阅/组件与root调度，不自行重复实例。
+
+**v3全部部署前阻断已解除，runtime已获新测试授权，实际运行待状态。** [组件验证](../core/reports/local-host-candidate-verification.json)/[独立review](../reports/local-host-v3-independent-review.json)：候选hash`28b0bf4647048c7237eddf43d983efec5973626729cc69db4406b6300f5262c4`，115973244B同长，3物理body，2048全byte NM×local真值/原native语义交叉/VM+jump/回读通过；对诊断base659B差异主要为指令位移，不是659B新逻辑。仅PBP原Client3分支加localNM2，loader原localPC0加2，DS1/remote3行为保留，无NetMode/Pawn/GRI/loading强写、无UI bypass。10处既有Log→Warn/消息AST不变，运行可见性仍待验。
+
+实际`TGGfxUISceneClient.StartMatch`经只读LZO解析全解VM1965/跳转验证，无open/travel/ConsoleCommand/StartStandalone或NetMode访问；用途为关room UI/设in-match/清task与元数据，base StartMatch空stub。私人顺序解包缺640B逻辑padding，选体以header/signature定位而非错用原serial offset，已记review限制；deps/54MB展开包/115MB候选不入Git。用户已回复“方便，继续测试”，runtime获**停机实体overlay部署+Ordinary600/SourceCatalog/100级/同Map540**授权，先收实际launch/hallready；主机可玩HUD、人物OnlineDS/PC/GRI诊断、持续监听/NetMode和最终清理仍待本轮，不能提前标功能通过。
+
+[多人分配静态证据](../reports/multiplayer-room-allocation-static.json)还明确：非smoke路径的现有ZNStartMatch仍Count1/单成员，DSKey在builder随机生成，与allocator token/共享owner endpoint关系未证；关闭smoke不是多人实现。后续需窄范围恢复真实成员迭代、共享endpoint/token及peer connect，保留真实ready/生命周期，不盲port/key、不重写整个server。Git只收稳定源码和精简证据，排除core/deps/展开包/115MB候选/回滚/DB/截图。
 
 **最新里程碑：真实room1已创建并收到Start0xa113，索引阻塞后已受控停止。** [v2启动](../reports/admin-listen-v2-uac-launch.json)、[358.532秒原报告](../reports/admin-ordinary-20261203-201642-654.json)、[精确stop](../reports/owned-stop-admin-ordinary-20261203-201642-654.json)：本轮房间mode260/map540/sub4097，强制练习门槛越过；不把level100对照当唯一原因。runtime/root确认Go localmatch catalog的WalkDir不follow overlay `Maps`根Junction，造成假missing；原AD43/AD34文件实际存在，不能写资产缺失已实锤。20:22:35精确提前停/全清，正常进图/监听仍未验。
 
@@ -87,7 +95,7 @@ host已抽出 [entry-ownership.ps1](../host/entry-ownership.ps1)，九项[组件
 
 ## 下一验收顺序与常见误判
 
-1. 原包同Map540房间对照已成功/清理，与v2形成可区分证据。收core/runtime会诊的最小host-only初始化适配+诊断候选：明确OnlineDS/PC/GRI条件、只作用host的opt-in、包/VM/jump/回滚与组件/独立review；候选尚未完成，不泛guard/不UI bypass。NetMode2未本地Init而DSPing/缺OnlineDS是静态强线索而非已证根因；下一GUI等root调度，单人原包成功不当多人通过。
+1. v3组件/动态UI阻断已解除，runtime已获600秒同图测试授权。先收实际launch/hallready/精确pid，再记录房间/map540/start、主机人物/HUD/任务时钟、OnlineDS/PC/GRI日志、所有ownedUDP/NetMode（可观测才写）及持续性；不凭warn/占口抢成功。结束后精确退出/独立残留/原save原包核验，回滚保留；非smoke Count1/DSKey共享绑定仍后续窄任务，未到双端完成。
 2. 真实房间链路：两个不同身份create/join/ready/start，双方收到同一DS endpoint，再完成真实UE3连接。[核心接口与限制](../core/README.md)、[房间TDR静态表](../core/reports/room-tdr.json)可用；`memory_bytes`不是wire偏移，认证/加密封包不能假定已恢复。
 3. 两端共同观察玩家、敌人、伤害/生命、死亡/复活、波次/目标、结算，随后跨LAN/Radmin再测。验收逐项在[矩阵](validation.md)记录，最后再扩PVE/PVP与人数。
 
@@ -99,6 +107,6 @@ host已抽出 [entry-ownership.ps1](../host/entry-ownership.ps1)，九项[组件
 
 ## Git与治理接力
 
-用户已授权推送上述远端，project_docs_v2独占index/commit/push，作者`Codex <codex@openai.com>`仅仓库本地配置。`ca22cc6`、`31fc13d`、`c363424`及最新[80bfb5a](https://github.com/diaoleilaomohai/nz2026-multiplayer/commit/80bfb5a4c496fa421486853e0a9af35ff2fc276c)均push main并SSH远端复核；最新38文件/354446B，保留人工练习、v1错误/stop、v2更正及SourceCatalog稳定代码，不含候选/DB/沙箱。后续完整功能结果再固定稳定清单，以git log及远端复核为准，不把暂存当已上传。
+用户已授权推送上述远端，project_docs_v2独占index/commit/push，作者`Codex <codex@openai.com>`仅仓库本地配置。最新已push main并SSH复核为[1b0bec8](https://github.com/diaoleilaomohai/nz2026-multiplayer/commit/1b0bec8ecde935619f39d075477828dc8a7269c5)：12文件/134399B，原包同图正常房间基线/精确清理与后续host-only候选边界。前序80bfb5a保留v1错误/v2修正，5fe5a24保留v2失败完整端口/协议/清理；原始包/候选/DB/沙箱均未入库。后续按完整实质节点固定稳定清单，以git log及远端复核为准，不把暂存当已上传。
 
 仅提交源码、项目文档和必要精简证据；不纳入sandbox/资产/存档/依赖/复制或构建EXE/个人全局指令。文档有稳定快照窗口，暂存前与project_docs协同。用户全局开发偏好已在本机用户.codex/AGENTS维护，不入仓库；工程规范见[development.md](development.md)。后续新事项先由模型评估Git价值，成熟工程实践/必要测试review/可靠回滚推进；默认用户不会编码，agents负责执行，遇阻先开相关agent技术讨论，不把困难甩给用户。
