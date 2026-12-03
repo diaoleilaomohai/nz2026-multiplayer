@@ -9,6 +9,7 @@ param(
     [switch]$ExperimentalSingleOwnerUi,
     [string]$SingleOwnerPython,
     [switch]$ObserveOldDsUdp,
+    [switch]$TimeoutCausalityProbe,
     [switch]$DryRun,
     [switch]$ValidateOnly
 )
@@ -23,6 +24,7 @@ $catalogRoot=if($SourceCatalog){Join-Path ((Get-Content -LiteralPath (Join-Path 
 if($SourceCatalog -and $Mode -ne 'Ordinary'){throw 'SourceCatalog is only supported for the ordinary client with native-disabled smoke infrastructure.'}
 if($ExperimentalSingleOwnerUi -and ($Mode -ne 'Ordinary' -or -not $SourceCatalog -or $Uin -notin @(0,100001))) { throw 'Private UI experiment requires Ordinary, SourceCatalog and the dedicated owner UIN.' }
 if($ObserveOldDsUdp -and -not $ExperimentalSingleOwnerUi){throw 'Old-DS observer is limited to the reviewed one-owner UI experiment.'}
+if($TimeoutCausalityProbe -and (-not $ExperimentalSingleOwnerUi -or $ObserveOldDsUdp)){throw 'Timeout timing probe requires one-owner UI mode with the endpoint observer disabled.'}
 $stamp=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $run=Join-Path $instance "Logs\admin-$($Mode.ToLower())-$stamp"
 $nativeLog=Join-Path $run 'native.log'
@@ -45,6 +47,7 @@ $plan=[ordered]@{
     native_multiplayer_verified=$false
     experimentalSingleOwnerUi=[bool]$ExperimentalSingleOwnerUi
     observeOldDsUdp=[bool]$ObserveOldDsUdp
+    timeoutCausalityProbe=[bool]$TimeoutCausalityProbe
     lifecycle_controls=@('A candidate process is assigned ownership only after mapping, parent, name and held-handle creation-time checks.','Game, entry, descendants and host cleanup are independent error-handled steps.','Unknown ownership is reported as unresolved; invisible image paths are not counted as zero.','No preexisting game/entry/managed host is reused or terminated.')
 }
 if($ImageSamplePython) {
@@ -78,6 +81,13 @@ if($ExperimentalSingleOwnerUi) {
     $ownerCheck=& $SingleOwnerPython -B (Join-Path $PSScriptRoot 'check-single-owner.py')
     if($LASTEXITCODE -ne 0){throw 'Private UI owner-account preflight failed.'}
     $plan.single_owner_preflight=($ownerCheck | ConvertFrom-Json)
+}
+if($TimeoutCausalityProbe) {
+    $timeoutConfig=Join-Path $client 'Engine\Config\BaseEngine.ini'
+    $timeoutManifest=Get-Content -LiteralPath (Join-Path $root 'sandbox\timeout-probe-v1\manifest.json') -Raw | ConvertFrom-Json
+    if((Get-FileHash -LiteralPath $timeoutConfig -Algorithm SHA256).Hash -ne $timeoutManifest.candidate_sha256){throw 'Timeout timing probe config hash does not match the reviewed single-value artifact.'}
+    if((Get-FileHash -LiteralPath (Join-Path $root 'sandbox\asset-overlay-listen-v1\UTGame.u') -Algorithm SHA256).Hash -ne '0BABA026A48C8AF157DD02AD2978DC2012FE8F82597BBA79BEC2439B0A64627C'){throw 'Timeout timing probe package differs from the existing UI candidate.'}
+    $plan.timeout_probe=@{section='IpDrv.TcpNetDriver';property='InitialConnectTimeout';before=180;after=15;config_sha256=$timeoutManifest.candidate_sha256;package_unchanged=$true;endpoint_observer_disabled=$true;purpose='Causal timing diagnostic; faster failure is not PVE success'}
 }
 if($ValidateOnly) { $plan.validation_passed=$true; $plan | ConvertTo-Json -Depth 6; exit 0 }
 $principal=[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())

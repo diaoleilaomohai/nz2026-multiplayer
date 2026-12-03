@@ -1,0 +1,10 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-03T15:05:23.664276+00:00",
+  "action": "restore",
+  "target_sha256": "39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7",
+  "source_sha256": "39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7",
+  "source_unchanged": true,
+  "single_variable": "IpDrv.TcpNetDriver InitialConnectTimeout180to15",
+  "runtime_verified": false
+}

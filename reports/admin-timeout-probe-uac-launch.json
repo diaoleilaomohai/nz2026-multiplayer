@@ -1,0 +1,16 @@
+{
+  "At": "2026-12-03T23:08:12.6657240+08:00",
+  "ControllerPid": 31580,
+  "ControllerCreated": "2026-12-03T23:08:12.6463028+08:00",
+  "Mode": "Ordinary",
+  "Seconds": 600,
+  "SourceCatalog": true,
+  "experimentalSingleOwnerUi": true,
+  "observeOldDsUdp": false,
+  "timeoutCausalityProbe": true,
+  "InitialConnectTimeout": 15,
+  "ConfigSha256": "bfe5bed5f94bf52c1b3dbb4dcd4f3ea8ca14fcdaded2f8793b326c6ce6228c86",
+  "CandidateSha256": "0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c",
+  "AdminLaunch": "Normal RunAs",
+  "RuntimeVerified": false
+}

@@ -1,0 +1,133 @@
+{
+  "project": "COOP26",
+  "level": "Workspace config source-layer evidence; effective in-process config is not yet observed",
+  "files": [
+    {
+      "path": "sandbox\\host-pve-01\\Client\\TGame\\Config\\DefaultEngine.ini",
+      "sha256": "92f31eabbbc0da067746968c43dc9728aa2dcd25f8ef021a1bb160fa99fa1f96",
+      "selected": [
+        {
+          "line": 3,
+          "section": "[Configuration]",
+          "text": "BasedOn=..\\Engine\\Config\\BaseEngine.ini"
+        },
+        {
+          "line": 500,
+          "section": "[UTGame.TGOnlineSubsystem]",
+          "text": "bMultiThreadPing=true"
+        }
+      ]
+    },
+    {
+      "path": "sandbox\\host-pve-01\\Client\\TGame\\Config\\DefaultEngineG4WLive.ini",
+      "sha256": "aff1c601a8645b55b94f674bfe29802b90852297633c0aa6a02198f20f9bef65",
+      "selected": [
+        {
+          "line": 2,
+          "section": "[Configuration]",
+          "text": "BasedOn=..\\TGame\\Config\\DefaultEngine.ini"
+        }
+      ]
+    },
+    {
+      "path": "sandbox\\host-pve-01\\Client\\TGame\\Config\\DefaultEngineG4WLiveDedicatedServer.ini",
+      "sha256": "357d2eb6ee7ce9feb4fffb3f31bc6efffef1aa97527105f88bc0c20868eb921a",
+      "selected": [
+        {
+          "line": 2,
+          "section": "[Configuration]",
+          "text": "BasedOn=..\\TGame\\Config\\DefaultEngine.ini"
+        }
+      ]
+    },
+    {
+      "path": "sandbox\\host-pve-01\\Client\\TGame\\Config\\DefaultEngineGameSpy.ini",
+      "sha256": "d2392a05231495f2802f213667095227d787b9a88a03145a72edd38fccc596bd",
+      "selected": [
+        {
+          "line": 2,
+          "section": "[Configuration]",
+          "text": "BasedOn=..\\TGame\\Config\\DefaultEngine.ini"
+        }
+      ]
+    },
+    {
+      "path": "sandbox\\host-pve-01\\Client\\TGame\\Config\\DefaultEnginePC.ini",
+      "sha256": "8e1ea82501ac61d6356a38d8f1dbd9059fa226a31cb566234fbe4686c5c9203c",
+      "selected": [
+        {
+          "line": 2,
+          "section": "[Configuration]",
+          "text": "BasedOn=..\\TGame\\Config\\DefaultEngine.ini"
+        }
+      ]
+    },
+    {
+      "path": "sandbox\\host-pve-01\\Client\\TGame\\Config\\DefaultEnginePIB.ini",
+      "sha256": "09e7be370769a47006c2289096a5254f675d5f3d76412a8019611dc2aac1aaf3",
+      "selected": [
+        {
+          "line": 2,
+          "section": "[Configuration]",
+          "text": "BasedOn=..\\TGame\\Config\\DefaultEngine.ini"
+        }
+      ]
+    },
+    {
+      "path": "sandbox\\host-pve-01\\Client\\TGame\\Config\\DefaultEngineUDK.ini",
+      "sha256": "5c77f17b8e1e6a88ecf8e43a163d824e4e90027cb3ff7d4c7c4b6a97f9875232",
+      "selected": [
+        {
+          "line": 2,
+          "section": "[Configuration]",
+          "text": "BasedOn=..\\Engine\\Config\\BaseEngine.ini"
+        }
+      ]
+    },
+    {
+      "path": "sandbox\\host-pve-01\\Client\\TGame\\Config\\DefaultTGNet.ini",
+      "sha256": "f176691e5b8caec6fbb85fd403b806bd614768ff31fe36809855c3580c468330",
+      "selected": []
+    },
+    {
+      "path": "sandbox\\host-pve-01\\Client\\Engine\\Config\\BaseEngine.ini",
+      "sha256": "39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7",
+      "selected": [
+        {
+          "line": 17,
+          "section": "[Engine.Engine]",
+          "text": "NetworkDevice=IpDrv.TcpNetDriver"
+        },
+        {
+          "line": 240,
+          "section": "[Engine.DemoRecDriver]",
+          "text": "ConnectionTimeout=15.0"
+        },
+        {
+          "line": 241,
+          "section": "[Engine.DemoRecDriver]",
+          "text": "InitialConnectTimeout=30.0"
+        },
+        {
+          "line": 402,
+          "section": "[IpDrv.TcpNetDriver]",
+          "text": "ConnectionTimeout=15.0"
+        },
+        {
+          "line": 403,
+          "section": "[IpDrv.TcpNetDriver]",
+          "text": "InitialConnectTimeout=180.0"
+        },
+        {
+          "line": 417,
+          "section": "[IpDrv.TcpNetDriver]",
+          "text": "NetConnectionClassName=\"IpDrv.TcpipConnection\""
+        }
+      ]
+    }
+  ],
+  "all_paths_read_only": true,
+  "proposal": "Mutate only BaseEngine IpDrv.TcpNetDriver InitialConnectTimeout180 to15 under stopped isolated instance; package/endpoint/account unchanged; exact-match rollback after the bounded causal run",
+  "positive_interpretation": "If Character/EndMatch/UDP-release shift by approximately165seconds, this links the failure timing to selected network-driver initial-connect timeout. It is not a playable-world repair.",
+  "negative_interpretation": "Unchanged180seconds is ambiguous between wrong/effectively overridden config source and a different timeout cause; do not call it proof that no initial connection waits."
+}

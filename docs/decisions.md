@@ -36,7 +36,7 @@
 | D30 | 人物阶段晚到已实测，下一收窄UI开局状态路径而非继续归咎未初始化 | 有效probe-v3收正控/NM2/guard前local0，约180/181秒后普通人物timer与Real回调到达，随后仍423d/a213；释放7777后约65%loading，无HUD/未观察回房，383.327s精确清理通过。不能再说人物阶段没执行或localfalse唯一根因；聚焦PBP UIStartMatch→SetPlayerInMatch/ConnectDSFailed真实分支，最小hostUI适配仅准备，不强制加载/不泛PC或guard，先完整结果Git |
 | D31 | 仅当前单owner私有UI分支对照，wrapper持续核实验边界，不能升产品remote guard | 原探针guardLocal0使当前UI StartMatch/SetInMatch块不走，人物晚回调仍失败；候选只两PBPguard NM2/3共36B，保loader/diag。1024/AST-CFG-context/独立byteexact通过，wrapper只读私DB1账号/每秒核owner/member/smoke/无第二game，22:22:32获授权正常RunAs600。UIRoot共享/重复StartMatch幂等未证，产品须严格host identity；真实可玩HUD/任务/持续监听才验，不靠无a213/InMatch |
 | D32 | UI实验只改变失败呈现后，先有限loopback端点只收观察，不猜协议/改timeout | hostUI无a213却仍180s晚Char/183sStats、7777释放/回房，无HUD/计时，395.188s清理通过。GetDSDirectPing实际用原SAP/nativeEcho字符串/180配置不足以定位transport/native因果；下一仅65008 localhost noresponse observer方案，来源归属held游戏/有限时间/lenhash分类，不发包/伪握手/系统抓流量/留payloadkey，先独立review，无新GUI或功能候选调度 |
-| D33 | 65008实测阴性后，下一仅隔离连接超时单变量时间诊断 | observer提前start66.269s identity/bound就绪并覆盖358.813s，归属/unknown UDP均0、TCP采样[]，180s人物/183s统计和失败结算仍在；只排除本端点窗口UDP到达，不泛全网或native根因。root选择sandbox有效InitialConnectTimeout180→15，保包/endpoint/其他值，先core/runtime确认配置覆盖层/单行diff/备份回滚及无实例，再调单轮时序实验；非功能修复、不界面bypass，当前未修改/未GUI |
+| D33 | 65008实测阴性后，下一仅隔离连接超时单变量时间诊断 | observer提前start66.269s identity/bound就绪并覆盖358.813s，归属/unknown UDP均0、TCP采样[]，180s人物/183s统计和失败结算仍在；只排除本端点窗口UDP到达，不泛全网或native根因。root选择sandbox InitialConnectTimeout180→15，保包/endpoint/其他值；配置层/单行diff独立review和23:05 apply-restore-apply已通过，23:08 controller31580已启动/实际结果待证。主要对照22:22同observeroff hostUI180秒基线，提前165秒仅支持timer依赖；非修复、不界面bypass，结束恢复180 |
 
 ## 当前待验证假设
 

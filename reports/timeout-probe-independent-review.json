@@ -1,0 +1,29 @@
+{
+  "project": "COOP26",
+  "status": "Independent candidate/source-layer review passed; runtime owner apply-restore-apply and scoped preflight passed; engine result pending",
+  "candidate_sha256": "bfe5bed5f94bf52c1b3dbb4dcd4f3ea8ca14fcdaded2f8793b326c6ce6228c86",
+  "original_sha256": "39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7",
+  "implementation_sha256": "0643f8dde63efd9bcee0eb2b938059e2b5009de1423b9ff0964f67879b23678f",
+  "checks": [
+    "Both artifacts independently decoded with original codec; only UTF16plaintext line403 differs180to15",
+    "IpDrv section verified; DemoRec30 and every other line exactly preserved, BOM/encoding roundtrip exact",
+    "Candidate encrypted container independently roundtrips to exact expected plaintext",
+    "Workspace target/ancestors physical and independent from source; both current/source equal original at review",
+    "Current package0baba unchanged; no endpoint/account/map or Playerprobe change",
+    "Prepare/deploy exact current-state and replacement hashes fail closed and source readback verifies",
+    "Source-layer report confirms DefaultEngine inheritance and no selected Enginevariant timeout override"
+  ],
+  "source_layer_evidence": "core/reports/timeout-config-layer-static.json",
+  "predictions": {
+    "positive": "Existing232/233/423d/listener-release timeline moves approximately165seconds earlier, supporting dependence on selected initial-connect timer; this is not a fix",
+    "negative": "Stays180seconds: ambiguous config effectiveness or another timer; do not conclude no network wait"
+  },
+  "limits": [
+    "Effective in-process config not directly observed",
+    "stopped-confirmed flag is supplied by runtime owner after exact process cleanup; source alone does not inspect processes",
+    "Original/save/network global settings are unchanged"
+  ],
+  "deployment_evidence": "reports/timeout-probe-preflight.json",
+  "comparison_baseline": "UI-only run222232-697, observeroff: start22:23:38; Character180s/ClientStat183s",
+  "scope": "TimeoutCausalityProbe retains single-owner UI package0baba and disables oldDS observer; only Base IpDrv initial timeout changes180to15"
+}

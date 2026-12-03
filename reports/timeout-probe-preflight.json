@@ -1,0 +1,22 @@
+{
+  "At": "2026-12-03T23:05:24.0573872+08:00",
+  "Level": "Stopped workspace one-value config diagnostic ready; no game launched",
+  "ApplyRestoreApplyPassed": true,
+  "ExactOriginalRollbackVerified": true,
+  "ValidationPassed": true,
+  "TimeoutProbe": {
+    "endpoint_observer_disabled": true,
+    "section": "IpDrv.TcpNetDriver",
+    "before": 180,
+    "purpose": "Causal timing diagnostic; faster failure is not PVE success",
+    "config_sha256": "bfe5bed5f94bf52c1b3dbb4dcd4f3ea8ca14fcdaded2f8793b326c6ce6228c86",
+    "property": "InitialConnectTimeout",
+    "package_unchanged": true,
+    "after": 15
+  },
+  "experimentalSingleOwnerUi": true,
+  "ObserveOldDsUdp": false,
+  "SourceConfigUnchanged": true,
+  "SourcePackageUnchanged": true,
+  "RuntimeVerified": false
+}

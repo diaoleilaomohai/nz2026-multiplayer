@@ -14,13 +14,16 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 [原包同图普通房间对照](../reports/original-room-control-runtime-summary.json)真正进入Map540/Mode260/Sub4097普通PVE世界/HUD/下水道任务，计时28:42→26:55，非练习；319.788s精确清理/独立无残留/原save原包不变。listen v2/v3仍加载失败（矩阵E41/E46），目录WalkDir不follow junction造成的旧falsemissing已更正（E40）；不可再当素材缺失。尚无原生DS、双客户端同局、共享AI/伤害/死亡/进度成功。
 
-1. root已选下一最小区分实验：仅sandbox有效配置`InitialConnectTimeout`180→15，包/endpoint不动，比较人物callback/ClientMatchStat/端口释放是否相应提前；先由core/runtime确认配置覆盖层、精确单变量diff/备份回滚/无活动实例，再向root交可审阅方案，当前未修改/未新GUI。此为时间因果诊断，非功能修复，不界面bypass；阴性也不能证明该配置已被active driver读取。
+1. **timeout单变量诊断23:08已启动，实际时序/清理/恢复待证。** [启动](../reports/admin-timeout-probe-uac-launch.json)23:08:12/controller31580、Ordinary600/SourceCatalog/strict1owner/observer off，`RuntimeVerified=false`。[配置层9文件](../core/reports/timeout-config-layer-static.json)/[独立review](../reports/timeout-probe-independent-review.json)/[preflight](../reports/timeout-probe-preflight.json)已完成：23:05:23仅物理workspace BaseEngine `[IpDrv.TcpNetDriver]` line403 InitialConnectTimeout180→15，SHA`bfe5bed5f94bf52c1b3dbb4dcd4f3ea8ca14fcdaded2f8793b326c6ce6228c86`；[restore](../reports/timeout-probe-restore.json)精确回原`39a3596b…e4750a7`后[reapply](../reports/timeout-probe-apply.json)，DemoRec30/其他行/UTF16BOM、包0baba/endpoint/账号均不变，原源config/包不变。wrapper `TimeoutCausalityProbe`要求strict1owner、observer off、exact config/package。主要比较同observer off的22:22 hostUI180秒基线，22:52 observer-on只旁证；人物/统计/7777释放约提前165秒支持timer依赖，仍非功能修复。若仍180秒，effective config未直读使阴性有歧义，不能排除网络等待；勿热改/另起GUI，结束精确恢复180。
 2. core继续[有界nativePing静态证据](../core/reports/pingds-endpoint-static.json)；[copied配置](../reports/runtime-netdriver-config-static.json)中的TcpNetDriver/180并不证明实际transport/active driver或native因果。65008阴性不支持继续盲猜旧endpoint实发或直接改广告端口；不压ping、伪握手/ready或系统抓流量。
 3. 每个稳定实测节点由docs形成最小allowlist并正常commit/push/SSH复核，不等下一候选；root只指挥。只有主机真正进图/持续监听/NetMode有证据后，才恢复真实成员/endpoint/token并做双端，不能关smoke即称多人。
 
+[LocalPlayer接口静态补证](../core/reports/local-player-interface-static.json)仅备后续观测：CreatePlayer非exec且会创建额外LocalPlayer，现nativeLocal0不足以盲调或强写Pawn/GRI。当前不改包/decoder/console，继续单变量timeout。
+
 ## 当前物理状态与回滚
 
-- 运行壳：`sandbox/host-pve-01`。实体overlay当前 **single-owner-host-ui-v1**，hash`0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c`；observer轮22:59:01独立无残留，此后未调新GUI。回滚为sandbox/zone-probes-v3的f3fd…31a8c，替换仍先向runtime核实停机。禁止回退部署旧ac9f/9887探针。
+- 运行壳：`sandbox/host-pve-01`。实体overlay当前 **single-owner-host-ui-v1**，hash`0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c`；observer轮已清理，23:08 timeout诊断已有启动记录，当前勿替换。回滚为sandbox/zone-probes-v3的f3fd…31a8c，替换仍先向runtime核实停机。禁止回退部署旧ac9f/9887探针。
+- workspace `Client/Engine/Config/BaseEngine.ini` 当前为timeout15候选bfe5…6228c86，**不是默认180**；sandbox/timeout-probe-v1保存候选/原backup/manifest，仅[工具](../host/prepare-timeout-probe.py)可exact-state恢复，私候选/backup不入Git。[apply/restore验证](../reports/timeout-probe-preflight.json)不等游戏读取生效；下一运行需`TimeoutCausalityProbe`单owner/observeroff/exact包配置预检，结束恢复180/核原source哈希。
 - 原包hash `3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b`，位于原安装 `E:\夸克\NZ2026\本体\NZ26`；从未用实验覆盖原包/个人save。工作区`CookedPC`指向物理overlay，原源junction保留`CookedPC.source-link`，其他素材仍只读联接。
 - [overlay脚本](../host/prepare-cooked-overlay.ps1)仅在停机下操作精确工作区junction；Restore只移除junction本身/还原source-link，**禁止递归删除或写穿资源目标**。脚本Prepare默认v2，是历史准备入口，当前hostUI以[专门部署记录](../reports/host-ui-candidate-deployment.json)及本轮启动hash为准，勿为查状态重跑Prepare。
 - 测试账号`COOP26_baseline`当前隔离UIN100001；preflight历史100003不可硬编码复用。workspace `player_level`曾插入一行level100/exp9574910作成熟进度对照，备份仅sandbox，[工具](../host/set-test-account-level.py)/[记录](../reports/mature-level-comparison.json)可精确恢复。本轮越过练习门槛，不证明等级是唯一原因；原个人档案未改，不让用户刷练习。
@@ -57,7 +60,7 @@ C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pws
 
 ## Git与可执行接力
 
-用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已push并SSH精确复核为`120bcafb5f17b8a8c85cd8c43bfb2ae028cf4625`（observer最终源码/fixture/review及有界侦察，15files/170479B），前一`9572687`为hostUI完整失败；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
+用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已push并SSH精确复核为`5853c34f0e1a0b21db36ba1c165ddf1501fbe4b4`（observer真实阴性/完整清理，10files/151956B），`120bcaf`为最终源码/fixture/review，`9572687`为hostUI完整失败；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
 
 仅纳明确allowlist源码/文档/精简证据；不纳sandbox、原包/115MB候选/回滚、DB/save、deps/wheel、54MB解包、截图/完整日志/个人全局AGENTS。ignore已核查不替代实际暂存/敏感/大小审查。不要为每个文字改动单独commit，按实质节点提交。[工程规则](development.md)。
 
