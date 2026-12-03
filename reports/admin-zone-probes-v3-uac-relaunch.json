@@ -1,0 +1,8 @@
+{
+  "At": "2026-12-03T22:05:18.5495815+08:00",
+  "ControllerPid": 8132,
+  "ControllerCreated": "2026-12-03T22:05:18.5237893+08:00",
+  "Wrapper": "sandbox/zone-probes-v3/run-controller.ps1",
+  "OriginalControllerPid": 31856,
+  "Purpose": "Capture any startup exception while using the same reviewed baseline and candidate"
+}

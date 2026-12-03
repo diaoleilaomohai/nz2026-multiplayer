@@ -33,6 +33,7 @@
 | D27 | 先核动态UI StartMatch再部署；阻断解除后授权同图受控v3测试 | v3三body同长/2048全byte×local/原native语义/VM+jump/独立byteexact通过；实际TGGfxUISceneClient.StartMatch完整VM1965无travel/NetMode访问，解除原唯一阻断。只扩mode2 localPC现有init，保DS1/remote3，无强写/泛guard/UIbypass。用户可配合，runtime获停机实体overlay部署+Ordinary600/SourceCatalog/100级/Map540；实际HUD/人物日志/监听仍待本轮，不当组件通过等于修复，不纳依赖/展开包 |
 | D28 | v3同样失败且Warn不可见后，先补实际初始化观测，不继续扩大guard | v3约40%加载→423d/a213同v2失败body→临时7777释放→回房，367.601s精确清理/原save原包不变。10Warn/native abslog未观测不等函数未执行；窄host init未解决，具体阶段仍不可见。下一先只读核查authenticated ZONE numeric诊断的no-store路径与精简标记，独立review后再候选，不泛guard/不盲重试 |
 | D29 | 数值探针修正必须完整执行结构闭环，先定稿审阅再部署 | 旧ac9f context少1复制前阻断；9887更正后真实收-229260/-2302/-2390却因可达rootNone风险受控停，无加载成败，入口Local0又在Super前不能推guard0。f3fd探针把report后立即Return/padding不可达、-239移Super后guard紧前；4096/CFG/全root-child四坐标/精确mask与独立专家review闭环后22:01停机部署，无新增功能guard。旧错/覆盖缺漏/实测信号均保留，未新运行，待明确单轮诊断 |
+| D30 | 人物阶段晚到已实测，下一收窄UI开局状态路径而非继续归咎未初始化 | 有效probe-v3收正控/NM2/guard前local0，约180/181秒后普通人物timer与Real回调到达，随后仍423d/a213；释放7777后约65%loading，无HUD/未观察回房，383.327s精确清理通过。不能再说人物阶段没执行或localfalse唯一根因；聚焦PBP UIStartMatch→SetPlayerInMatch/ConnectDSFailed真实分支，最小hostUI适配仅准备，不强制加载/不泛PC或guard，先完整结果Git |
 
 ## 当前待验证假设
 

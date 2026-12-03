@@ -4,7 +4,15 @@
 
 ## 当前结论与下一动作
 
-**当前probe-v3已22:02:31启动controller31856，Ordinary600/SourceCatalog活动中。** 用户明确“可以，现在测试”，[启动](../reports/admin-zone-probes-v3-uac-launch.json)hash`f3fd30688770467f2d2cf9ea3279bb8e229e84700ba988b527594fac75c31a8c`；[组件](../core/reports/zone-diagnostics-v3-verification.json)/[独立review](../reports/zone-probes-v3-independent-review.json)/[22:01:26停机部署](../reports/zone-probes-v3-deployment.json)已全闭环：report后Return/padding全不可达，-239移Super/setup后VM278/guard288紧前且仅UIClient非None，9scripts1093B精确mask/VM+jump/移动root-child四坐标/4096cases通过。纯诊断无新功能guard，原包未改；实际正控/guard前local值/功能/清理待runtime，不另起GUI或热改，不凭启动抢功能成功。
+**有效probe-v3 run220518-913已受控清理，无活动实例。** [重起记录](../reports/admin-zone-probes-v3-uac-relaunch.json)22:05:18 controller8132→entry38240→game36868/窗口1050898 held/mapping核验；原[31856启动](../reports/admin-zone-probes-v3-uac-launch.json)未进engine/无报告、原因未得，不是功能失败。22:06:20 map540 start、26 -229260/-2302/-2390（guard紧前）各一次；**22:09:20 -232=2普通/nonchallenge人物timer分支、21 -233=2 RealCharacter回调晚到**。不能把早期缺失延续为人物未执行，也不能把localfalse单项定根因。
+
+22:09:23统计423d、30失败a213同default0/127.0.0.1:65008；22:10:35 owned7777已释放，仍约65%加载，**无可玩HUD/未观察实际回房，本轮不能抄旧回房**。[简报](../reports/zone-probes-v3-runtime-summary.json)/[raw](../reports/admin-ordinary-20261203-220518-913.json)/[stop](../reports/owned-stop-admin-ordinary-20261203-220518-913.json)确认22:11:37held stop/42finally，383.327s/348样本、独立全空、原save/原包未变。协议简报仅len/hash+必要非敏感字段，不发布完整payload/会话key；晚到180秒/配置180不证明native根因。
+
+下一root已批准**单owner私有hostUI实验**：保现诊断+loader完全不变，仅两个PBP UIguard将NM2/3带入原StartMatch+OnlineRequest_SetInMatch；候选构建中未ready。UIClient为static UIRoot共享对象，不隔离remote，所以仅当前1owner/smoke私有实验，不能称产品remote安全guard，后续多人必须严格host identity/成员endpoint。最小源码/组件/独立review稳定再root调度，不强制loading/不泛全PC/不UIbypass。
+
+f3fd…31a8c的[组件](../core/reports/zone-diagnostics-v3-verification.json)/[独立review](../reports/zone-probes-v3-independent-review.json)/[部署](../reports/zone-probes-v3-deployment.json)已全闭环，Return/padding不可达、-239VM278紧邻guard288/UIClient非None、9scripts1093B/VMjump/四坐标/4096cases，无新功能guard，原包未改；当前guard邻近local0只该次事件，不泛全部PC或扩大guard。PVE功能/加载结果/结束清理未验，勿另起GUI/UAC或热改，不凭标记/7777抢成功。
+
+相较旧probe-v2入口值，本轮-239在Super/setup后的真正guard紧前，**可证此PC该次guard不满足IsLocalPC条件**；仍不能推无LocalPlayer/所有PC或后续值。旧入口false不能推guard的撤回推论只适用于旧包，位置不同要分开记。
 
 probe-v2受控中止历史/真实信号保留：[最终简报](../reports/zone-probes-v2-runtime-summary.json)、[原报告](../reports/admin-ordinary-20261203-214731-539.json)、[精确stop](../reports/owned-stop-admin-ordinary-20261203-214731-539.json)。988781…741b39于21:47:31起，21:48:44room/47 map540 start、52 -229260/-2302/-2390入口PBP；49:13 stop，106.623s/96样本独立全空/原save原包未变。不是无开局/从未运行，**无加载成败/可玩世界/PVE结论**；Return前rootNone潜在VM Result风险未证引擎后果，旧尺寸/真值审阅缺漏保留，由[padding更正](../core/reports/zone-padding-correction.json)关闭。
 
@@ -12,7 +20,7 @@ probe-v2受控中止历史/真实信号保留：[最终简报](../reports/zone-p
 
 最新 [v3运行简报](../reports/local-host-v3-runtime-summary.json)、[原报告](../reports/admin-ordinary-20261203-211333-335.json)、[精确stop](../reports/owned-stop-admin-ordinary-20261203-211333-335.json)：Map540/mode260/sub4097，21:14:49真实start；21:17:52统计423d、21:17:59失败a213与v2 body相同。owned7777仅21:15:52/21:17:22见、21:18:22释放，21:19:15回房，target55108全334样本0。10Warn前缀/native abslog未观测，**不等函数未执行**，实际人物初始化阶段仍不可见。367.601s后held game退出/归属明确/cleanup0，独立进程/TCP/UDP全空，原save/原包未变。
 
-1. probe-v3已完整review/停机部署；下一root明确协调用户后才新Ordinary600/SourceCatalog/Map540单轮诊断。先看-229正控和入口-230NM，再看Super后guard前-239（缺失可为UIClientNone，不等false）；-231/-232/-233依各分支解释，不扩大功能guard。记录真实值/PC事件/所有ownedUDP与加载结果，精确结束/原包save核验。当前稳定静态+实测历史节点先Git，不等下一功能结果，不盲UIbypass/URL端口。
+1. 完整probe-v3结果/清理先Git；下一单owner私有hostUI候选只改两PBP UIguard NM2/3，保diag/loader，不扩大到所有初始化。收组件/独立review/host限制/回滚后root调度；UIRoot共享无remote隔离、非产品安全guard，后续另严格host identity。不得再称人物未执行/localfalse唯一根因，不强制loading/不UIbypass，同Map540/账号/sourcecatalog控制变量，不等全功能才保存证据。
 2. 结合原包/v2/v3同图对照，使OnlineDS/PlayerController/GRI/加载阶段可观测。NetMode2不走原本地初始化而走DSPing、loader缺OnlineDS是静态强线索，**未证根因、未修复**；告警不可见不能排除函数执行。
 3. 新GUI必须先向root/runtime取得实时调度与唯一实例状态。主机正常进图/持续监听与NetMode有证据后，才进入真实双客户端；非smoke成员/token问题仍独立待解，不能关smoke就宣称多人。
 
