@@ -1,0 +1,18 @@
+{
+  "At": "2026-12-03T23:29:24.5085459+08:00",
+  "ControllerPid": 27208,
+  "ControllerCreated": "2026-12-03T23:29:24.4751249+08:00",
+  "Seconds": 600,
+  "SourceCatalog": true,
+  "experimentalSingleOwnerUi": true,
+  "observeOldDsUdp": false,
+  "timeoutCausalityProbe": false,
+  "objectStateDiagnostics": true,
+  "BaseEngineInitialConnectTimeout": 180,
+  "CandidateSha256": "b18d0d6b85cffc3d04aa8fd1a577094daee9ae5f272f3a710c718938bcb59e17",
+  "MaskKey": -239,
+  "MaskItem": "PRI.PlayerID",
+  "ModeStageItem": "parsed TGPRI.Uin;zero unassociated",
+  "AdminLaunch": "Normal RunAs",
+  "RuntimeVerified": false
+}

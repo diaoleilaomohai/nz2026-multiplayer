@@ -242,6 +242,33 @@ the independent native ping endpoint path is in `pingds-endpoint-static.json`;
 its protocol and 180-second timeout cause remain unproved. Runtime is preparing
 a narrowly scoped no-response loopback65008 observer before any endpoint change.
 
+The completed narrow observer run covered the real start and entire 180-second
+failure with UDP65008 packets0/rejected0 and no sampled owned TCP65008 rows.
+This does not support direct endpoint alignment; brief TCP or other endpoints
+remain outside that negative evidence. The single-value BaseEngine timeout15
+experiment also retained the original Character180s/ClientStat182s timing; the
+original180 config was exactly restored after cleanup. Its effective in-process
+value was not observed, so this is not proof against every driver timeout.
+
+The next bounded object-state diagnostic candidate is
+`b18d0d6b85cffc3d04aa8fd1a577094daee9ae5f272f3a710c718938bcb59e17`,
+238 differing bytes in three scripts relative to the UI-only candidate.
+SetLightEnvironment retains every NM stage key/value, but item becomes parsed
+this-PC TGPRI.Uin (zero if absent/unparsable). ShowMoveStats now reports key-239,
+item this-PC PRI.PlayerID and seven-bit mask: Player, LocalPlayer cast, Pawn,
+PRI, GRI, first-player flag and initial-complete flag. Its two call positions
+are PBP guard-adjacent and immediately after the existing late -233 report;
+the latter precedes the original initial-complete true assignment. Positive
+control -229 remains map540/mode260. Same-self call ordering and nonzero matching
+identities are required before comparing phases; zero identity is unassociated,
+and these IDs are not native object addresses. Core checks768 nullable/type/world
+states and12288 byte-NetMode/identity cases plus full AST/CFG/context/reference
+budgets. No state writes, objects, exec bindings or timers are added. The runtime
+owner's fixed-artifact review also passed131 independent mask/null/type cases,
+serialized property types and exact whole-package reconstruction in
+`../../reports/object-state-independent-review.json`. The candidate is eligible
+for the bounded diagnostic run; actual engine results remain pending.
+
 Keys identify InitGame positive control (-229), PBP NetMode (-230), PBP actual
 local-controller state (-239), ServerLoad query failure (-231), ordinary
 CharacterProcessing timer branch (-232), and RealCharacterProcessing (-233).

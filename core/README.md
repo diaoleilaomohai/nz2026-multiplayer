@@ -210,3 +210,12 @@ cases and exact AST/CFG/context/mutation scope. This is a private one-owner
 experiment: UIRoot's shared UI object cannot isolate future remote controllers,
 so its gate is not a product multiplayer identity rule. See
 `reports/host-ui-experiment-rationale.json`; UI InMatch alone is not world success.
+
+`build_object_state_diagnostics.py` reuses the same two no-store helper templates
+to inspect Player/LocalPlayer/Pawn/PRI/GRI/first-player/initial-complete state at
+the existing PBP guard and late RealComplete sites. Key -239 now carries a
+seven-bit mask with PRI.PlayerID as item; NM stage items carry parsed PC UIN,
+while InitGame's map540 positive control is unchanged. Zero/mismatched identity
+must not be combined across observations. Only three scripts change, with safe
+null contexts and Return before reference padding; no object or gameplay state
+is created or forced. See `reports/object-state-diagnostics-verification.json`.

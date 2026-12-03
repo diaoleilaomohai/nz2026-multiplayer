@@ -1,0 +1,100 @@
+{
+  "project": "COOP26",
+  "level": "Read-only two-time controller object diagnostics; engine outcome pending",
+  "source_sha256": "3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b",
+  "base_host_ui_sha256": "0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c",
+  "candidate_sha256": "b18d0d6b85cffc3d04aa8fd1a577094daee9ae5f272f3a710c718938bcb59e17",
+  "bytes": 115973244,
+  "different_bytes_from_host_ui": 238,
+  "helpers": [
+    {
+      "function": "TGPlayerController.SetLightEnvironment",
+      "script_offset": 15744375,
+      "storage": 145,
+      "vm": 233,
+      "padding": {
+        "unreachable_none_constants": 6,
+        "nops": 1,
+        "return_before_padding": true
+      },
+      "item": "this PC's TGPRI.Uin parsed as int",
+      "value": "actual NetMode"
+    },
+    {
+      "function": "TGPlayerController.ShowMoveStats",
+      "script_offset": 15879437,
+      "storage": 397,
+      "vm": 501,
+      "padding": {
+        "unreachable_none_constants": 0,
+        "nops": 159,
+        "return_before_padding": false
+      },
+      "item": "this PC's PRI.PlayerID",
+      "value": "seven-bit object-state mask"
+    }
+  ],
+  "late_callsite": {
+    "function": "TGPlayerController.RealCharacterProcessingComplete",
+    "script_offset": 15668020,
+    "mutation_storage": [
+      94,
+      104
+    ],
+    "phase": "immediately after existing -233, before initial-complete true write"
+  },
+  "mask_key": -239,
+  "mask_bits": {
+    "0": "Player != None",
+    "1": "LocalPlayer(Player) != None",
+    "2": "Pawn != None",
+    "3": "PlayerReplicationInfo != None",
+    "4": "WorldInfo.GRI != None",
+    "5": "UTGameReplicationInfo(WorldInfo.GRI).bFindFirstPlayer; null/cast failure defaults false",
+    "6": "bInitialProcessingComplete (late site is before its original true assignment)"
+  },
+  "phase_association": "PBP entry -230(UIN,NM) precedes existing guard-adjacent mask(PlayerID,state). Late -233(UIN,NM) immediately precedes mask(PlayerID,state). Do not merge controller observations when either identity is zero or the identities disagree.",
+  "identity_limit": "UIN/PlayerID plus exact same-self helper call ordering associates observations for this single-owner experiment; these are not native object addresses. An empty identity cannot prove that two observations describe the same controller.",
+  "report_item_change": "All SetLightEnvironment NM stage items become parsed PC.TGPRI.Uin (0 when absent/unparsable), not map540; InitGame positive control stays item540/key-229.",
+  "all_function_headers_tables_vm_storage_unchanged": true,
+  "no_property_writes_added": true,
+  "no_new_helper_or_exec_binding": true,
+  "no_tick_timer_added": true,
+  "required_runtime": "Existing single-owner UI experiment guard; original180 config restored; no endpoint observer and no new functional state changes",
+  "native_world_verified": false,
+  "two_client_pve_verified": false,
+  "passed": true,
+  "at_utc": "2026-12-03T15:27:06.684410+00:00",
+  "runner": "core/test_object_state_diagnostics.py",
+  "nullable_state_cases": 768,
+  "byte_netmode_identity_cases": 12288,
+  "independent_execution_structure": [
+    {
+      "function": "TGPlayerController.SetLightEnvironment",
+      "actual_object_reference_operands": 22,
+      "all_context_extents_verified": true,
+      "reachable_roots": "Context report then void Return",
+      "no_writes_or_array_mutations": true,
+      "all_reference_padding_unreachable": true
+    },
+    {
+      "function": "TGPlayerController.ShowMoveStats",
+      "actual_object_reference_operands": 26,
+      "all_context_extents_verified": true,
+      "reachable_roots": "Context report then void Return",
+      "no_writes_or_array_mutations": true,
+      "all_reference_padding_unreachable": true
+    }
+  ],
+  "exact_three_script_mutation_allowlist_verified": true,
+  "original_headers_tables_parameters_tails_and_other_bytes_unchanged": true,
+  "original_initial_complete_assignment_untouched": true,
+  "every_added_state_access_has_full_null_context": true,
+  "native_semantics_crosscheck": {
+    "integer_shift": 148,
+    "string_to_int": 74,
+    "shift_original_function": "TGOnlineClient.GetClientCustonRedBadgeBit",
+    "string_int_existing_positive_control": "TGGame.InitGame NZLocalRoom ParseOption cast"
+  },
+  "original_source_unchanged": true
+}

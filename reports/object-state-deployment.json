@@ -1,0 +1,14 @@
+{
+  "At": "2026-12-03T23:27:49.0895214+08:00",
+  "Candidate": "object-state-v1",
+  "CandidateSha256": "B18D0D6B85CFFC3D04AA8FD1A577094DAEE9AE5F272F3A710C718938BCB59E17",
+  "OverlayPhysical": true,
+  "RuntimeCount": 0,
+  "BaseEngineOriginal180Sha256": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+  "OriginalPackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SingleOwnerRequired": true,
+  "EndpointObserverDisabled": true,
+  "Rollback": "sandbox/host-ui-candidate-v1/UTGame.host-ui.u",
+  "IndependentReview": "reports/object-state-independent-review.json",
+  "RuntimeVerified": false
+}

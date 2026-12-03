@@ -1,0 +1,48 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-03T15:26:50.396060+00:00",
+  "passed": true,
+  "level": "Independent fixed-artifact controller state diagnostic review; runtime pending",
+  "candidate_sha256": "b18d0d6b85cffc3d04aa8fd1a577094daee9ae5f272f3a710c718938bcb59e17",
+  "base_host_ui_sha256": "0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c",
+  "changed_bytes": 238,
+  "exact_three_script_mask": true,
+  "all_headers_tables_formals_and_other_bodies_unchanged": true,
+  "nullable_mask_independent_checks": 131,
+  "helpers": [
+    {
+      "function": "TGPlayerController.SetLightEnvironment",
+      "storage": 145,
+      "vm": 233,
+      "immediate_void_return": true,
+      "all_context_skips_verified": true,
+      "report_only_reachable": true,
+      "no_added_state_assignment": true
+    },
+    {
+      "function": "TGPlayerController.ShowMoveStats",
+      "storage": 397,
+      "vm": 501,
+      "immediate_void_return": true,
+      "all_context_skips_verified": true,
+      "report_only_reachable": true,
+      "no_added_state_assignment": true
+    }
+  ],
+  "late_phase": {
+    "nm_report_vm": 111,
+    "mask_vm": 126,
+    "initial_true_assignment_vm": 189,
+    "assignment_unchanged": true
+  },
+  "native_semantic_crosscheck": "Shipped GetClientCustonRedBadgeBit actualNative158/148 matches embedded OR/leftshift source. Cast74 is the existing working ParseOption-to-int path in InitGame.",
+  "safety": "Object fields use full typed EX_Context; failed TGPRI/UTGRI casts are not dereferenced; first-player defaults false. Helpers execute report then immediate void Return, with no reachable literal fillers, Tick, timer or state write.",
+  "interpretation": [
+    "NM-stage item becomes TGPRI.Uin as int, absent/unparsable0; InitGame map540 positive control remains unchanged.",
+    "Mask key-239 item is PRI.PlayerID, not map or UIN. Adjacent same-self calls at the same site associate records only when identity is meaningful; zero identities cannot prove the same controller across phases.",
+    "PBP mask remains just before the real UI guard. Late mask follows-233 before the original bInitialProcessingComplete=true write; bit6false there is expected if not already set.",
+    "Dedicated one-owner scope remains mandatory; no functional initialization guards, Player/Pawn/PRI/GRI state, package length or config defaults change."
+  ],
+  "runtime_verified": false,
+  "two_client_pve_verified": false
+}
