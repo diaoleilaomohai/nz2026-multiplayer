@@ -43,6 +43,14 @@
       "complete_ast_and_jumps_decoded":true
     },
     {
+      "function":"TGPlayerController.InitInputSystem",
+      "script_storage":1696,
+      "script_vm":2312,
+      "flow":"Calls inherited InitInputSystem. At VM704 onward, NM!=DS1 obtains TGGameReplicationInfo from WorldInfo.GRI; if non-null and bProcessedInitialCharacters, calls CharacterProcessingComplete at VM845. Later NM2 plus non-null PRI invokes IsInvalidName; existing script also accesses LocalPlayer(Player).ViewportClient. Thus late Character markers can follow input initialization and do not prove ServerLoad's query-failure branch.",
+      "complete_ast_and_jumps_decoded":true,
+      "decoder_note":"Transient read-only EX_New support only; production decoder/candidate unchanged."
+    },
+    {
       "function":"PlayerController.IsLocalPlayerController",
       "private_body_offset":"0x37b204",
       "script_storage":2,

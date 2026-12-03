@@ -127,6 +127,7 @@
     }
   ],
   "all_paths_read_only": true,
+  "observed_result": "Runtime15s candidate start23:09:32, Character/Real23:12:32 exactly180s, ClientStat23:12:34=182s, owned7777 released by23:13:09. The selected BaseEngine edit produced no165s advance versus observeroff UI baseline; it is not supported as a repair. Runtime owner completed exact original180 restoration and verified all owned processes/ports clear at23:14:29; see reports/timeout-probe-runtime-summary.json.",
   "proposal": "Mutate only BaseEngine IpDrv.TcpNetDriver InitialConnectTimeout180 to15 under stopped isolated instance; package/endpoint/account unchanged; exact-match rollback after the bounded causal run",
   "positive_interpretation": "If Character/EndMatch/UDP-release shift by approximately165seconds, this links the failure timing to selected network-driver initial-connect timeout. It is not a playable-world repair.",
   "negative_interpretation": "Unchanged180seconds is ambiguous between wrong/effectively overridden config source and a different timeout cause; do not call it proof that no initial connection waits."

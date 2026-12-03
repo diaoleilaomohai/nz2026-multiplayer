@@ -1,0 +1,167 @@
+{
+  "Project": "COOP26",
+  "AtUtc": "2026-12-03T15:15:08.222973+00:00",
+  "Level": "Real single-variable InitialConnectTimeout causal timing experiment; no timing shift or playable PVE",
+  "Run": "admin-ordinary-20261203-230813-031",
+  "ControllerPid": 31580,
+  "EntryPid": 32436,
+  "Game": {
+    "image_path_visible": true,
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "pid": 46644,
+    "parent_pid": 32436,
+    "mapping_verified": true,
+    "process_handle_held": true,
+    "created": "2026-12-03T23:08:14.1305350+08:00"
+  },
+  "WindowId": 1775216,
+  "timeoutCausalityProbe": true,
+  "experimentalSingleOwnerUi": true,
+  "observeOldDsUdp": false,
+  "ConfigDuringRun": {
+    "section": "IpDrv.TcpNetDriver",
+    "property": "InitialConnectTimeout",
+    "before": 180,
+    "after": 15,
+    "sha256": "bfe5bed5f94bf52c1b3dbb4dcd4f3ea8ca14fcdaded2f8793b326c6ce6228c86",
+    "one_plaintext_line_changed": true,
+    "DemoRecTimeoutUnchanged": true
+  },
+  "CandidateSha256": "0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c",
+  "Room": {
+    "Created": "23:09:11",
+    "Start": "23:09:32",
+    "Map": 540,
+    "Mode": 260,
+    "SubMode": 4097,
+    "OwnerUin": 100001,
+    "Members": 1,
+    "SmokeEndpoint": "127.0.0.1:65008"
+  },
+  "ProbeObservations": [
+    {
+      "time": "23:09:37",
+      "uin": 100001,
+      "item": 540,
+      "key": -220,
+      "value": -1
+    },
+    {
+      "time": "23:09:37",
+      "uin": 100001,
+      "item": 540,
+      "key": -229,
+      "value": 260
+    },
+    {
+      "time": "23:09:37",
+      "uin": 100001,
+      "item": 540,
+      "key": -222,
+      "value": 4097
+    },
+    {
+      "time": "23:09:37",
+      "uin": 100001,
+      "item": 540,
+      "key": -230,
+      "value": 2
+    },
+    {
+      "time": "23:09:37",
+      "uin": 100001,
+      "item": 540,
+      "key": -239,
+      "value": 0
+    },
+    {
+      "time": "23:12:32",
+      "uin": 100001,
+      "item": 540,
+      "key": -232,
+      "value": 2
+    },
+    {
+      "time": "23:12:32",
+      "uin": 100001,
+      "item": 540,
+      "key": -233,
+      "value": 2
+    }
+  ],
+  "Protocol": [
+    {
+      "time": "23:12:34",
+      "command": "0x423d",
+      "body_len": 92,
+      "body_sha256": "8d4d7cf6d04e8eaac5fd3bbd1e1fc1f18b10edd577d9e4ce99f3e269d4e11f38"
+    }
+  ],
+  "Comparison": {
+    "Baseline": "admin-ordinary-20261203-222232-697; UI-only, observeroff,Initial180",
+    "BaselineStart": "22:23:38",
+    "BaselineStage232233": "22:26:38",
+    "BaselineStageSeconds": 180,
+    "BaselineClientMatchStatSeconds": 183,
+    "ThisStage232233": "23:12:32",
+    "ThisStageSeconds": 180,
+    "ThisClientMatchStat": "23:12:34",
+    "ThisClientMatchStatSeconds": 182,
+    "ExpectedShiftIfThisSettingControlsEventSeconds": -165,
+    "ObservedStageShiftSeconds": 0,
+    "StageShiftObserved": false
+  },
+  "Outcome": {
+    "At74Seconds": "Loading with owned7777 still present; no character callbacks",
+    "Owned7777AbsentAt": "23:13:09",
+    "EndFrame": "23:14:02 end-match record: settlement-data failed/not passed",
+    "ScreenshotPrivate": "timeout15-end-state.png",
+    "A213Observed": false,
+    "PlayableHudObserved": false,
+    "GameplayTimerAdvanceObserved": false
+  },
+  "SingleOwnerScope": {
+    "experimentalSingleOwnerUi": true,
+    "authenticated_uins": [
+      "100001"
+    ],
+    "start_count": 1,
+    "single_member_smoke_owner_verified": true,
+    "checked_utc": "2026-12-03T15:14:08.2839286Z"
+  },
+  "SampleCount": 324,
+  "Target55108Samples": 0,
+  "Stop": {
+    "At": "23:14:04",
+    "ControlledExactHeld": true,
+    "ControllerElapsedSeconds": 356.556
+  },
+  "PostRunRestore": {
+    "At": "2026-12-03T23:14:29.8161417+08:00",
+    "Run": "admin-ordinary-20261203-230813-031",
+    "ControllerPid": 31580,
+    "GamePid": 46644,
+    "RuntimeProcesses": [],
+    "OwnedGameExited": true,
+    "EntryExited": true,
+    "CleanupErrors": [],
+    "OwnershipUnresolved": false,
+    "ControllerElapsedSeconds": 356.556,
+    "Udp7777_55108_55181_65008": 0,
+    "Tcp55105_55106_55180": 0,
+    "WorkspaceConfigRestoredSha256": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+    "SourceConfigSha256": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+    "OverlaySha256": "0BABA026A48C8AF157DD02AD2978DC2012FE8F82597BBA79BEC2439B0A64627C",
+    "SourcePackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+    "SourceSaveSha256": "DD125005BBAE5F124ACFE8BEA5EC5172AC5CA50036F8618A72C4A4521D17ADED"
+  },
+  "Interpretation": [
+    "Changing only the physical workspace BaseEngine IP-driver InitialConnectTimeout180to15 did not move the observed180s character-callback/end-match sequence relative to the observeroff UI baseline.",
+    "This is negative support for this specific file/property as the direct timing control. The effective in-process value was not read, so the result does not prove which driver is active or exclude all native connection timeouts.",
+    "The class name TcpNetDriver and configured value are static evidence. No native error event/callback source has been captured.",
+    "The original180 ciphertext bytes were restored after all owned processes stopped, verified by exact39a359... hash equal to source.15 is not retained as a default.",
+    "No loading completion, player HUD, persistent host listener, peer or PVE success was observed. No additional timeout or endpoint changes are justified by this test."
+  ],
+  "Next": "Inspect bounded native loading/watchdog configuration and actual Player/Pawn/PRI/GRI/first-local-player state. Do not cycle other timeout fields without discriminating evidence.",
+  "TwoClientPveVerified": false
+}

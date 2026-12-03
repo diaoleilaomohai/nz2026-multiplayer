@@ -4,7 +4,7 @@
 
 ## 当前结论与下一动作
 
-**最新65008 observer实测阴性且清理闭环。** [简报](../reports/owned-ds-observer-runtime-summary.json)/[raw](../reports/admin-ordinary-20261203-225237-535.json)/[stop](../reports/owned-stop-admin-ordinary-20261203-225237-535.json)：controller4832→entry28432→held game43892，observer41760；identity/bound/noerror于22:52:40.731起，比22:53:47 Map540 start早66.269秒。覆盖358.813秒，UDP归属0/unknown0、同PID remote127:65008 TCP采样[]。22:56:47 -232/-233均2（start后180秒）→50统计423d（183秒），7777临时后释放、无a213；22:57:46仅结算“获取结算数据失败/未通关”，无playHUD/未观察回房。22:58:39heldstop，observer自然exit0/socket与handle关闭，controller365.962秒/331样本，22:59:01独立所有进程/TCP/观察UDP全0、65008独占重绑立关、原save/包hash不变。只排除本次IPv4端点窗口内的UDP到达，不泛全网阴性；TCP每秒采样可漏短尝试，native根因未证。
+**最新timeout15实验仍180秒/无PVE，已恢复180且独立全清。** [简报](../reports/timeout-probe-runtime-summary.json)/[raw](../reports/admin-ordinary-20261203-230813-031.json)/[stop](../reports/owned-stop-admin-ordinary-20261203-230813-031.json)/[postrun恢复](../reports/timeout-probe-postrun-restore.json)：31580→entry32436→held game46644，23:09:32 Map540 start→23:12:32人物232/233均2（180秒）→34统计423d（182秒）；7777于23:13:09已释放，23:14:02仅失败结算/未通关，无HUD/任务计时。同observeroff的22:22 hostUI基线人物也是180秒，实际偏移0而非预期-165；所选配置未提供时序控制证据，in-process值未直读使阴性仍可能是配置未生效或其他timer，不能排除全部native等待。23:14:04heldstop，356.556秒/324样本，23:14:29独立进程/TCP/观察UDP全0、workspace exact回原180 SHA39a359…e4750a7，overlay0baba/原config/包/savehash不变。无活动实例，15不保留默认，不继续轮猜其他timeout。
 
 observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248d277`、controller`21e95b8e7b465b20b4eb6011898e627a391ff9451af9a5ea7605ef19d2f1da92`。[fixture7](../reports/owned-ds-observer-fixture.json)/[独立review](../reports/owned-ds-observer-independent-review.json)/[preflight](../reports/owned-ds-observer-preflight.json)同hash通过，仅组件。真自有Python child/临时UDP验证归属、unknown只计数/ambiguous拒绝/noresponse/timeout释放；mapping synthetic、额外owner row为合成注入，未作native流量或生产65008验收。正式固定127:65008 UDP exclusive/noresponse/exact隔离TGame，query-only held身份，每包唯一sourceport归属held游戏才留time/port/lenhash，无payload/key；TCP仅同PID remote127:65008每秒状态；600秒/4096包、finally flush/持句柄精确清理。silentbind改变closed-port ICMP/retry、TCP阴性可漏短connect/RST，不当DS/ready或因果证明。
 
@@ -14,16 +14,16 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 [原包同图普通房间对照](../reports/original-room-control-runtime-summary.json)真正进入Map540/Mode260/Sub4097普通PVE世界/HUD/下水道任务，计时28:42→26:55，非练习；319.788s精确清理/独立无残留/原save原包不变。listen v2/v3仍加载失败（矩阵E41/E46），目录WalkDir不follow junction造成的旧falsemissing已更正（E40）；不可再当素材缺失。尚无原生DS、双客户端同局、共享AI/伤害/死亡/进度成功。
 
-1. **timeout单变量诊断23:08已启动，实际时序/清理/恢复待证。** [启动](../reports/admin-timeout-probe-uac-launch.json)23:08:12/controller31580、Ordinary600/SourceCatalog/strict1owner/observer off，`RuntimeVerified=false`。[配置层9文件](../core/reports/timeout-config-layer-static.json)/[独立review](../reports/timeout-probe-independent-review.json)/[preflight](../reports/timeout-probe-preflight.json)已完成：23:05:23仅物理workspace BaseEngine `[IpDrv.TcpNetDriver]` line403 InitialConnectTimeout180→15，SHA`bfe5bed5f94bf52c1b3dbb4dcd4f3ea8ca14fcdaded2f8793b326c6ce6228c86`；[restore](../reports/timeout-probe-restore.json)精确回原`39a3596b…e4750a7`后[reapply](../reports/timeout-probe-apply.json)，DemoRec30/其他行/UTF16BOM、包0baba/endpoint/账号均不变，原源config/包不变。wrapper `TimeoutCausalityProbe`要求strict1owner、observer off、exact config/package。主要比较同observer off的22:22 hostUI180秒基线，22:52 observer-on只旁证；人物/统计/7777释放约提前165秒支持timer依赖，仍非功能修复。若仍180秒，effective config未直读使阴性有歧义，不能排除网络等待；勿热改/另起GUI，结束精确恢复180。
-2. core继续[有界nativePing静态证据](../core/reports/pingds-endpoint-static.json)；[copied配置](../reports/runtime-netdriver-config-static.json)中的TcpNetDriver/180并不证明实际transport/active driver或native因果。65008阴性不支持继续盲猜旧endpoint实发或直接改广告端口；不压ping、伪握手/ready或系统抓流量。
+1. root已调**只读对象状态观测方案，未candidate/未新GUI**：core复用已证authenticated no-store模板、现有helper与严格长度，计划PBP guard或PostLogin、晚RealComplete两个时点，最小Player/LocalPlayer/Pawn/PRI/GRI/bFirstPlayer bitmask并关联同PC身份。先完整null/context/identity/VM与独立review，不新增功能guard/强写/盲造LocalPlayer；用户无需操作直到有可测试产物。
+2. runtime已完成[269顶层copied配置有界搜索](../reports/loading-watchdog-config-static.json)，只有TGNet5000/无关武器load2，未找到native180因果证据；后续仅具体TG watchdog/MaxLoadingTime/native函数名线索，不为180扫全世界。保留[配置层](../core/reports/timeout-config-layer-static.json)及[独立review](../reports/timeout-probe-independent-review.json)中的effective配置未知限制；65008阴性也不支持盲改endpoint。不上调/关闭timeout、不压ping或伪握手/ready。
 3. 每个稳定实测节点由docs形成最小allowlist并正常commit/push/SSH复核，不等下一候选；root只指挥。只有主机真正进图/持续监听/NetMode有证据后，才恢复真实成员/endpoint/token并做双端，不能关smoke即称多人。
 
-[LocalPlayer接口静态补证](../core/reports/local-player-interface-static.json)仅备后续观测：CreatePlayer非exec且会创建额外LocalPlayer，现nativeLocal0不足以盲调或强写Pawn/GRI。当前不改包/decoder/console，继续单变量timeout。
+[LocalPlayer接口静态补证](../core/reports/local-player-interface-static.json)：CreatePlayer非exec且会创建额外LocalPlayer，nativeLocal0不足以盲调或强写Pawn/GRI。实际InitInputSystem完整1696B/2312VM可在GRI ready时VM845调用Character，晚人物标记不等ServerLoad query失败；下一只读关联现有对象，当前不改包/decoder/console。
 
 ## 当前物理状态与回滚
 
-- 运行壳：`sandbox/host-pve-01`。实体overlay当前 **single-owner-host-ui-v1**，hash`0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c`；observer轮已清理，23:08 timeout诊断已有启动记录，当前勿替换。回滚为sandbox/zone-probes-v3的f3fd…31a8c，替换仍先向runtime核实停机。禁止回退部署旧ac9f/9887探针。
-- workspace `Client/Engine/Config/BaseEngine.ini` 当前为timeout15候选bfe5…6228c86，**不是默认180**；sandbox/timeout-probe-v1保存候选/原backup/manifest，仅[工具](../host/prepare-timeout-probe.py)可exact-state恢复，私候选/backup不入Git。[apply/restore验证](../reports/timeout-probe-preflight.json)不等游戏读取生效；下一运行需`TimeoutCausalityProbe`单owner/observeroff/exact包配置预检，结束恢复180/核原source哈希。
+- 运行壳：`sandbox/host-pve-01`。实体overlay当前 **single-owner-host-ui-v1**，hash`0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c`；timeout轮23:14:29独立全清，无新GUI调度。回滚为sandbox/zone-probes-v3的f3fd…31a8c，替换仍先向runtime核实停机。禁止回退部署旧ac9f/9887探针。
+- workspace `Client/Engine/Config/BaseEngine.ini` 已由[postrun恢复](../reports/timeout-probe-postrun-restore.json)exact回原180，SHA`39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7`；15候选/原backup/manifest仅sandbox/timeout-probe-v1私存，不入Git，不要为查状态重新apply。23:05[预检restore](../reports/timeout-probe-restore.json)保留原记录，23:14最终恢复另文件，不能混用。
 - 原包hash `3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b`，位于原安装 `E:\夸克\NZ2026\本体\NZ26`；从未用实验覆盖原包/个人save。工作区`CookedPC`指向物理overlay，原源junction保留`CookedPC.source-link`，其他素材仍只读联接。
 - [overlay脚本](../host/prepare-cooked-overlay.ps1)仅在停机下操作精确工作区junction；Restore只移除junction本身/还原source-link，**禁止递归删除或写穿资源目标**。脚本Prepare默认v2，是历史准备入口，当前hostUI以[专门部署记录](../reports/host-ui-candidate-deployment.json)及本轮启动hash为准，勿为查状态重跑Prepare。
 - 测试账号`COOP26_baseline`当前隔离UIN100001；preflight历史100003不可硬编码复用。workspace `player_level`曾插入一行level100/exp9574910作成熟进度对照，备份仅sandbox，[工具](../host/set-test-account-level.py)/[记录](../reports/mature-level-comparison.json)可精确恢复。本轮越过练习门槛，不证明等级是唯一原因；原个人档案未改，不让用户刷练习。
@@ -60,7 +60,7 @@ C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pws
 
 ## Git与可执行接力
 
-用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已push并SSH精确复核为`5853c34f0e1a0b21db36ba1c165ddf1501fbe4b4`（observer真实阴性/完整清理，10files/151956B），`120bcaf`为最终源码/fixture/review，`9572687`为hostUI完整失败；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
+用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已push并SSH精确复核为`16c2692f7f653e42ea834552fe71981d023df4a8`（timeout源码/review/可逆部署/启动，15files/144841B），`5853c34`为observer真实阴性/完整清理，`120bcaf`为observer最终源码/fixture/review；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
 
 仅纳明确allowlist源码/文档/精简证据；不纳sandbox、原包/115MB候选/回滚、DB/save、deps/wheel、54MB解包、截图/完整日志/个人全局AGENTS。ignore已核查不替代实际暂存/敏感/大小审查。不要为每个文字改动单独commit，按实质节点提交。[工程规则](development.md)。
 

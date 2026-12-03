@@ -1,0 +1,45 @@
+{
+  "project": "COOP26",
+  "level": "Bounded read-only top-level copied TGame config search; native timer implementation unproved",
+  "files_scanned": 269,
+  "terms": "MaxLoad|LoadingTime|LoadTimeOut|LoadingTimeout|MaxPingTime|DSDirect|FirstPlayer|InitialConnect|ConnectTimeout|LoadedMapStatus|NetPackagesProcess",
+  "selected": [
+    {
+      "file": "DefaultTGNet.ini",
+      "line": 14,
+      "section": "[UTGame.TGClientGeoNetHandler]",
+      "text": "DefaultConnectTimeout=5000"
+    },
+    {
+      "file": "DefaultTGNet.ini",
+      "line": 31,
+      "section": "[UTGame.TGClientZoneNetHandler]",
+      "text": "DefaultConnectTimeout=5000"
+    },
+    {
+      "file": "DefaultTGNet.ini",
+      "line": 51,
+      "section": "[UTGame.TGDsDsmNetHandler]",
+      "text": "DefaultConnectTimeout=5000"
+    },
+    {
+      "file": "DefaultTGNet.ini",
+      "line": 65,
+      "section": "[UTGame.TGClientSnsNetHandler]",
+      "text": "DefaultConnectTimeout=5000"
+    },
+    {
+      "file": "DefaultTGNet.ini",
+      "line": 81,
+      "section": "[UTGame.TGClientCityNetHandler]",
+      "text": "DefaultConnectTimeout=5000"
+    },
+    {
+      "file": "DefaultWeapon5.ini",
+      "line": 871,
+      "section": "[PVEGame.TGWeap_Harp_PVE]",
+      "text": "MaxLoadTime = 2\t\t\t\t\t\t; �������ʱ��"
+    }
+  ],
+  "config_modified": false
+}
