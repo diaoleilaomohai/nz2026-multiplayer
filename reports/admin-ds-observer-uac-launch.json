@@ -1,0 +1,16 @@
+{
+  "At": "2026-12-03T22:52:37.0343072+08:00",
+  "ControllerPid": 4832,
+  "ControllerCreated": "2026-12-03T22:52:37.0173614+08:00",
+  "Mode": "Ordinary",
+  "Seconds": 600,
+  "SourceCatalog": true,
+  "experimentalSingleOwnerUi": true,
+  "observeOldDsUdp": true,
+  "Candidate": "host-ui-v1",
+  "CandidateSha256": "0baba026a48c8af157dd02ad2978dc2012fe8f82597bba79bec2439b0a64627c",
+  "ObserverSha256": "2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248d277",
+  "ControllerSha256": "21e95b8e7b465b20b4eb6011898e627a391ff9451af9a5ea7605ef19d2f1da92",
+  "AdminLaunch": "Normal RunAs",
+  "RuntimeVerified": false
+}
