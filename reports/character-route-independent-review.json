@@ -1,0 +1,45 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-04T01:36:45.853146+00:00",
+  "level": "Independent fixed-artifact two-boolean post-Begin diagnostic review; engine pending",
+  "passed": true,
+  "candidate_sha256": "22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2",
+  "base_material_sha256": "722e4fcf49927bdda137a74b6420373ea70c8b0347422505877c3cbf80b7588f",
+  "changed_bytes": 251,
+  "physical_scripts": 2,
+  "headers_tables_all_other_script_bytes_unchanged": true,
+  "dual_export_tables_share_each_checked_body": true,
+  "actual_helper_refs": 26,
+  "helper_storage_vm": [
+    397,
+    501
+  ],
+  "no_executable_reference_padding": true,
+  "typed_pri_and_typed_gri_guards_skip_query_and_report": true,
+  "cases": 216,
+  "valid_cases": 12,
+  "rejected_cases": 204,
+  "same_pc_pri_native_only_valid_tgpri": true,
+  "full_context_and_shortcircuit_extents_verified": true,
+  "original_global_report_channel_byte_semantics_preserved": true,
+  "all_start_root_child_coordinates_jumps_iterator_ends_checked": true,
+  "full_start_independent_raw_reconstruction": true,
+  "demo_jump_targets_original_begin_before_postbegin_probe": true,
+  "cache_async_begin_functional_call_order_preserved": true,
+  "begin_and_material_pcc_bytes_unchanged": true,
+  "schema": {
+    "key": -239,
+    "item": "PC.PRI.PlayerID",
+    "bit0": "actual TGGRI.bUsePRIComparingDuringPlayerPreload",
+    "bit1": "same PC.PRI.IsLocalPlayerPRI",
+    "timer_and_avatar_length": false
+  },
+  "limits": [
+    "No actual engine callback, field, native success or queue membership established by component review.",
+    "Post-Begin signal proves caller returned from Begin invocation only, not that Begin completed append/timer tail.",
+    "Start-loop PRI.Owner and PC.PRI identity consistency remains an engine assumption; zero/mismatched identity is unassociated.",
+    "Existing late callback site may recur according to original lifecycle; no new tick, timer, helper or state added."
+  ],
+  "runtime_verified": false,
+  "two_client_pve_verified": false
+}

@@ -1,0 +1,121 @@
+{
+  "project": "COOP26",
+  "level": "Bounded post-Begin actual route-state snapshots; engine pending",
+  "source_sha256": "3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b",
+  "base_material_sha256": "722e4fcf49927bdda137a74b6420373ea70c8b0347422505877c3cbf80b7588f",
+  "candidate_sha256": "22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2",
+  "bytes": 115973244,
+  "different_bytes_from_material": 251,
+  "changes": [
+    {
+      "function": "TGPlayerController.ShowMoveStats",
+      "script_offset": 15879437,
+      "storage": 397,
+      "vm": 501,
+      "padding": {
+        "unreachable_none_constants": 0,
+        "nops": 190,
+        "return_before_padding": true
+      }
+    },
+    {
+      "function": "TGGameReplicationInfo.StartProcessingCharacterData",
+      "script_offset": 18285296,
+      "storage": 737,
+      "vm": 897,
+      "old_block_storage": [
+        410,
+        688
+      ],
+      "old_block_vm": [
+        542,
+        840
+      ],
+      "old_begin_storage": [
+        688,
+        704
+      ],
+      "old_begin_vm": [
+        840,
+        860
+      ],
+      "block_moved_after_original_begin_call": true,
+      "jumps": [
+        {
+          "old_vm": 149,
+          "old_target": 165,
+          "new_target": 165
+        },
+        {
+          "old_vm": 162,
+          "old_target": 166,
+          "new_target": 166
+        },
+        {
+          "old_vm": 167,
+          "old_target": 874,
+          "new_target": 874
+        },
+        {
+          "old_vm": 248,
+          "old_target": 874,
+          "new_target": 874
+        },
+        {
+          "old_vm": 310,
+          "old_target": 860,
+          "new_target": 860
+        },
+        {
+          "old_vm": 386,
+          "old_target": 840,
+          "new_target": 542
+        },
+        {
+          "old_vm": 871,
+          "old_target": 248,
+          "new_target": 248
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "key": -239,
+    "item": "PC.PRI.PlayerID",
+    "bit0": "actual TGGRI.bUsePRIComparingDuringPlayerPreload",
+    "bit1": "same PC.PRI.IsLocalPlayerPRI()",
+    "values": "0..3 replace historical ready/cache bits",
+    "timer_and_avatar_count_not_sampled": true
+  },
+  "guard": "TGPRI(PC.PRI) and TGGRI(PC.WorldInfo.GRI) must both be valid; otherwise direct void Return with no local query/report",
+  "phases": "Original StartProcessing qualifying-PRI call now after BeginProcess returns; existing late Show after-233 unchanged. PBP has no Show.",
+  "same_owner_pc_pri_association_is_engine_assumption": true,
+  "zero_or_mismatched_identity_not_associated": true,
+  "no_tick_probe_new_flag_helper_timer_or_functional_permission": true,
+  "original_cache_async_begin_resource_order_preserved": true,
+  "all722_material_and_arm_actions_preserved": true,
+  "native_world_verified": false,
+  "two_client_pve_verified": false,
+  "passed": true,
+  "at_utc": "2026-12-04T01:38:20.942183+00:00",
+  "runner": "core/test_character_route_diagnostics.py",
+  "valid_selector_local_identity_cases": 12,
+  "missing_wrong_type_context_rejection_cases": 204,
+  "total_execution_paths": 216,
+  "invalid_context_local_calls_and_reports": 0,
+  "helper_reference_operands": 26,
+  "helper_none_reference_padding": 0,
+  "helper_live_roots": [
+    7,
+    7,
+    25,
+    4
+  ],
+  "exact_two_physical_body_mask": true,
+  "global_report_template_unchanged": true,
+  "all_start_root_child_coordinates_jumps_iterators_verified": true,
+  "original_resource_call_arguments_and_order_preserved": true,
+  "original_demo_branch_reaches_same_moved_begin": true,
+  "begin_function_bytes_unchanged": true,
+  "original_source_unchanged": true
+}

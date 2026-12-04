@@ -1,0 +1,202 @@
+{
+  "project": "COOP26",
+  "level": "Independent bounded serialized bytecode inspection; no new runtime evidence",
+  "package_sha256": "722e4fcf49927bdda137a74b6420373ea70c8b0347422505877c3cbf80b7588f",
+  "functions": [
+    {
+      "index": 29685,
+      "qualified": "TGGameReplicationInfo.PostBeginPlay",
+      "table_offset": 4568764,
+      "serial_offset": 18275807,
+      "serial_size": 783,
+      "script_offset": 18275855,
+      "script_memory_size": 952,
+      "script_storage_size": 720,
+      "body_sha256": "0ed4d980f3385de49e4e287eba3b92e2b6656802a7987d6601b195d71c5e97da",
+      "full_decode_and_root_jumps": true,
+      "iterator_end_boundaries": true
+    },
+    {
+      "index": 29685,
+      "qualified": "TGGameReplicationInfo.PostBeginPlay",
+      "table_offset": 106083542,
+      "serial_offset": 18275807,
+      "serial_size": 783,
+      "script_offset": 18275855,
+      "script_memory_size": 952,
+      "script_storage_size": 720,
+      "body_sha256": "0ed4d980f3385de49e4e287eba3b92e2b6656802a7987d6601b195d71c5e97da",
+      "full_decode_and_root_jumps": true,
+      "iterator_end_boundaries": true
+    },
+    {
+      "index": 29759,
+      "qualified": "TGGameReplicationInfo.StartProcessingCharacterData",
+      "table_offset": 4573796,
+      "serial_offset": 18285248,
+      "serial_size": 800,
+      "script_offset": 18285296,
+      "script_memory_size": 897,
+      "script_storage_size": 737,
+      "body_sha256": "e8bc24a88cbcdf6ff48fd2fb32d6e1bc6cde4f4e9b929ae93089176133331552",
+      "full_decode_and_root_jumps": true,
+      "iterator_end_boundaries": true
+    },
+    {
+      "index": 29759,
+      "qualified": "TGGameReplicationInfo.StartProcessingCharacterData",
+      "table_offset": 106088574,
+      "serial_offset": 18285248,
+      "serial_size": 800,
+      "script_offset": 18285296,
+      "script_memory_size": 897,
+      "script_storage_size": 737,
+      "body_sha256": "e8bc24a88cbcdf6ff48fd2fb32d6e1bc6cde4f4e9b929ae93089176133331552",
+      "full_decode_and_root_jumps": true,
+      "iterator_end_boundaries": true
+    },
+    {
+      "index": 29784,
+      "qualified": "TGGameReplicationInfo.BeginProcessCharacterData",
+      "table_offset": 4575496,
+      "serial_offset": 18288198,
+      "serial_size": 1882,
+      "script_offset": 18288246,
+      "script_memory_size": 2227,
+      "script_storage_size": 1819,
+      "body_sha256": "53515b30c5bd517f22f5b651eaedaacf66956c388abcc204a6698bc6e666b18c",
+      "full_decode_and_root_jumps": true,
+      "iterator_end_boundaries": true
+    },
+    {
+      "index": 29784,
+      "qualified": "TGGameReplicationInfo.BeginProcessCharacterData",
+      "table_offset": 106090274,
+      "serial_offset": 18288198,
+      "serial_size": 1882,
+      "script_offset": 18288246,
+      "script_memory_size": 2227,
+      "script_storage_size": 1819,
+      "body_sha256": "53515b30c5bd517f22f5b651eaedaacf66956c388abcc204a6698bc6e666b18c",
+      "full_decode_and_root_jumps": true,
+      "iterator_end_boundaries": true
+    },
+    {
+      "index": 29702,
+      "qualified": "TGGameReplicationInfo.SkipAllProcessing",
+      "table_offset": 4569920,
+      "serial_offset": 18279064,
+      "serial_size": 164,
+      "script_offset": 18279112,
+      "script_memory_size": 153,
+      "script_storage_size": 101,
+      "body_sha256": "78a1e5082917afbb03c182e1a167141ce288e409c19bb0f85df3b1d6badc8ada",
+      "full_decode_and_root_jumps": true,
+      "iterator_end_boundaries": true
+    },
+    {
+      "index": 29702,
+      "qualified": "TGGameReplicationInfo.SkipAllProcessing",
+      "table_offset": 106084698,
+      "serial_offset": 18279064,
+      "serial_size": 164,
+      "script_offset": 18279112,
+      "script_memory_size": 153,
+      "script_storage_size": 101,
+      "body_sha256": "78a1e5082917afbb03c182e1a167141ce288e409c19bb0f85df3b1d6badc8ada",
+      "full_decode_and_root_jumps": true,
+      "iterator_end_boundaries": true
+    }
+  ],
+  "begin_early_returns": [
+    {
+      "vm": [
+        166,
+        391
+      ],
+      "condition": "SkipAllProcessing()",
+      "actual_callee": "WorldInfo.IsPlayInEditor || (WorldInfo.NetMode == 0 && WorldInfo.Game.Class == UTEntryGame)",
+      "limit": "NM2 excludes the second disjunct; actual PIE value has not been sampled."
+    },
+    {
+      "vm": [
+        391,
+        803
+      ],
+      "condition": "PRI.CharInfo.nFamilyID == -1 && !PRI.IsLocalPlayerPRI()",
+      "start_loop_relation": "Original Start loop only calls Begin for typed non-None TGPRI with familyID != -1; this early return cannot follow a stable unchanged qualifying PRI."
+    },
+    {
+      "vm": [
+        803,
+        968
+      ],
+      "condition": "IsTimerActive(StartProcessingCharacterData), except NM0 plus TGBot(PRI.Owner) != None",
+      "timer_update": "If current rate > 0.001, reset same Start timer to 0.001 seconds nonlooping before early return.",
+      "start_loop_relation": "Start calls ClearTimer(StartProcessingCharacterData) at VM56..76 before processing local controllers and PRIArray. No intervening SetTimer(StartProcessingCharacterData) appears in Start itself; callees have not all been proven free of timer side effects."
+    }
+  ],
+  "begin_processing_tail": [
+    {
+      "vm": [
+        1066,
+        1152
+      ],
+      "action": "For same PRI.IsLocalPlayerPRI true, remove PlayerController(PRI.Owner) from LocalPCsLeftToProcess.",
+      "array_opcode": "0x56 RemoveItem; this is removal, not an append."
+    },
+    {
+      "vm": [
+        1152,
+        1178
+      ],
+      "action": "If initial processing is not complete, call original SendCharacterProcessingNotification(true) before AvatarCharStatus append."
+    },
+    {
+      "vm": [
+        1289,
+        1688
+      ],
+      "action": "Search existing AvatarCharStatus for same PRI, ResetCharMerge/ResetInfoLoadData and original non-demo Cache/Async, mark already present."
+    },
+    {
+      "vm": [
+        1780,
+        2158
+      ],
+      "action": "When not already present, assign NewCharStatus.PRI, append to AvatarCharStatus, increment TotalPlayersSetToProcess unless NewCharStatus.bNeedsArms."
+    },
+    {
+      "vm": [
+        2158,
+        2184
+      ],
+      "action": "Original native280 SetTimer(1.0/60.0,true,ProcessCharacterCreation) on GRI."
+    },
+    {
+      "vm": [
+        2184,
+        2224
+      ],
+      "action": "Set StartCreateCharTime = WorldInfo.RealTimeSeconds, then Return."
+    }
+  ],
+  "post_begin_scheduling": {
+    "vm": [
+      107,
+      394
+    ],
+    "condition": "WorldInfo.NetMode != NM_DedicatedServer (1)",
+    "actions": [
+      "Set PostBeginSetCharTime = RealTimeSeconds",
+      "SetTimer(1.0,false,StartProcessingCharacterData)"
+    ]
+  },
+  "diagnostic_decision": "Move the existing finite Start-loop PC helper call to immediately after the original Begin call, and use the existing late helper site. Budget review narrowed this candidate to actual GRI bUsePRIComparingDuringPlayerPreload plus same PC PRI.IsLocalPlayerPRI; no queue/timer data are promised.",
+  "limits": [
+    "Static serialized script and selected call chain do not prove the in-process active class, function dispatch, callback timing, queue membership or native processing.",
+    "A post-Begin helper report proves only that the caller reached and returned from its original Begin invocation; by itself it does not prove the successful append/timer tail.",
+    "Same-owner helper reads PC.PRI and uses PlayerID; absent/zero/conflicting identity cannot be merged.",
+    "No package/overlay write, game start, new timer, field, helper or functional gate in this inspection."
+  ]
+}

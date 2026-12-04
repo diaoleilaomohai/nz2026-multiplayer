@@ -379,6 +379,39 @@ The next normal RunAs600 controller49424 started at09:08:05+08:00 with the same
 (`../../reports/admin-local-material-uac-launch.json`); launch is not an engine
 outcome. Strict one owner and exact package rollback remain mandatory.
 
+The actual722 experiment again failed: Map540 start09:09:13, PID257 ready/cache1
+at09:09:24, same PID257 value3 and UIN100001/NM2 character callbacks at09:12:13
+(180 seconds), statistics09:12:16(183 seconds), then room/no HUD. Runtime was
+independently clear at09:16:20 with original hashes unchanged
+(`../../reports/local-material-runtime-summary.json`). This does not establish
+that the modified ByPRI/local condition or real material call was reached.
+Bounded UTGame/ADBase/ADGame/AD43/PVE export searches found no relevant script
+override in the configured AD43 GRI chain (`character-dispatch-static.json`);
+class/CDO selection is strong static evidence, not an in-process class read.
+
+The new two-body diagnostic artifact
+`22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2`
+differs251 bytes from722. Key-239/itemPlayerID now encodes bit0 actual GRI
+bUsePRIComparingDuringPlayerPreload and bit1 same PC.PRI.IsLocalPlayerPRI.
+It does not sample timer state or AvatarCharStatus length; the initial four-value
+proposal exceeded the fixed helper reference budget and was reduced before an
+artifact was built. Both TGPRI and TGGRI entry guards must pass, otherwise direct
+Return precedes query/report. All26 helper references are executable operands;
+no ObjectNone reference padding is added. Start's existing278-storage/298-VM
+diagnostic block moves after the original16-storage/20-VM Begin call. The original
+demo jump now targets the same moved Begin atVM542; all other roots/children,
+jumps, iterators and resource arguments/order map exactly. The Begin and722
+functional PCC bytes are untouched. A report proves Begin returned, not that
+its append/timer tail executed; absence is not a false route input.
+Core216 paths(12 valid selector/local/PID cases,204 context rejections) and an
+independent actual-artifact216 paths pass; same online report template and
+whole-package two-body mask are preserved. At09:39:36+08:00 runtime deployed and
+read back22dbe on the stopped physical overlay, runtime/controller count0,
+source package/save and Base180 hashes unchanged, ZONE55206, rollback722
+(`../../reports/character-route-deployment.json`). GUI has not started at this
+handoff; actual engine outcome remains pending. See `character-route-diagnostics-verification.json`,
+`character-route-rationale.json` and `../../reports/character-route-independent-review.json`.
+
 Current keys identify InitGame positive control (-229, item map540), PBP
 NetMode (-230), ServerLoad query failure (-231), ordinary CharacterProcessing
 timer branch (-232), and RealCharacterProcessing (-233); all four PC stage

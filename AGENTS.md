@@ -54,7 +54,7 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 前一[object-state结果](reports/object-state-runtime-summary.json)也是早0/24不可关联、晚UIN100001/ID257=27，180/183秒后回大厅，无HUD，352.36秒/319样本完整清理。
 
-**T38有限script override检查完成，下一实际调度状态诊断未candidate/GUI。** [AD43类链](reports/ad43-game-gri-class-static.json)配置/CDO指AD43→TGADBase→PVEGame；[core完整表证据](core/reports/character-dispatch-static.json)已核UTGame/TGADBase/TGADGame/TGAD43及PVE首表完整names/imports/exports边界，相关GRI全函数/全PVE同名无PCC/Start/Begin/Tick/SendCharacter override。阴性仅script层，静态selector/CDO非inprocessactive。下一root授权core/runtime复用既有helper，在BeginProcess append/SetTimer后与晚phase，最小实际bUsePRICompare/AvatarCharStatuslen/sameLocalPRI/timeractive状态；缩schema/有限一次，不tick洪泛/新flag/功能改动。保身份/null/VM完整审阅后才部署，当前overlay722e/Base180无实例。
+**T39 actual selector/local诊断22dbe双审/09:39:36停机部署通过，未新GUI。** [组件](core/reports/character-route-diagnostics-verification.json)/[独立review](reports/character-route-independent-review.json)/[部署](reports/character-route-deployment.json)同candidate`22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2`基722e仅两physicalbody/251B，216paths=12valid+204缺错typedPRI/GRI拒绝，两边均PASS/26refs无Nonepadding，全Start rawexpected/coords/context/IteratorEnd/demo-target核验。新-239 bit0 actualGRI ByPRI/bit1 samePC.PRI.IsLocalPRI，itemPlayerID，替代旧readiness两位，不采queue/timer；Start helper移原Begin返回后、晚邻-233同Show，原Cache/Async/Begin序和Begin/PCC原字节不变。typed上下文无效直接voidReturn、无localquery/report；postBegin仅调用返回证明，不保证append/timer尾，Owner/PC.PRI一致性未证、身份0/冲突不合并。[调度静态](reports/character-begin-scheduling-static.json)保RemoveItem更正/真实60Hz。当前overlay22dbe/Base180/ZONE55206/runtime-controller-observer0、sourcehash，回滚722e，实际字段/HUD/清理待root调度。
 
 [GRI watchdog实际证据](core/reports/character-processing-watchdog-static.json)完整11tags/6819B证MaxSetCharTime typedFloat180；缺臂/unprocessed elapsed>Max时设1秒ForceReturnRoom并跳过Cache/PreLoad/BeginProcess。与180/183相符但实际GRI类型/本轮命中未正控，不写已确证根因；不改watchdog/菜单SkipAllProcessing/强资源LoadingRestart或造PC。
 
@@ -72,9 +72,9 @@ runtime[独立arm静态](reports/first-person-arm-fallback-static.json)已核3�
 
 [有效probe-v3](reports/zone-probes-v3-runtime-summary.json)已证22:06:26 NM2/guard紧前此PC Local0、22:09:20普通timer及21 RealCharacter晚回调确实执行；不能再推人物未执行、所有PC不local或localfalse唯一根因。旧probe-v2入口false在Super前不能推guard值，旧context/Return-padding错误及更正均保留于[证据矩阵E48–E54](docs/validation.md)。[原包同图对照](reports/original-room-control-runtime-summary.json)正常Map540/Mode260/Sub4097普通PVE世界/HUD/下水道任务/计时28:42→26:55成功，非练习；仍无双端/共享AI/伤害/死亡/进度成功。
 
-当前物理overlay为local-material-v1，SHA`722e4fcf49927bdda137a74b6420373ea70c8b0347422505877c3cbf80b7588f`，回滚preload-gates a461；只停机替换。SourceCatalog只server只读原Client资产，entry/DB/config/log仍workspace，Ordinary/smoke=true禁native allocator；本instance ROLE/ZONE/GM=55105/55206/55180、register55181（默认ZONE仍55106），smoke65008非DS/临时7777非ready。AD43/Map540与AD34/Map457分开，UIN100001隔离DB，原个人save不动，非smoke成员/endpoint/token仍待解。
+当前物理overlay为character-route-probes-v1，SHA`22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2`，回滚local-material722e；只停机替换。SourceCatalog只server只读原Client资产，entry/DB/config/log仍workspace，Ordinary/smoke=true禁native allocator；ROLE/ZONE/GM=55105/55206/55180、register55181（默认ZONE55106未迁移）。新-239两位selector/local非readycache/七bit，smoke65008非DS，临时7777非ready。AD43Map540/AD34Map457分开，UIN100001隔离DB，原个人save不动，非smoke成员/endpoint/token仍待解。
 
-Git最新已SSH push并通过只读HTTPS远端引用精确复核为`7d7d660e3a6fa326f772dc0c88efefe0b114ffac`（material实际结果/完整清理，10files/194171B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
+Git最新已SSH push并通过只读HTTPS远端引用精确复核为`18e3aa667ecd5e30ec6db0739287129fd9636723`（AD43类链/有限override静态，6files/120291B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
 
 ## 运行与记录规则
 

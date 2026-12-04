@@ -1,0 +1,83 @@
+{
+  "project": "COOP26",
+  "date_asia_shanghai": "2026-12-04",
+  "level": "Bounded two-boolean observation plan and verified artifact; engine pending",
+  "trigger": "The722 material permission trial retained the previous180/183-second failure and gate1-to3 snapshots. Static correctness did not establish actual selector/local predicate or branch reachability.",
+  "evidence": [
+    "reports/local-material-runtime-summary.json",
+    "reports/ad43-game-gri-class-static.json",
+    "core/reports/character-dispatch-static.json",
+    "reports/character-begin-scheduling-static.json"
+  ],
+  "artifact": "sandbox/character-route-probes-v1/UTGame.character-route.u",
+  "candidate_sha256": "22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2",
+  "base_sha256": "722e4fcf49927bdda137a74b6420373ea70c8b0347422505877c3cbf80b7588f",
+  "bytes": 115973244,
+  "different_bytes_from_base": 251,
+  "physical_bodies": 2,
+  "schema": {
+    "key": -239,
+    "item": "PC.PRI.PlayerID",
+    "bit0": "TGGRI.bUsePRIComparingDuringPlayerPreload",
+    "bit1": "same PC.PRI.IsLocalPlayerPRI()",
+    "values": {"0": "both false in valid typed contexts", "1": "ByPRI selector true, same PRI local false", "2": "ByPRI selector false, same PRI local true", "3": "both true"},
+    "prior_ready_cache_and_object_masks": "Historical only; these bits do not report replication-ready or texture-cache status.",
+    "timer_or_avatar_queue_sampled": false
+  },
+  "scope_decision": "The proposed selector/timer/local/queue observation exceeded the existing helper reference budget. Root selected the actual selector and same-PRI local predicate only. No extra helper, field, timer, per-tick probe or package structural change was introduced.",
+  "safety": {
+    "entry": "TGPRI(PC.PRI)!=None then TGGRI(PC.WorldInfo.GRI)!=None; either rejection goes directly to void Return without local query or report.",
+    "query": "The local predicate has a repeated typed PRI context as well; native callee is this actual PC.PRI, with no unsafe object argument.",
+    "report_channel": "Original global TGOnlineClient expression and final native reporting channel preserved; report arguments use the caller PC frame.",
+    "helper_storage": 397,
+    "helper_vm": 501,
+    "helper_references": 26,
+    "object_none_reference_padding": 0,
+    "return_before190_pure_nops": true
+  },
+  "phase_change": {
+    "function": "TGGameReplicationInfo.StartProcessingCharacterData",
+    "original_diagnostic_block_storage": [410, 688],
+    "original_diagnostic_block_vm": [542, 840],
+    "original_begin_storage": [688, 704],
+    "original_begin_vm": [840, 860],
+    "new_order": "Original Cache, original Async, original BeginProcessCharacterData, existing safe owner Show call and original NOP block.",
+    "demo_jump": "VM386 target840 moves to542, which is the same original Begin call; the post-Begin observation follows normally.",
+    "late": "Existing RealCharacterProcessingComplete -233 followed by the same Show helper remains unchanged.",
+    "frequency": "At most one report per qualifying PRI in each original Start invocation, plus existing late lifecycle calls. No new repetition or timer.",
+    "not_proved": "A post-Begin report establishes that the call returned. It does not establish that Begin reached its AvatarCharStatus append or timer-setting tail."
+  },
+  "identity_limits": [
+    "Start obtains a PC from LoopPRI.Owner; the helper reads that PC.PRI. Reciprocal association remains an engine assumption.",
+    "PlayerID0 can report real values but must not be associated across phases. Compare only meaningful matching nonzero identities and phase context.",
+    "Type rejection or missing/wrong Owner produces no report; absence is not a false selector/local result."
+  ],
+  "verification": {
+    "core": "core/reports/character-route-diagnostics-verification.json",
+    "independent": "reports/character-route-independent-review.json",
+    "core_paths": 216,
+    "valid_cases": 12,
+    "rejection_cases": 204,
+    "independent_paths": 216,
+    "invalid_context_query_or_report_calls": 0,
+    "whole_package_mask_contexts_jumps_iterators_and_all_original_coordinates_passed": true,
+    "cache_async_begin_arguments_and_order_preserved": true,
+    "original_begin_and722_material_pcc_bytes_unchanged": true,
+    "test_correction": "The initial test prohibited every ObjectConst, incorrectly including the original valid TGEngine class constant. The assertion was narrowed to ObjectNone(index0) padding; no artifact bytes changed.",
+    "budget_unit_correction": "The original Begin call occupies16 disk bytes and20 VM bytes; an initial verbal20-byte estimate conflated the coordinate systems. The actual builder and both reviews use16/20.",
+    "padding_metadata_correction": "The shared padding utility reports return_before_padding as bool(reference_padding). With zero reference padding that field was false despite an actual preceding void Return; this diagnostic manifest explicitly records the actual Return and pure-NOP tail."
+  },
+  "deployment": {
+    "report": "reports/character-route-deployment.json",
+    "at_asia_shanghai": "2026-12-04T09:39:36.8352467+08:00",
+    "overlay_readback_matches": true,
+    "runtime_and_controller_count": 0,
+    "source_package_save_and_base180_hashes_unchanged": true,
+    "zone_port": 55206,
+    "observer_enabled": false,
+    "rollback": "sandbox/local-material-candidate-v1/UTGame.local-material.u",
+    "gui_started": false
+  },
+  "native_world_verified": false,
+  "two_client_pve_verified": false
+}

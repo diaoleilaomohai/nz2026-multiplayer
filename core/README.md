@@ -262,3 +262,20 @@ passes8192 core and8192 independent truth cases plus full relocation/byte scope.
 This is a single-owner functional experiment; native internals and playable
 outcome remain unverified. See `reports/local-material-candidate-verification.json`
 and `reports/local-material-route-rationale.json`.
+
+The722 real run retained the same180-second callbacks/183-second failure and
+returned to the room without HUD. Related AD43/PVE script tables contain no
+override of the relevant character-processing functions, so the next bounded
+diagnostic reads the actual route inputs. `build_character_route_diagnostics.py`
+uses the exact722 base artifact once, rather than rebuilding the full chain.
+It changes only ShowMoveStats and StartProcessing; hash
+`22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2`
+has251 differing bytes. Key-239/itemPlayerID now means bit0 actual ByPRI selector,
+bit1 the same PC.PRI.IsLocalPlayerPRI; timer and queue length are not sampled.
+Both TGPRI and TGGRI must pass typed entry guards, so missing/wrong contexts do
+not query/report. Start's existing diagnostic block moves after the original
+BeginProcess call; original Cache/Async/Begin order, late call and all functional
+722 bytes stay intact. A post-Begin report proves the call returned, not that
+Begin reached its append/timer tail. Core216 and independent216 paths pass;
+engine outcome is pending. See `reports/character-route-diagnostics-verification.json`
+and `reports/character-route-rationale.json`.
