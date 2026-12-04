@@ -328,8 +328,17 @@ also passes (`../../reports/preload-gates-independent-review.json`), including
 72 separate spy cases and an independently reconstructed whole-byte expectation.
 At2026-12-04 08:30:51+08:00, the physical overlay was deployed/read back as a461
 with runtime count0, original Base180/source-package hashes preserved, observer
-disabled and7c6 rollback (`../../reports/preload-gates-deployment.json`). No new
-GUI run has started; actual engine outcome remains pending.
+disabled and7c6 rollback (`../../reports/preload-gates-deployment.json`). The
+subsequent real run started Map540 at08:40:57: after Cache/Async,08:41:10 PID257
+reported1 (replication-ready true/cache false); at08:43:57=start180 seconds,
+-232/-233 UIN100001/NM2 were followed by the same PID257 value3 (both true).
+ClientStat followed at08:44:00=183 seconds and owned7777 released by08:44:24,
+with no playable HUD. First cache-ready time and watchdog/resource-call ordering
+remain unknown; neither early false nor late true proves the cause. At08:46:03
+runtime/TCP/UDP were independently clear and source/Base180 hashes unchanged.
+See `../../reports/preload-gates-runtime-summary.json`. ZONE55206 was a separate
+instance-only correction for an external application's occupied source55106;
+the external application was left untouched.
 
 ShowMoveStats reports IsReplicationInfoLoadCompleteByPRI and IsCacheTextureLoaded
 as bits0/1 with PlayerID item; both PBP early calls become ten NOPs. StartProcessing
@@ -343,6 +352,32 @@ support a same-object phase comparison. Native C++ query internals are unrecover
 there is no script PRI mutation between the type guard and queries. An initial
 v1 evaluator incorrectly used callee context for arguments; correcting that test
 did not change v1 bytes and is separate from the later missing-PRI-guard rejection.
+
+The next functional experiment
+`722e4fcf49927bdda137a74b6420373ea70c8b0347422505877c3cbf80b7588f`
+changes only the configured ByPRI standalone permission in the same PCC body:
+`(NM0 || (NM2 && AvatarCharStatus[i].PRI.IsLocalPlayerPRI())) && !samePRI.bIsMMCityPlayer`.
+All original demo/readiness alternatives and the legacy UID condition remain.
+It invokes the original real ProccessResDatalMaterialByPRI/current-PRI path and
+preserves RemoveReplicationInfoItem, mesh/arms and watchdog. No ready/loading
+state is forced. Added76 storage/108 VM/eight refs are paid by replacing one
+154-storage/186-VM pure PVE-UIMesh log with78 NOPs; no reference padding is added.
+1579 package byte differences are confined to one5069-storage/6937-VM body.
+Core8192 full-byte-NetMode/local/city/demo/ready/cache cases plus256 null-PRI
+permission cases pass, including original nested call arguments/order, legacy
+AST, all original coordinates/jumps and Context/EXSkip spans. Runtime independently
+reconstructs the actual whole artifact and passes another8192 cases. Configuration
+DefaultGame.ini line1904 is true, and actual InitGameReplicationInfo copies the
+TGGame config field to GRI; the effective in-process value was not directly read.
+Native C++ material internals remain unrecovered, so original NM0 permission is
+behavioral precedent for a bounded local-NM2 experiment rather than proof of
+safe cache completion. Runtime deployed/read back722e at09:06:20+08:00 with
+runtime count0, original Base180/source-package hashes and effective ZONE55206;
+rollback is the a461 preload-v2 artifact (`../../reports/local-material-deployment.json`).
+The next normal RunAs600 controller49424 started at09:08:05+08:00 with the same
+722e/Base180/ZONE55206/SourceCatalog/strict-owner plan
+(`../../reports/admin-local-material-uac-launch.json`); launch is not an engine
+outcome. Strict one owner and exact package rollback remain mandatory.
 
 Current keys identify InitGame positive control (-229, item map540), PBP
 NetMode (-230), ServerLoad query failure (-231), ordinary CharacterProcessing

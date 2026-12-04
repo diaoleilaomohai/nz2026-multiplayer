@@ -1,0 +1,102 @@
+{
+  "project": "COOP26",
+  "level": "Strict single-owner local listen material authorization; engine pending",
+  "source_sha256": "3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b",
+  "base_preload_v2_sha256": "a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0",
+  "candidate_sha256": "722e4fcf49927bdda137a74b6420373ea70c8b0347422505877c3cbf80b7588f",
+  "bytes": 115973244,
+  "different_bytes_from_preload_v2": 1579,
+  "function": "TGGameReplicationInfo.ProcessCharacterCreation",
+  "script_offset": 103979805,
+  "storage": 5069,
+  "vm": 6937,
+  "permission": "Only ByPRI branch: (NM0 || (NM2 && same AvatarCharStatus[i].PRI.IsLocalPlayerPRI())) && !samePRI.bIsMMCityPlayer",
+  "original_demo_and_ready_cache_alternatives_unchanged": true,
+  "legacy_uid_branch_unchanged": true,
+  "same_pri_material_remove_mesh_and_arm_actions_preserved": true,
+  "no_loading_or_ready_flags_forced": true,
+  "watchdog_unchanged": true,
+  "preload_v2_two_bit_diagnostics_unchanged": true,
+  "strict_single_owner_required": true,
+  "guard_storage": [
+    344,
+    370
+  ],
+  "guard_vm": [
+    432,
+    470
+  ],
+  "added_guard_storage": 76,
+  "added_guard_vm": 108,
+  "added_guard_references": 8,
+  "same_local_expression_storage": [
+    5025,
+    5065
+  ],
+  "removed_log_storage": [
+    2034,
+    2188
+  ],
+  "removed_log_vm": [
+    2722,
+    2908
+  ],
+  "pure_nops": 78,
+  "new_reference_padding": 0,
+  "absolute_jump_updates": [
+    {
+      "old_vm": 413,
+      "old_target": 1573,
+      "new_target": 1681
+    },
+    {
+      "old_vm": 426,
+      "old_target": 1064,
+      "new_target": 1172
+    },
+    {
+      "old_vm": 1061,
+      "old_target": 1570,
+      "new_target": 1678
+    },
+    {
+      "old_vm": 1570,
+      "old_target": 2254,
+      "new_target": 2362
+    },
+    {
+      "old_vm": 1573,
+      "old_target": 2251,
+      "new_target": 2359
+    },
+    {
+      "old_vm": 2248,
+      "old_target": 2254,
+      "new_target": 2362
+    }
+  ],
+  "configured_branch_evidence": {
+    "file": "copied Client/TGame/Config/DefaultGame.ini",
+    "sha256": "67153ee5993138c690b5b6fa550226c6a1d9cfc5b8e182c393e361bd078f43c5",
+    "line": 1904,
+    "section": "[UTGame.TGGame]",
+    "setting": "bUsePRIComparingDuringPlayerPreload=true",
+    "effective_in_process_value_not_directly_read": true
+  },
+  "risk": "Original NM0 already calls this native material processor without requiring ready/cache. Its C++ internals are unrecovered; applying that existing action to local NM2 may have different native effects. This experiment does not prove cache completion or native safety.",
+  "native_world_verified": false,
+  "two_client_pve_verified": false,
+  "passed": true,
+  "at_utc": "2026-12-04T01:04:33.129688+00:00",
+  "runner": "core/test_local_material_candidate.py",
+  "permission_truth_cases": 8192,
+  "newly_permitted_cases": 3,
+  "null_pri_permission_cases": 256,
+  "old_and_new_reference_operands": 467,
+  "all_resource_calls_arguments_order_preserved": true,
+  "all_original_ast_coordinates_jumps_and_context_spans_verified": true,
+  "exact_one_physical_body_package_mask_verified": true,
+  "removed_log_has_no_nonlog_calls_or_writes": true,
+  "legacy_branch_ast_unchanged": true,
+  "original_source_unchanged": true
+}

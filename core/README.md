@@ -246,3 +246,19 @@ See `reports/preload-gate-diagnostics-verification.json` for the72 valid and144
 absent/wrong-PRI paths, and `reports/preload-gate-guard-correction.json` for the
 rejected, never-deployed v1 safety gap. Caller context, reciprocal Owner/PRI
 association and early-async-false limits remain; old key-239 masks are historical.
+
+The a461 run observed PlayerID257 changing from ready/cache bits1 at13 seconds
+to3 at180 seconds, then the same failure at183 seconds without playable HUD.
+It does not establish when the cache became ready or whether the original
+material-processing branch ran. `build_local_material_candidate.py` changes
+only the configured ByPRI branch's standalone permission to
+`(NM0 || (NM2 && sameAvatarPRI.IsLocalPlayerPRI())) && !sameAvatarPRI.bIsMMCityPlayer`.
+The original demo and ready/cache alternatives, legacy UID branch, real native
+material action, item removal, mesh/arm actions, watchdog and diagnostics remain.
+One pure log funds the76-storage/108-VM/8-reference expansion with78 NOPs and no
+new reference padding. Actual hash
+`722e4fcf49927bdda137a74b6420373ea70c8b0347422505877c3cbf80b7588f`
+passes8192 core and8192 independent truth cases plus full relocation/byte scope.
+This is a single-owner functional experiment; native internals and playable
+outcome remain unverified. See `reports/local-material-candidate-verification.json`
+and `reports/local-material-route-rationale.json`.

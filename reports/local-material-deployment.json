@@ -1,0 +1,15 @@
+{
+  "At": "2026-12-04T09:06:20.8587902+08:00",
+  "Candidate": "local-material-v1",
+  "CandidateSha256": "722E4FCF49927BDDA137A74B6420373EA70C8B0347422505877C3CBF80B7588F",
+  "OverlayPhysical": true,
+  "RuntimeCount": 0,
+  "BaseEngineOriginal180Sha256": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+  "OriginalPackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SingleOwnerRequired": true,
+  "ZonePort": 55206,
+  "ObserverDisabled": true,
+  "Rollback": "sandbox/preload-gate-probes-v2/UTGame.preload-gates.u",
+  "IndependentReview": "reports/local-material-independent-review.json",
+  "RuntimeVerified": false
+}

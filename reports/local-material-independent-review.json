@@ -1,0 +1,38 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-04T01:04:11.367526+00:00",
+  "passed": true,
+  "level": "Independent fixed-artifact local material-route functional experiment review; engine pending",
+  "candidate_sha256": "722e4fcf49927bdda137a74b6420373ea70c8b0347422505877c3cbf80b7588f",
+  "base_preload_v2_sha256": "a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0",
+  "changed_bytes": 1579,
+  "physical_scripts": 1,
+  "full_package_independent_byte_reconstruction": true,
+  "actual_ast_boolean_cases": 8192,
+  "same_local_predicate_only_called_for_nm2": true,
+  "full_context_and_short_circuit_skips_verified": true,
+  "new_guard_added_storage": 76,
+  "new_guard_added_vm": 108,
+  "new_guard_added_references": 8,
+  "pure_log_removed": {
+    "original_storage": 154,
+    "original_vm": 186,
+    "references": 8,
+    "replacement_nops": 78,
+    "calls": [],
+    "only_log_string_concat_and_property_reads": true
+  },
+  "selector": {
+    "file": "copiedDefaultGame.ini",
+    "sha256": "67153ee5993138c690b5b6fa550226c6a1d9cfc5b8e182c393e361bd078f43c5",
+    "line": 1904,
+    "section": "UTGame.TGGame",
+    "bUsePRIComparingDuringPlayerPreload": true,
+    "inprocess_value_not_directly_observed": true
+  },
+  "scope": "Only ByPRI standalone permission gains currentAvatarPRI localNM2. Original city/demo/ready-cache alternatives, legacy branch, all existing resource call arguments/order, arm load, watchdog and diagnostics remain.",
+  "risk": "The native material processor already executes without ready/cache on NM0. Its internal behavior is unrecovered; permission for same-localNM2 is a bounded functional experiment, not a guarantee of native safety or completion.",
+  "restrictions": "Strict one-owner only; no ready flag, timer, Pawn, mesh or GRI forced. Actual playable scene/HUD and sustained host evidence remain required.",
+  "runtime_verified": false,
+  "two_client_pve_verified": false
+}
