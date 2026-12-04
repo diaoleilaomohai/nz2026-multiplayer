@@ -15,6 +15,13 @@ NOTIFY_OFFSET = 0xf29ad3
 NOTIFY_SIZE = 470
 NOTIFY_VM = 626
 STAGE_KEY = -238
+VALUE_SIGNATURE = 0x234A0
+
+
+def decode_value(key, player_id, value):
+    if key == STAGE_KEY and player_id > 0 and VALUE_SIGNATURE <= value <= VALUE_SIGNATURE + 7:
+        return value - VALUE_SIGNATURE
+    return None
 
 
 def clean_listen(package):
@@ -47,6 +54,7 @@ def payload(package, notify, roots, helper):
     mask = b"\x9e\x9e" + timer_value
     mask += b"\x94" + spectator_value + b"\x24\x01\x16\x16"
     mask += b"\x94" + pawn_value + b"\x24\x02\x16\x16"
+    mask = b"\x9e" + zone.integer(VALUE_SIGNATURE) + mask + b"\x16"
 
     pri = b"\x2e" + zone.ref(39812) + objects.inst(-3265)
     player_id = objects.context(pri, objects.inst(-3097), -3097, package)
@@ -116,6 +124,8 @@ def build(package):
             "base_sha256": listen.sha(base),
             "candidate_sha256": listen.sha(output),
             "schema": {"key": STAGE_KEY, "item": "positive PlayerID on typed TGPRI",
+                       "accepted_value_min": VALUE_SIGNATURE,
+                       "accepted_value_max": VALUE_SIGNATURE + 7,
                        "bit0": "original wait timer active at Notify entry",
                        "bit1": "original spectator predicate at Notify entry",
                        "bit2": "Pawn non-null at Notify entry"},

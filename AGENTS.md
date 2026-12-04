@@ -83,7 +83,7 @@ runtime[独立arm静态](reports/first-person-arm-fallback-static.json)已核3�
 
 [有效probe-v3](reports/zone-probes-v3-runtime-summary.json)已证22:06:26 NM2/guard紧前此PC Local0、22:09:20普通timer及21 RealCharacter晚回调确实执行；不能再推人物未执行、所有PC不local或localfalse唯一根因。旧probe-v2入口false在Super前不能推guard值，旧context/Return-padding错误及更正均保留于[证据矩阵E48–E54](docs/validation.md)。[原包同图对照](reports/original-room-control-runtime-summary.json)正常Map540/Mode260/Sub4097普通PVE世界/HUD/下水道任务/计时28:42→26:55成功，非练习；仍无双端/共享AI/伤害/死亡/进度成功。
 
-当前物理overlay为原版Notify诊断3353，Base180、ZONE55206。停机回滚为T40的4c1677。 [部署](reports/notify-entry-original-deployment.json)。
+当前物理overlay为未修改原包3cb93b，Base180、ZONE55206，13:35已清。3353诊断与未修改原包均观察到无手和武器。签名诊断仅通过离线独审，未部署。 [原包运行摘要](reports/stock-combat-runtime-summary.json)。
 
 Git最新已SSH push并通过只读HTTPS远端引用精确复核为`73a1010644dbd61b33cb59ba86547c81d7959255`（selector/local实测及完整清理，11files/194252B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
 

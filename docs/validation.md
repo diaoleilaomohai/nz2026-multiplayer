@@ -108,6 +108,8 @@
 | E91 | 4c1677相对22dbe仅Show改59B，54种类型保护场景和0/1/2/3通过。可见UTGame两个导出表指向相同getter脚本，同名导入为0。12:36隔离部署回读同哈希，自有运行进程及监听均为空 | [组件](../core/reports/character-scheduler-diagnostics-verification.json)、[独立复核](../reports/character-scheduler-independent-review.json)、[部署](../reports/character-scheduler-deployment.json) | -239 item=PlayerID，bit0=GRI队列非空，bit1=PCC定时器已注册。仅关联一致的非零PlayerID。实际引擎派发、报告送达和PVE待验。回滚22dbe |
 | E92 | T40用户确认自建房间路径，服务确认Map540/Mode260/Sub4097建房开局。开局+13秒PlayerID257的-239=3；最后采样+74.693秒，控制器从启动计时自然到期，清理后自有进程和监听为空 | [运行摘要](../reports/character-scheduler-runtime-summary.json) | 早采样GRI队列非空且PCC timer active。实际PCC回调、晚期条件、跨180秒、可玩PVE和多人均待验 |
 | E93 | 静态对照原包与T40，Notify和两种RestartPlayer脚本一致。Notify清等待后需加载完成定时器活跃且非旁观者才调用RestartPlayer。ServerSetProcessingComplete只置位，viewport另读Pawn和first-player | [静态校核](../core/reports/character-notify-restart-static.json) | 原包、T39、T40的保留日志缺相应原始事件，运行派发、子类选择和Pawn生成均待证 |
+| E94 | 3353原版诊断覆盖开局后210.132秒并全清。用户实见进图、受伤、商店可购HP，手与武器不可见且无法射击。十条-238均与原版序列一致 | [运行摘要](../reports/notify-entry-original-runtime-summary.json) | Notify阳性未观测到。历史原包HUD对照缺射击验证，武器状态是否回归待未修改原包同条件对照 |
+| E95 | 未修改原包3cb93b，同Map540和隔离账号，13:32:02开局并覆盖210.137秒，进图后仍无手或武器，清理完成 | [原包运行](../reports/stock-combat-runtime-summary.json) | 加载日志有角色100600及武器100497，隔离存档无已持久化道具覆盖或初始道具删除。武器缺失机制及射击伤害仍待验证 |
 
 组件汇报尚无独立结果文件的条目明确注明来源，不提升为双端实战结论。
 

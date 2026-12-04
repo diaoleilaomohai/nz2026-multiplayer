@@ -1,0 +1,67 @@
+{
+  "Project": "COOP26",
+  "At": "2026-12-04T13:19:41.8971528+08:00",
+  "Run": "admin-ordinary-20261204-131428-342",
+  "RoomCreated": "13:15:43 +08:00",
+  "Room": "Map540 Mode260 Sub4097, one owner UIN100001",
+  "Sampling": {
+    "lobby_deadline_utc": "2026-12-04T05:24:29.2231786Z",
+    "hard_deadline_utc": "2026-12-04T05:27:59.2231786Z",
+    "start_marker": "2026/12/04 13:15:55 [zone] room 1 start match by uin=100001 map=AD43-Europe_AD43_PBR_Main mode=260 submode=4097 port=65008 members=1 local-smoke=true",
+    "first_observed_utc": "2026-12-04T05:15:55.8811707Z",
+    "sample_deadline_utc": "2026-12-04T05:19:25.8811707Z",
+    "last_game_alive_utc": "2026-12-04T05:19:26.0130018Z",
+    "covered_seconds": 210.132,
+    "status": "complete"
+  },
+  "Samples": 267,
+  "ControllerElapsedSeconds": 302.062,
+  "OwnedGameExited": true,
+  "OwnershipUnresolved": false,
+  "CleanupErrors": [],
+  "ObservedByUser": [
+    "World entered",
+    "Hands and weapon invisible",
+    "Could not shoot",
+    "Enemies could damage player",
+    "HP purchasable in shop"
+  ],
+  "HistoricalControl": "Unmodified original ordinary Map540 produced task HUD and timer progression; firing and damage were not independently verified.",
+  "Key238Readings": [
+    "4=0",
+    "5=0",
+    "6=0",
+    "7=0",
+    "8=0",
+    "9=0",
+    "10=0",
+    "11=0",
+    "3400=260521",
+    "3401=0"
+  ],
+  "IdenticalToStockSequence": true,
+  "NotifyEntryPositiveVerified": false,
+  "PlayablePveVerified": false,
+  "RuntimeProcesses": [],
+  "ControllerRemaining": [],
+  "Tcp": [],
+  "Udp": [],
+  "Overlay": "3353E09BD87BB3CCD4A53BDE04A0C4C3469836EB1DB2AD20E8D53C6613DD5382",
+  "Original": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "Base180": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+  "SourceSaveUnchanged": true,
+  "ResourceLinks": [
+    {
+      "Type": "",
+      "Count": 1
+    },
+    {
+      "Type": "Junction",
+      "Count": 28
+    },
+    {
+      "Type": "SymbolicLink",
+      "Count": 195
+    }
+  ]
+}

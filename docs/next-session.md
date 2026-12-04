@@ -4,7 +4,7 @@
 
 **先证原版阳性。** 在原包和Listen使用同一诊断，逐级验证同一控制器收到Notify、定时器与旁观者条件、实际Restart派发以及Pawn。原包阳性须结合可操作HUD及报告送达。若诊断无法可靠区分这三类停点，停止重复请用户开房，离线修正上报或插桩设计。第一关仍是房主可操作、任务推进、跨180秒。双人大厅待独立Windows环境，当前已有用户VM不参与。
 
-**现阶段部署。** 原版诊断3353已停机部署，组件和独立字节复核通过，尚无游戏启动。清理后的Listen基线只保留TRAVEL、INIT、PBP和LOADER，后续用新pair比较。-238 item为typed TGPRI的正PlayerID，三个bit是Notify入口时定时器活跃、旁观者条件和Pawn非空。结合服务端单房主归属与原版阳性，直接Restart派发和重启后Pawn仍需后续证据。Warn候选仅保留供离线研究，既往警告送达未经证实，缺少逐条身份、定时器和Pawn，未采用。控制器已有按确切Map540开局再观察210秒的可选模式。 [部署](../reports/notify-entry-original-deployment.json)。
+**3353原版诊断对照已结束。** 开局后覆盖210.132秒，随后自然到期并清理。用户实见人物进入世界、受伤、商店可购HP，手与武器不可见、无法射击。历史原包仅证HUD及任务计时，射击基线待核。十条-238行与原版序列相同，无可归属Notify探针。带签名新候选解决字段碰撞，实际送达仍待证。未修改原包3cb93b随后完成同房主同图对照，亦复现无手和武器，开局后覆盖210.137秒。隔离存档未查到角色道具覆盖或已删除初始道具，加载日志显示角色100600与武器100497。GM只读核对首个背包含未过期主武器100497及副武器100009。GM检查未发放道具或修改账号，检查已清理。武器告警与该资源的关系未证。Listen实机暂停。 [未修改原包对照](../reports/stock-combat-runtime-summary.json)。 [3353运行摘要](../reports/notify-entry-original-runtime-summary.json)。
 
 **T40运行已结束。** 用户确认大厅→自建房间→local channel→local subchannel→房间列表创建。服务记录12:47:50建房、12:48:27开局，Map540/Mode260/Sub4097。13秒同局早样本PlayerID257、-239=3，采样时GRI队列非空且PCC定时器active。600秒控制器窗口从启动计时，自然到期前最后采样距实际开局74.693秒。晚期状态、是否跨180秒及可玩PVE均未验证。12:50:22独立复核自有进程与监听已清。游戏最后一次采样仍活，应用日志无对应崩溃或挂起事件，关闭时点符合控制器到期清理，报告未记单独终止时刻。 [运行摘要](../reports/character-scheduler-runtime-summary.json)。
 
@@ -51,7 +51,7 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 [身份接口静态](../core/reports/local-pri-identity-static.json)恢复IsLocalPlayerPRI74disk118VM为Owner→PC.Player→LocalPlayer的原Engine脚本，旧native术语撤回但artifact/调用typeguard不变。原FindLocalPlayer224/332按PRI.Uin==LoginUIN取GRI.PRIArray首匹配，无LocalPlayer条件；非空identity/exact当前PRI/typed reciprocalOwner的未来权限表达式仅准备，未预算/实施/测试，不是独立认证/唯一用户/多人证明。当前22dbe本轮已完成/全清，无功能变化，下一schema候选未部署。
 ## 当前物理状态与回滚
 
-- 运行壳sandbox/host-pve-01，当前实体overlay为原版Notify诊断3353，Base180、ZONE55206。13:08停机回读与ValidateOnly通过。停机回滚为4c1677。 [部署](../reports/notify-entry-original-deployment.json)。
+- 运行壳sandbox/host-pve-01，当前实体overlay为未修改原包3cb93b，Base180、ZONE55206。13:35独立核对自有进程、控制器及监听均已清理。停机回滚路径为3353诊断候选。 [部署](../reports/stock-combat-deployment.json)。
 - workspace `Client/Engine/Config/BaseEngine.ini` 已由[postrun恢复](../reports/timeout-probe-postrun-restore.json)exact回原180，SHA`39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7`；15候选/原backup/manifest仅sandbox/timeout-probe-v1私存，不入Git，不要为查状态重新apply。23:05[预检restore](../reports/timeout-probe-restore.json)保留原记录，23:14最终恢复另文件，不能混用。
 - 原包hash `3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b`，位于原安装 `E:\夸克\NZ2026\本体\NZ26`；从未用实验覆盖原包/个人save。工作区`CookedPC`指向物理overlay，原源junction保留`CookedPC.source-link`，其他素材仍只读联接。
 - [overlay脚本](../host/prepare-cooked-overlay.ps1)仅停机操作精确workspace junction，Restore只移junction本身，禁止递归删除/写穿资源。Prepare默认v2是历史入口；当前character-route以[专门部署](../reports/character-route-deployment.json)为准，勿为查状态重跑Prepare。

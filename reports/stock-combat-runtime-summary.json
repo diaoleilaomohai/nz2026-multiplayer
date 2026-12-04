@@ -1,0 +1,51 @@
+{
+  "At": "2026-12-04T13:35:53.1492281+08:00",
+  "Run": "admin-ordinary-20261204-132427-471",
+  "RoomCreated": "13:31:57 +08:00",
+  "PostStart": {
+    "lobby_deadline_utc": "2026-12-04T05:34:28.4064417Z",
+    "hard_deadline_utc": "2026-12-04T05:37:58.4064417Z",
+    "start_marker": "2026/12/04 13:32:02 [zone] room 1 start match by uin=100001 map=AD43-Europe_AD43_PBR_Main mode=260 submode=4097 port=65008 members=1 local-smoke=true",
+    "first_observed_utc": "2026-12-04T05:32:02.7272859Z",
+    "sample_deadline_utc": "2026-12-04T05:35:32.7272859Z",
+    "last_game_alive_utc": "2026-12-04T05:35:32.8641829Z",
+    "covered_seconds": 210.137,
+    "status": "complete"
+  },
+  "Samples": 596,
+  "OwnedGame": {
+    "mapping_verified": true,
+    "created": "2026-12-04T13:24:28.442806+08:00",
+    "parent_pid": 34876,
+    "image_path_visible": true,
+    "pid": 6724,
+    "process_handle_held": true
+  },
+  "OwnedGameExited": true,
+  "CleanupErrors": [],
+  "ObservedByUser": "Entered world, hands and weapon invisible",
+  "FiringDamageVerified": false,
+  "PrivateDatabase": "sandbox/host-pve-01/Data/save.sqlite3",
+  "AccountUin": 100001,
+  "PersistedRolePropOverrides": 0,
+  "PersistedDeletedStarterProps": 0,
+  "LoadingRole": 100600,
+  "LoadingWeapon": 100497,
+  "ResourceWarningEvidence": "Mesh_Rifle TGAttachment_SuanNi twice and NPC attachment warnings occur in both earlier runs and stock combat run. No link established to weapon 100497.",
+  "Overlay": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "Original": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SourceSaveUnchanged": true,
+  "Base180": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+  "Runtime": [],
+  "Controller": [],
+  "Tcp": [],
+  "Udp": [],
+  "ReadOnlyGmFirstLoadout": {
+    "Primary": 100497,
+    "Secondary": 100009,
+    "ItemsGranted": false,
+    "BothUnexpired": true,
+    "AccountModified": false,
+    "CleanedUp": true
+  }
+}
