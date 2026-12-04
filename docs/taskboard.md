@@ -48,6 +48,7 @@
 | T40 | 同位置队列与PCC定时器诊断 / core_sol、runtime_sol | 已运行并清理，观察窗口不足 | Map540已建房开局，13秒PlayerID257的-239为3，队列非空且定时器已注册。最后采样为开局后74.693秒。 [运行摘要](../reports/character-scheduler-runtime-summary.json) | 晚期采样与PVE验收未完成，冻结Listen功能补丁 | 2026-12-04 |
 | T41 | 双人大厅 / runtime_sol | 离线准备，待真双端 | launcher离线20项通过 | 两台Windows、匹配隔离副本、两个账号及同一隔离smoke主机。核同房名单、两UIN及离开重进传播，截止开局前 | 2026-12-04 |
 | T42 | 房主加载差分 / core_sol | 日志对比完成一轮，断点待证 | 原包+103.788秒已有HUD并见AD43 AI资源告警，T39/T40未见同类日志 | 查可归属Pawn/Notify/Restart或更早事件，T40晚期无样本 | 2026-12-04 |
+| T43 | 原包与Listen共用房主加载诊断 / core_sol实现、runtime_sol独审及独占部署、docs_sol管理Git | 数字方案双PASS，原版3353已隔离部署，待原版阳性 | 先验原版可玩及诊断送达，再比较Notify、条件、Restart和Pawn，可靠性不足时结束本轮人工开房 | 独审通过后才部署，主会话调度验收 | 2026-12-04 |
 
 ## 当前关键路径
 

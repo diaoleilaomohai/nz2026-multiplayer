@@ -46,6 +46,7 @@
 | D40 | 早晚selector/local同真后，不实施authUID替代，下一同位置queue/timer二分 | 22dbe实际postBegin与晚phase PID257均3，仍180-181s人物/184s统计/失败结算noHUD，388.046s全清/原hash。只排采样许可false，不证Begin尾/PCCbody或native完成。下一仅Show单body两位bit0原IsProcessingAvatarData(queue非空)、bit1PCCtimeractive，原位置/typeguard/全部功能保，不加第三位/清timer/强Restart。StarttimerActive对NM2可早退只是有依据未命中假设，当前候选准备/未GUI |
 | D41 | 冻结Listen功能补丁，转正常专服入口评估 | T40确认早采样队列非空且PCC定时器已注册。控制器从启动计时自然到期，开局后约75秒结束，晚期与根因未分辨。此前须有可信加载断点且能预言用户可见改进，才重新评估Listen；本轮不再请用户重复。第一关仍为房主可操作、任务推进、跨180秒，第二关为不同玩家同局共同看到战斗。 [运行摘要](../reports/character-scheduler-runtime-summary.json) |
 | D42 | 明确外部分发材料的依赖范围 | 正常专服入口仍缺v105匹配组件与说明。双人大厅验收可基于现有smoke主机和两台隔离客户端准备，房主差分可基于现有日志推进。两线均未完成实测验收，Listen功能补丁继续冻结至可信加载断点 |
+| D43 | 先验原包阳性再用同一诊断比较Listen | 区分Notify未到、条件早退和Restart后Pawn缺失。上报或插桩无法可靠区分时停止重复人工开房，回到离线设计。房主验收优先于双人大厅 |
 
 ## 当前待验证假设
 

@@ -10,6 +10,7 @@ param(
     [switch]$ExperimentalSingleOwnerUi,
     [string]$SingleOwnerPython,
     [switch]$ObserveOldDsUdp,
+    [switch]$ObserveAfterMap540Start,
     [switch]$TimeoutCausalityProbe,
     [switch]$DryRun,
     [switch]$ValidateOnly
@@ -25,6 +26,9 @@ $catalogRoot=if($SourceCatalog){Join-Path ((Get-Content -LiteralPath (Join-Path 
 if($SourceCatalog -and $Mode -ne 'Ordinary'){throw 'SourceCatalog is only supported for the ordinary client with native-disabled smoke infrastructure.'}
 if($ExperimentalSingleOwnerUi -and ($Mode -ne 'Ordinary' -or -not $SourceCatalog -or $Uin -notin @(0,100001))) { throw 'Private UI experiment requires Ordinary, SourceCatalog and the dedicated owner UIN.' }
 if($ObserveOldDsUdp -and -not $ExperimentalSingleOwnerUi){throw 'Old-DS observer is limited to the reviewed one-owner UI experiment.'}
+if($ObserveAfterMap540Start -and (-not $ExperimentalSingleOwnerUi -or $ObserveOldDsUdp -or $ImageSamplePython -or $TimeoutCausalityProbe)){
+    throw 'Post-start observation requires the one-owner Ordinary run without a second diagnostic observer.'
+}
 if($TimeoutCausalityProbe -and (-not $ExperimentalSingleOwnerUi -or $ObserveOldDsUdp)){throw 'Timeout timing probe requires one-owner UI mode with the endpoint observer disabled.'}
 $stamp=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $run=Join-Path $instance "Logs\admin-$($Mode.ToLower())-$stamp"
@@ -50,6 +54,21 @@ $plan=[ordered]@{
     observeOldDsUdp=[bool]$ObserveOldDsUdp
     timeoutCausalityProbe=[bool]$TimeoutCausalityProbe
     lifecycle_controls=@('A candidate process is assigned ownership only after mapping, parent, name and held-handle creation-time checks.','Game, entry, descendants and host cleanup are independent error-handled steps.','Unknown ownership is reported as unresolved; invisible image paths are not counted as zero.','No preexisting game/entry/managed host is reused or terminated.')
+}
+if($ObserveAfterMap540Start) {
+    $plan.post_start_observation=@{
+        lobby_seconds=$Seconds; post_start_seconds=210; hard_sampling_seconds=$Seconds+210
+        room_map=540; mode=260; submode=4097; uin=100001
+    }
+}
+
+function Find-Map540Start($Text) {
+    $start = [regex]::Match($Text, '(?m)^\d{4}/\d{2}/\d{2} \d{2}:\d{2}:\d{2} \[zone\] room (\d+) start match by uin=100001 map=AD43-Europe_AD43_PBR_Main mode=260 submode=4097 port=65008 members=1 local-smoke=true\r?$')
+    if($start.Success) {
+        $roomId = $start.Groups[1].Value
+        $created = "(?m)^\d{4}/\d{2}/\d{2} \d{2}:\d{2}:\d{2} \[zone\] room $roomId created by uin=100001 [^\r\n]* mode=260 map=540 submode=4097\r?$"
+        if($Text.Substring(0,$start.Index) -match $created) { return $start.Value.TrimEnd() }
+    }
 }
 if($ImageSamplePython) {
     if($Mode -ne 'Ordinary') { throw 'Image sampling is supported only on the ordinary isolated baseline.' }
@@ -120,6 +139,15 @@ try {
     $entryProcess=Start-Process -FilePath $entry -ArgumentList $quoted -WorkingDirectory $instance -WindowStyle Hidden -PassThru -Environment $environment -RedirectStandardOutput $stdout -RedirectStandardError $stderr
     $report.entry_pid=$entryProcess.Id
     $deadline=[DateTime]::UtcNow.AddSeconds($Seconds)
+    $postStart=$null
+    if($ObserveAfterMap540Start) {
+        $postStart=[ordered]@{
+            lobby_deadline_utc=$deadline.ToString('o'); hard_deadline_utc=$deadline.AddSeconds(210).ToString('o')
+            start_marker=$null; first_observed_utc=$null; sample_deadline_utc=$null
+            last_game_alive_utc=$null; covered_seconds=0; status='no_verified_start'
+        }
+        $report.post_start_observation=$postStart
+    }
     do {
         if(-not $ownedGameHandle) {
             $ownership=Get-CoopOwnedGame $entryProcess $game $stdout
@@ -167,13 +195,39 @@ try {
             $scopeGames=@(Get-Process -Name 'TGame','client-entry' -ErrorAction SilentlyContinue)
             if($scopeGames.Count -gt 2){throw 'A second game/entry was observed; single-owner UI experiment aborted.'}
             $report.single_owner_scope=[ordered]@{experimentalSingleOwnerUi=$true;authenticated_uins=$scopeUins;start_count=$scopeStarts.Count;single_member_smoke_owner_verified=($scopeStarts.Count -gt 0);checked_utc=[DateTime]::UtcNow.ToString('o')}
+            if($postStart) {
+                if($scopeStarts.Count -gt 1) { throw 'Post-start observation requires exactly one start.' }
+                $now=[DateTime]::UtcNow
+                if(-not $postStart.start_marker -and $now -lt $deadline) {
+                    $marker=Find-Map540Start $scopeText
+                    if($marker) {
+                        $postStart.start_marker=$marker
+                        $postStart.first_observed_utc=$now.ToString('o')
+                        $deadline=$now.AddSeconds(210)
+                        $postStart.sample_deadline_utc=$deadline.ToString('o')
+                        $postStart.status='incomplete'
+                    }
+                }
+                if($postStart.start_marker -and $ownedGameHandle -and -not $ownedGameHandle.HasExited -and -not $entryProcess.HasExited) {
+                    $postStart.last_game_alive_utc=$now.ToString('o')
+                    $postStart.covered_seconds=[Math]::Round(($now-([datetime]$postStart.first_observed_utc).ToUniversalTime()).TotalSeconds,3)
+                    if($postStart.covered_seconds -ge 210) { $postStart.status='complete' }
+                }
+            }
         }
         $report.samples+=@{at_utc=[DateTime]::UtcNow.ToString('o');entry_alive=(-not $entryProcess.HasExited);game_pid=if($ownedGame){$ownedGame.ProcessId}else{$null};udp=$udp}
         $progress=@{at_utc=[DateTime]::UtcNow.ToString('o');mode=$Mode;entry_pid=$entryProcess.Id;owned_game=$report.owned_game_identity;latest_sample=$report.samples[-1];native_multiplayer_verified=$false}
+        if($postStart){ $progress.post_start_observation=$postStart }
         try{[IO.File]::WriteAllText((Join-Path $run 'progress.json'),($progress | ConvertTo-Json -Depth 6))}catch [IO.IOException]{$report.monitoring_warnings+=$_.Exception.Message}
-        if($entryProcess.HasExited) { break }
-        Start-Sleep -Milliseconds 1000
-    } while([DateTime]::UtcNow -lt $deadline)
+        if($entryProcess.HasExited -or ($postStart -and $ownedGameHandle -and $ownedGameHandle.HasExited)) { break }
+        if($postStart) {
+            $remaining=[Math]::Ceiling(($deadline-[DateTime]::UtcNow).TotalMilliseconds)
+            if($remaining -le 0) { break }
+            Start-Sleep -Milliseconds ([Math]::Min(1000,$remaining))
+        } else {
+            Start-Sleep -Milliseconds 1000
+        }
+    } while($postStart -or [DateTime]::UtcNow -lt $deadline)
     $report.entry_exited=$entryProcess.HasExited
     $report.entry_exit_code=if($entryProcess.HasExited){$entryProcess.ExitCode}else{$null}
     $report.native_log_present=(Test-Path -LiteralPath $nativeLog)

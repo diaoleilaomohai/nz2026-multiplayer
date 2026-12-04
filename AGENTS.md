@@ -2,7 +2,7 @@
 
 **用户已于2026-12-04恢复。** 10:21暂停记录见Git3490195。当前执行由docs_sol管理Git及接力，core_sol负责组件，runtime_sol负责独立复核与运行，root负责指挥和用户沟通。上次真实开房100629-199早晚同PID257 selector/local均3，180秒附近仍失败并全清。
 
-本轮决断：开房诊断须尽可能区分队列与PCCtimer状态；只有定位具体断点且能预言可观测改进才做最小修正，否则冻结Listen补丁并评估正常专服路线。用户感知第一关=房主可操作/任务推进/跨过180秒，第二关=不同玩家同局共同看到战斗，均尚未通过。
+本轮先在原包和Listen采用相同诊断。先验原版阳性，再区分加载通知未到、条件早退、Restart后未观察到Pawn。若上报或插桩不能可靠区分，停止重复人工开房并回到离线观测设计。第一关是房主可操作、任务推进、跨180秒。双人大厅需额外独立Windows，本轮排在房主验证后，现用VM只作已完成的盘点。
 外部分发材料仅影响正常专服入口。现有材料继续用于双人大厅验收准备与房主加载差分。Listen功能补丁仍待可信加载断点。
 
 **T40运行已结束。** 用户确认大厅→自建房间→local channel→local subchannel→房间列表创建。服务记录12:47:50建房、12:48:27开局，Map540/Mode260/Sub4097。13秒同局早样本PlayerID257、-239=3，采样时GRI队列非空且PCC定时器active。600秒控制器窗口从启动计时，自然到期前最后采样距实际开局74.693秒。晚期状态、是否跨180秒及可玩PVE均未验证。任务自有运行进程与监听已清。 已冻结Listen功能补丁，待可信加载断点；转正常专服入口盘点。 [运行摘要](reports/character-scheduler-runtime-summary.json)。
@@ -83,7 +83,7 @@ runtime[独立arm静态](reports/first-person-arm-fallback-static.json)已核3�
 
 [有效probe-v3](reports/zone-probes-v3-runtime-summary.json)已证22:06:26 NM2/guard紧前此PC Local0、22:09:20普通timer及21 RealCharacter晚回调确实执行；不能再推人物未执行、所有PC不local或localfalse唯一根因。旧probe-v2入口false在Super前不能推guard值，旧context/Return-padding错误及更正均保留于[证据矩阵E48–E54](docs/validation.md)。[原包同图对照](reports/original-room-control-runtime-summary.json)正常Map540/Mode260/Sub4097普通PVE世界/HUD/下水道任务/计时28:42→26:55成功，非练习；仍无双端/共享AI/伤害/死亡/进度成功。
 
-当前物理overlay为character-scheduler-probes-v1，SHA 4c1677…3dfe，停机回滚到character-route-probes-v1的22dbe…ede2。SourceCatalog只读原Client资产，entry/DB/config/log位于workspace，Ordinary/smoke=true禁native allocator。ROLE/ZONE/GM=55105/55206/55180，register55181（默认ZONE55106）。Map540/Map457分开，隔离测试账号使用独立DB，非smoke成员/endpoint/token仍待解。
+当前物理overlay为原版Notify诊断3353，Base180、ZONE55206。停机回滚为T40的4c1677。 [部署](reports/notify-entry-original-deployment.json)。
 
 Git最新已SSH push并通过只读HTTPS远端引用精确复核为`73a1010644dbd61b33cb59ba86547c81d7959255`（selector/local实测及完整清理，11files/194252B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
 

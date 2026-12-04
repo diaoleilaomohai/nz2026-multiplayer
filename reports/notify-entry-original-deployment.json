@@ -1,0 +1,33 @@
+{
+  "Project": "COOP26",
+  "At": "2026-12-04T13:08:26.8150286+08:00",
+  "Candidate": "Notify entry, original control",
+  "OverlaySha256": "3353E09BD87BB3CCD4A53BDE04A0C4C3469836EB1DB2AD20E8D53C6613DD5382",
+  "CookedPCReadbackSha256": "3353E09BD87BB3CCD4A53BDE04A0C4C3469836EB1DB2AD20E8D53C6613DD5382",
+  "OriginalPackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "Base180Sha256": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+  "RollbackSha256": "4C16770369C0712A731F8CBAE86089AB72A735326ABB498022E3F69129EA3DFE",
+  "Rollback": "sandbox/character-scheduler-probes-v1/UTGame.character-scheduler.u",
+  "IdleVerified": true,
+  "ValidateOnlyPassed": true,
+  "ZonePort": 55206,
+  "ObserverDisabled": true,
+  "Owner": {
+    "experimentalSingleOwnerUi": true,
+    "account_count": 1,
+    "uin": 100001,
+    "credential_columns_read": false,
+    "database_modified": false
+  },
+  "PostStart": {
+    "mode": 260,
+    "room_map": 540,
+    "uin": 100001,
+    "submode": 4097,
+    "hard_sampling_seconds": 810,
+    "post_start_seconds": 210,
+    "lobby_seconds": 600
+  },
+  "GuiStarted": false,
+  "RuntimeVerified": false
+}
