@@ -1,0 +1,13 @@
+{
+  "project": "COOP26",
+  "level": "Independent source/fixed-artifact review before deployment",
+  "candidate_sha256": "c45e7c230d13c76b88585960809f07484ff78a1390a84031320948068962ded4",
+  "passed": false,
+  "deployed": false,
+  "runtime_launched": false,
+  "failure": "Helper type-checks GRI but calls native preload queries with TGPRI(PC.PlayerReplicationInfo), even when that cast is None. Native null-argument handling is not recovered.",
+  "test_gap": "Initial72 cases varied GRI/world/PID but always used a valid TGPRI; they did not verify None/wrong-PRI short-circuit.",
+  "minimal_correction": "Guard helper entry with TGPRI(PC.PRI)!=None, otherwise immediate void Return without a report. Remove duplicated TGPRI casts from the two arguments after that guard, retaining the same reference budget. Explicit negative cases must call neither native query nor report.",
+  "scope": "Existing4body diagnostic plan remains; no game state, new helper, timer or loading gate change.",
+  "limitation": "This identifies a diagnostic safety gap, not an observed game crash or original loading failure."
+}

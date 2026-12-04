@@ -301,12 +301,56 @@ an upstream preload/data condition may prevent reaching it. Non-null arms alone
 would not count as success. No further preload-gate expansion is justified
 without a distinguishing observation.
 
+The first preload diagnostic candidate
+`c45e7c230d13c76b88585960809f07484ff78a1390a84031320948068962ded4`
+was rejected during independent review and never deployed: its checked GRI
+callee did not protect the two native inputs against absent/wrong-class PC.PRI.
+The original72 tests covered valid TGPRI only, so their pass did not establish
+that safety property. This is an unrecovered native-input contract risk, not an
+observed engine crash. The old report is retained as
+`preload-gate-v1-verification.json`; the correction is
+`preload-gate-guard-correction.json`.
+
+The actual v2 artifact is
+`a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0`,
+727 differing bytes from7c6 in the same four physical scripts. Its helper first
+checks TGPRI(PC.PRI)!=None; the false edge goes directly to void Return with no
+query or report reachable. The guard replaces two repeated parameter casts,
+retaining25 executable reference operands plus one unreachable ObjectNone after
+Return, exact397 storage/501 VM. Both native query arguments read the checked
+caller's PC.PRI, while the native callee is the safe TGGRI context. The final216
+paths comprise72 valid TGPRI query/GRI/world/PlayerID cases and144 absent/wrong
+PRI paths with zero native-spy calls and no reachable report. Valid PlayerID0
+still reports real bits but cannot support phase association. All context
+spans, helper reachable CFG, whole-package mask, original AST/coordinates,
+jumps and iterator ends pass. Runtime's independent actual-artifact review
+also passes (`../../reports/preload-gates-independent-review.json`), including
+72 separate spy cases and an independently reconstructed whole-byte expectation.
+At2026-12-04 08:30:51+08:00, the physical overlay was deployed/read back as a461
+with runtime count0, original Base180/source-package hashes preserved, observer
+disabled and7c6 rollback (`../../reports/preload-gates-deployment.json`). No new
+GUI run has started; actual engine outcome remains pending.
+
+ShowMoveStats reports IsReplicationInfoLoadCompleteByPRI and IsCacheTextureLoaded
+as bits0/1 with PlayerID item; both PBP early calls become ten NOPs. StartProcessing
+moves a combined two-log/five-reference budget to call the helper after original
+Cache/Async and before BeginProcess; the original late -233/Show sequence remains.
+All resource calls/arguments/order and functional gates stay intact. Early false
+after Async can be normal. Missing/non-PC PRI.Owner gives no snapshot, not false
+readiness. The checked owner's helper reads PC.PRI, so reciprocal PRI.Owner/PC.PRI
+consistency remains an engine assumption; zero or mismatched identity cannot
+support a same-object phase comparison. Native C++ query internals are unrecovered;
+there is no script PRI mutation between the type guard and queries. An initial
+v1 evaluator incorrectly used callee context for arguments; correcting that test
+did not change v1 bytes and is separate from the later missing-PRI-guard rejection.
+
 Current keys identify InitGame positive control (-229, item map540), PBP
 NetMode (-230), ServerLoad query failure (-231), ordinary CharacterProcessing
 timer branch (-232), and RealCharacterProcessing (-233); all four PC stage
-items are parsed TGPRI.Uin. Key-239 now carries the seven-bit object-state mask
-with PRI.PlayerID as item; its earlier local-controller boolean schema is
-historical and must not be used to decode current candidates.
+items are parsed TGPRI.Uin. Key-239 in the newest preload diagnostic now carries
+two bits (replication-ready/cache-texture-ready) with PRI.PlayerID as item.
+Earlier seven-bit object-state and local-controller boolean schemas are
+historical and must not be used to decode the newest candidate.
 The challenge GRI path uses a separate existing five-second timer and does not
 emit -232. Absent stage signals require interpreting the positive control and
 helper validity; they must not be equated with absent game code.

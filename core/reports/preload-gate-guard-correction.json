@@ -1,0 +1,67 @@
+{
+  "project": "COOP26",
+  "date_asia_shanghai": "2026-12-04",
+  "level": "Static and component safety correction; not an engine outcome",
+  "rejected_v1": {
+    "candidate_sha256": "c45e7c230d13c76b88585960809f07484ff78a1390a84031320948068962ded4",
+    "verification_preserved": "core/reports/preload-gate-v1-verification.json",
+    "independent_rejection": "reports/preload-gate-v1-review-failure.json",
+    "valid_tgpri_cases": 72,
+    "absent_or_wrong_pri_cases": 0,
+    "gap": "A safe TGGRI context protected the native callee but not the TGPRI(PC.PRI) input. Cast failure could pass None to either native query; native acceptance of that input is unrecovered.",
+    "deployed": false,
+    "engine_crash_observed": false,
+    "test_context_correction": "An earlier evaluator treated native arguments as callee-relative. It was corrected to caller FFrame.Object without changing v1 bytes. The later typed-input rejection is a separate issue."
+  },
+  "v2": {
+    "artifact": "sandbox/preload-gate-probes-v2/UTGame.preload-gates.u",
+    "candidate_sha256": "a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0",
+    "base_arm_sha256": "7c6cac68a70dc5d28cc14eaff59dbd47e49954e8dfd9cb51b8fd30ea06974d57",
+    "bytes": 115973244,
+    "different_bytes_from_arm": 727,
+    "physical_scripts_changed": 4,
+    "guard": "TGPlayerReplicationInfo(PC.PlayerReplicationInfo) != None",
+    "guard_false_cfg": "Jump directly to void Return; neither query nor report statement is reachable.",
+    "actual_artifact_live_roots": [
+      {"opcode": 7, "storage": [0, 16], "vm": [0, 24], "false_target_vm": 302},
+      {"opcode": 25, "storage": [16, 202], "vm": [24, 302]},
+      {"opcode": 4, "storage": [202, 204], "vm": [302, 304]}
+    ],
+    "native_arguments": "Both query inputs read the original caller PC.PlayerReplicationInfo after the typed guard; the contextual callee is TGGameReplicationInfo.",
+    "budget": {
+      "helper_storage": 397,
+      "helper_vm": 501,
+      "executable_reference_operands": 25,
+      "unreachable_object_none_reference_operands_after_return": 1,
+      "reason": "Remove two duplicated parameter casts and spend the same two references on the entry guard."
+    },
+    "verification": "core/reports/preload-gate-diagnostics-verification.json",
+    "valid_tgpri_paths_passed": 72,
+    "absent_or_wrong_pri_paths_passed": 144,
+    "invalid_pri_native_spy_calls": 0,
+    "invalid_pri_report_statement_reachable": false,
+    "reachable_helper_root_opcodes": [7, 25, 4],
+    "valid_playerid_zero": "Reports real query values; never associate across phases using zero identity.",
+    "package_storage_vm_contexts_cfg_coordinates_jumps_iterators_and_full_mutation_scope_passed": true,
+    "resource_calls_arguments_and_order_unchanged": true,
+    "loading_cache_watchdog_gates_unchanged": true,
+    "new_timers_flags_objects_or_exec_bindings": false
+  },
+  "limits": [
+    "Query C++ internals were not recovered. Original game code repeatedly invokes these same two queries, but this does not prove they have no native side effects.",
+    "There is no script PC.PRI mutation between the entry guard and queries; unobserved native mutation is not modeled.",
+    "StartProcessing obtains a PC from LoopPRI.Owner, then the helper reads that PC.PRI. Reciprocal engine association remains an explicit assumption.",
+    "Null or wrong-class GRI contexts produce default false query results and skip native calls; missing owner produces no snapshot. Neither absence nor an early false after Async proves a failed resource gate.",
+    "Only matching, nonzero identities with phase context may be compared. Such IDs are not native object-address proof."
+  ],
+  "independent_review": "reports/preload-gates-independent-review.json",
+  "independent_review_passed": true,
+  "independent_guard_spy_cases": 72,
+  "deployment": "reports/preload-gates-deployment.json",
+  "deployment_at_asia_shanghai": "2026-12-04T08:30:51.7437573+08:00",
+  "deployment_readback_matches_v2": true,
+  "deployment_runtime_count": 0,
+  "handoff": "Actual v2 artifact independently reviewed PASS and deployed to the stopped physical overlay. No GUI run has started at this handoff; engine results must be recorded separately.",
+  "native_world_verified": false,
+  "two_client_pve_verified": false
+}

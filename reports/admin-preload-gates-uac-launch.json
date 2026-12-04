@@ -1,0 +1,16 @@
+{
+  "At": "2026-12-04T08:32:34.8331923+08:00",
+  "ControllerPid": 46500,
+  "ControllerCreated": "2026-12-04T08:32:34.7940167+08:00",
+  "Seconds": 600,
+  "SourceCatalog": true,
+  "experimentalSingleOwnerUi": true,
+  "observeOldDsUdp": false,
+  "timeoutCausalityProbe": false,
+  "preloadGateDiagnostics": true,
+  "BaseEngineInitialConnectTimeout": 180,
+  "CandidateSha256": "a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0",
+  "Schema": "key-239 itemPRI.PlayerID bits0ReadyByPRI,1TextureCache values0..3; no PBP query",
+  "AdminLaunch": "Normal RunAs",
+  "RuntimeVerified": false
+}

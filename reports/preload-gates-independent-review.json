@@ -1,0 +1,56 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-04T00:29:57.021621+00:00",
+  "passed": true,
+  "level": "Independent guarded bounded preload diagnostic review; engine runtime pending",
+  "candidate_sha256": "a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0",
+  "base_arm_sha256": "7c6cac68a70dc5d28cc14eaff59dbd47e49954e8dfd9cb51b8fd30ea06974d57",
+  "changed_bytes": 727,
+  "exact_four_scripts": true,
+  "whole_package_mask_verified": true,
+  "guard_spy_cases": 72,
+  "functions": [
+    {
+      "function": "TGPlayerController.ShowMoveStats",
+      "valid_tgpri_guard": true,
+      "invalid_pri_direct_void_return": true,
+      "reference_operands": 26,
+      "full_context_skips": true,
+      "valid_zero_id_reports": true
+    },
+    {
+      "function": "TGPlayerController.PostBeginPlay",
+      "script_offset": 103973921,
+      "early_call_removed": [
+        214,
+        224
+      ]
+    },
+    {
+      "function": "TGPlayerController.PostBeginPlay",
+      "script_offset": 115969515,
+      "early_call_removed": [
+        214,
+        224
+      ]
+    },
+    {
+      "function": "TGGameReplicationInfo.StartProcessingCharacterData",
+      "exact_independent_reconstruction": true,
+      "original_resource_call_order_arguments_unchanged": true,
+      "safe_owner_call_after_async_before_begin": true,
+      "iterator_ends_verified": true,
+      "one_snapshot_per_qualifying_pri_per_original_invocation": true
+    }
+  ],
+  "schema": "key-239 itemPRI.PlayerID; bit0ReadyByPRI,bit1TextureCache. Values0..3 replace historical7bit object state. ValidPID0 is unassociated but still reports.",
+  "phase": "Start snapshot uses TGPC(PRI.Owner) after existing Cache+Async and before Begin; late existing Show immediately follows-233. Existing PBP Show removed; NM and UIN probes preserved.",
+  "limitations": [
+    "Missing/wrong PRI returns without query/report. Missing/wrong PRI.Owner gives no early snapshot; absence cannot establish an unexecuted callsite or false readiness.",
+    "Same-PC.PRI consistency uses engine Owner association. Compare early/late only for meaningful matching identity; zero or mismatched identity is not the same controller.",
+    "Native getters already used by original code are reused; their internal behavior is unrecovered. Early false after Async is expected and is not itself a failure cause.",
+    "No native resource gate, watchdog, loading state, timer, helper, parameter or game object is added or forced."
+  ],
+  "runtime_verified": false,
+  "two_client_pve_verified": false
+}

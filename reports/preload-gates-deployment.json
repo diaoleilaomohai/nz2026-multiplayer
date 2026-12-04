@@ -1,0 +1,15 @@
+{
+  "At": "2026-12-04T08:30:51.7437573+08:00",
+  "Candidate": "preload-gate-probes-v2",
+  "CandidateSha256": "A46178B484ED972605F10EF587A8B2E9BD1D257A610FE85C917A8F11123E0FB0",
+  "OverlayPhysical": true,
+  "RuntimeCount": 0,
+  "BaseEngineOriginal180Sha256": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+  "OriginalPackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "SingleOwnerRequired": true,
+  "ObserverDisabled": true,
+  "Rollback": "sandbox/arm-fallback-candidate-v1/UTGame.arm-fallback.u",
+  "IndependentReview": "reports/preload-gates-independent-review.json",
+  "Schema": "key-239 itemPRI.PlayerID bit0ReadyByPRI bit1TextureCache; values0..3, PBP query removed, Start+late only",
+  "RuntimeVerified": false
+}

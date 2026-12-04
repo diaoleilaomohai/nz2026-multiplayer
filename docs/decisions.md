@@ -40,6 +40,7 @@
 | D34 | timeout15未移180秒事件后，恢复180并转同PC只读对象状态，不再猜其他timeout | 实测人物仍180秒/统计182秒、7777释放及失败结算，无HUD；356.556秒完整清理，23:14:29 exact回原config180/源hash不变。有效值未知使阴性不排除全部native timer，但不足继续轮改。root调core设计PBP guard或PostLogin与晚RealComplete两时点最小bitmask/同PC身份，复用no-store模板/严格null-context-length，不新增guard/强写/造玩家；runtime限具体TG watchdog/MaxLoadingTime线索，当前仅方案/未candidate/未新GUI |
 | D35 | 晚LocalPlayer存在而Pawn位0后，先只读追Pawn/RestartPlayer/first-player现有生命周期 | object-state实测早ID0=24不能关联晚UIN100001/ID257=27，晚Player/LocalPlayer/PRI/GRI存在、Pawn位0，180s人物/183s统计后仍回大厅无HUD。first位0也可cast失败，Initial0在原true前预期，不据位值定根因。352.36s完整清理，原Base180/hash不变；下一core/runtime有界查现有调用/PVE spawn/NetMode guards，不CreatePlayer/SpawnPlayActor造新PC或强写Pawn/GRI，未新候选/未GUI |
 | D36 | 窄arm fallback未改变失败后，先前置数据/缓存可达性区分，不逐guard盲加 | 实测跨日仍180s人物/183s统计、lateID257mask27无Pawn位、无HUD，428.325s精确清理/原Base180/hash不变。实际fallback/DynamicLoad未标记，不能判加载本身失败；先ProcessCharacterCreation replication/cache/PRI数据到达与最小reach信号，形成有证据修复方案，再完整审阅。保watchdog/本地身份/资源真实加载，不多个guard齐放或让用户无区分空轮，当前只读会诊/未新候选GUI |
+| D37 | 前置gate诊断先解决native参数类型边界，独立通过后才部署 | 旧c45e72validcase未测None/wrongPRI，native接受未知，复制前阻断不抹失败。v2入口TGPRI非None/否则voidReturn无queryreport，216core+72独立/全结构通过，08:30:51停机部署a461。两位schema与七bit分开，Owner/GRI缺错与asyncfalse/同PID限制保留，原资源序/门槛/watchdog不动；实际信号/PVE待单轮，不逐guard盲放 |
 
 ## 当前待验证假设
 

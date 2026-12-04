@@ -228,3 +228,21 @@ gates and the original180-second character watchdog stay intact. Full byte-mode
 and local/demo route checks are in `reports/arm-fallback-candidate-verification.json`;
 the actual watchdog evidence is `reports/character-processing-watchdog-static.json`.
 Only a playable target PVE world satisfies this experiment.
+
+`build_preload_gate_diagnostics.py` retains the current functional candidate
+and samples the original native replication-ready and texture-ready queries.
+Key-239 now contains only two bits (ready/cache), with PlayerID as item. The
+early PBP snapshot is removed; an existing two-log budget places the same
+helper after StartProcessing's Cache/Async calls and before BeginProcess, via
+checked `TGPC(PRI.Owner)`, followed by the already-existing late Real snapshot.
+The v2 helper first requires `TGPRI(PC.PRI) != None`; rejection jumps directly
+to void Return, with neither query nor report reachable. Both query parameters
+read the caller PC's PRI while the callee is the checked TGGRI context. Valid
+TGPRI with PlayerID0 may report actual bits, but zero or mismatched identities
+cannot be associated across phases. No resource gate, object, timer or flag is
+changed. The v2 package hash is
+`a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0`.
+See `reports/preload-gate-diagnostics-verification.json` for the72 valid and144
+absent/wrong-PRI paths, and `reports/preload-gate-guard-correction.json` for the
+rejected, never-deployed v1 safety gap. Caller context, reciprocal Owner/PRI
+association and early-async-false limits remain; old key-239 masks are historical.
