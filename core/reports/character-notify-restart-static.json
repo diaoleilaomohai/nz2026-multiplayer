@@ -1,0 +1,34 @@
+{
+  "scope": "Read-only original v105 and exact T40 4c167703 candidate comparison using PackageView and IteratorDecoder. VM offsets are script coordinates.",
+  "functions": {
+    "notify": {
+      "body": "0xf29ad3",
+      "rows": [
+        "0x35919c",
+        "0x6428fb6"
+      ],
+      "identical": true,
+      "flow": "VM79 clears bWaitingLoadingProcessComplete. VM91 tests timer active. Inactive returns at VM116. Active clears timer at VM118, then spectator at VM138 returns at VM361. Other branch invokes contextual WorldInfo.Game.RestartPlayer(self) at VM405."
+    },
+    "restart": {
+      "bodies": [
+        "0x6336320",
+        "0x6e8e3e7"
+      ],
+      "identical": true,
+      "flow": "Both variants wait if typed PC is still waiting at VM28, call WaitClientLoadingProcessComplete at VM205, and return at VM215. Both have a later explicit UTGame.RestartPlayer call at VM13180 / VM21570. UTGame.RestartPlayer body 0x1112e22 also matches and calls inherited RestartPlayer at VM486. No generic Pawn guarantee follows from calling RestartPlayer."
+    },
+    "character_complete": {
+      "body": "0xef1334",
+      "identical": false,
+      "flow": "Original RealCharacterProcessingComplete calls ServerSetProcessingComplete. The latter body at 0xef14ac is identical and sets initial and PRI loading flags. No direct NotifyClientLoadingProcessComplete or RestartPlayer call in either original function."
+    },
+    "viewport": {
+      "body": "0x4447e26",
+      "identical": true,
+      "flow": "UTGameViewportClient.CanEndLoadingProcess reads Pawn and UTGRI.bFindFirstPlayer. HUD-level clearance also depends on this distinct predicate."
+    }
+  },
+  "runtime_log_check": "Original, T39, T40 retained entry stdout contain none of the exact stock loading-complete, waiting-to-restart, spectator rejection or Load Complete Player log messages. Runtime call and subtype selection remain unresolved.",
+  "observation": "Compare same nonzero identity and map using a positive-control run. Earliest distinguishing checks are notify entry with timer-active and spectator state, actual RestartPlayer dispatch with wait state, then same-controller Pawn before/after the actual spawn path and viewport clearance. A missing marker without validated delivery is unavailable."
+}
