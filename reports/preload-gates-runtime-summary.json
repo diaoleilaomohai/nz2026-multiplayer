@@ -1,0 +1,185 @@
+{
+  "Project": "COOP26",
+  "AtUtc": "2026-12-04T00:46:48.637810+00:00",
+  "Level": "Real bounded preload-query snapshots; cache becomes ready but playable PVE still fails",
+  "Run": "admin-ordinary-20261204-083749-417",
+  "FirstFailedLaunch": "admin-ordinary-20261204-083235-300; infrastructure port conflict, no game",
+  "EffectiveZonePort": 55206,
+  "ControllerPid": 51068,
+  "EntryPid": 12960,
+  "Game": {
+    "mapping_verified": true,
+    "image_path_visible": true,
+    "pid": 52644,
+    "parent_pid": 12960,
+    "process_handle_held": true,
+    "created": "2026-12-04T08:37:51.3648730+08:00",
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe"
+  },
+  "WindowId": 790638,
+  "CandidateSha256": "a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0",
+  "BaseInitialConnectTimeout": 180,
+  "ObserverEnabled": false,
+  "SingleOwnerScope": {
+    "experimentalSingleOwnerUi": true,
+    "authenticated_uins": [
+      "100001"
+    ],
+    "start_count": 1,
+    "single_member_smoke_owner_verified": true,
+    "checked_utc": "2026-12-04T00:45:41.7744972Z"
+  },
+  "Room": {
+    "CreatedLocal": "2026-12-04T08:40:52+08:00",
+    "StartLocal": "2026-12-04T08:40:57+08:00",
+    "Map": 540,
+    "Mode": 260,
+    "SubMode": 4097,
+    "OwnerUin": 100001,
+    "Members": 1
+  },
+  "Schema": {
+    "Key": -239,
+    "Item": "PC.PRI.PlayerID",
+    "Bit0": "IsReplicationInfoLoadCompleteByPRI",
+    "Bit1": "IsCacheTextureLoaded",
+    "Values": "0..3, replaces historical7bit object mask",
+    "Phases": "Start via checkedTGPC(PRI.Owner) after Cache/Async beforeBegin; lateShow immediately after-233; PBP query removed",
+    "ZeroIdentity": "ValidPlayerID0 may report but cannot associate across phases"
+  },
+  "ProbeObservations": [
+    {
+      "local_time": "2026/12/04 08:41:04+08:00",
+      "uin": 100001,
+      "item": 540,
+      "key": -220,
+      "value": -1
+    },
+    {
+      "local_time": "2026/12/04 08:41:04+08:00",
+      "uin": 100001,
+      "item": 540,
+      "key": -229,
+      "value": 260
+    },
+    {
+      "local_time": "2026/12/04 08:41:04+08:00",
+      "uin": 100001,
+      "item": 540,
+      "key": -222,
+      "value": 4097
+    },
+    {
+      "local_time": "2026/12/04 08:41:04+08:00",
+      "uin": 100001,
+      "item": 0,
+      "key": -230,
+      "value": 2
+    },
+    {
+      "local_time": "2026/12/04 08:41:10+08:00",
+      "uin": 100001,
+      "item": 257,
+      "key": -239,
+      "value": 1
+    },
+    {
+      "local_time": "2026/12/04 08:43:57+08:00",
+      "uin": 100001,
+      "item": 100001,
+      "key": -232,
+      "value": 2
+    },
+    {
+      "local_time": "2026/12/04 08:43:57+08:00",
+      "uin": 100001,
+      "item": 100001,
+      "key": -233,
+      "value": 2
+    },
+    {
+      "local_time": "2026/12/04 08:43:57+08:00",
+      "uin": 100001,
+      "item": 257,
+      "key": -239,
+      "value": 3
+    }
+  ],
+  "DecodedGateSnapshots": [
+    {
+      "local_time": "2026/12/04 08:41:10+08:00",
+      "PRIPlayerID": 257,
+      "value": 1,
+      "replication_info_ready": true,
+      "texture_cache_loaded": false
+    },
+    {
+      "local_time": "2026/12/04 08:43:57+08:00",
+      "PRIPlayerID": 257,
+      "value": 3,
+      "replication_info_ready": true,
+      "texture_cache_loaded": true
+    }
+  ],
+  "Protocol": [
+    {
+      "local_time": "2026/12/04 08:44:00+08:00",
+      "command": "0x423d",
+      "body_len": 92,
+      "body_sha256": "8b579f95a05c6437f20381d40992ac44ab503cbd4da027ee556329a3402b3727"
+    }
+  ],
+  "Outcome": {
+    "EarlyLocal": "2026-12-04T08:41:10+08:00",
+    "EarlySecondsAfterStart": 13,
+    "EarlyPlayerID": 257,
+    "EarlyValue": 1,
+    "LateLocal": "2026-12-04T08:43:57+08:00",
+    "LateSecondsAfterStart": 180,
+    "LatePlayerID": 257,
+    "LateValue": 3,
+    "ClientMatchStatLocal": "2026-12-04T08:44:00+08:00",
+    "ClientMatchStatSecondsAfterStart": 183,
+    "Owned7777SeenLocal": "2026-12-04T08:43:07+08:00",
+    "Owned7777AbsentLocal": "2026-12-04T08:44:24+08:00",
+    "EndFrame": "08:45:36 end-match record panel: settlement data failed / not passed",
+    "ScreenshotPrivate": "preload-gates-end-state.png",
+    "A213Observed": false,
+    "PlayableHudObserved": false,
+    "GameplayTimerAdvanceObserved": false
+  },
+  "SampleCount": 428,
+  "Target55108Samples": 0,
+  "Stop": {
+    "LocalTime": "2026-12-04T08:45:39+08:00",
+    "ExactHeldControlled": true,
+    "ControllerElapsedSeconds": 473.865,
+    "GameExited": true,
+    "EntryExited": true,
+    "Errors": [],
+    "OwnershipUnresolved": false,
+    "RequestedLocal": "2026-12-04T08:45:38+08:00"
+  },
+  "PostRun": {
+    "At": "2026-12-04T08:46:03.1689755+08:00",
+    "Run": "admin-ordinary-20261204-083749-417",
+    "RuntimeProcesses": [],
+    "Udp7777_55108_55181_65008": 0,
+    "Tcp55105_55206_55180_55181": 0,
+    "WorkspaceBase180Sha256": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+    "OverlaySha256": "A46178B484ED972605F10EF587A8B2E9BD1D257A610FE85C917A8F11123E0FB0",
+    "OriginalPackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+    "OriginalSaveSha256": "DD125005BBAE5F124ACFE8BEA5EC5172AC5CA50036F8618A72C4A4521D17ADED",
+    "ExternalConflictApplicationNotTouched": true
+  },
+  "Interpretation": [
+    "The new StartProcessing snapshot was reached with a valid TGPRI/ownerPC and nonzeroPlayerID257, after original Cache+Async calls and beforeBegin. At13s, native replication-ready was true and texture-cache was false.",
+    "At180s, the late snapshot on the same reported nonzeroPlayerID257 was3: replication-ready and texture-cache both true. This establishes change in these observed gate values; it is not a physical object address proof.",
+    "The first time texture readiness became true between the two snapshots is unknown. Its ordering relative to the watchdog decision is not observed, so earlyfalse cannot be called a root cause or justification to force a readiness flag.",
+    "Character callbacks still arrived at180s and ClientMatchStat at183s, listener released, and no playable scene appeared. The helper did not change any resource gate/watchdog/timer/state.",
+    "PBP-230 Uin0 remains unassociated. Its record must not be merged withPlayerID257 solely because the process is single-owner.",
+    "The effective ZONE55206 relaunch was a separate infrastructure correction for an existing external Bound55106 source socket; external application was left untouched."
+  ],
+  "Next": "Choose one existing legitimate Standalone resource-processing path for local listen adaptation, preserving same-PRI identity and real engine work, or obtain minimal actual ProcessCharacterCreation/arm reachability before another user round. Do not just bypass texture readiness.",
+  "TwoClientPveVerified": false
+}

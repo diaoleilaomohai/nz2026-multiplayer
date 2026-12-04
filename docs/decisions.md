@@ -41,6 +41,7 @@
 | D35 | 晚LocalPlayer存在而Pawn位0后，先只读追Pawn/RestartPlayer/first-player现有生命周期 | object-state实测早ID0=24不能关联晚UIN100001/ID257=27，晚Player/LocalPlayer/PRI/GRI存在、Pawn位0，180s人物/183s统计后仍回大厅无HUD。first位0也可cast失败，Initial0在原true前预期，不据位值定根因。352.36s完整清理，原Base180/hash不变；下一core/runtime有界查现有调用/PVE spawn/NetMode guards，不CreatePlayer/SpawnPlayActor造新PC或强写Pawn/GRI，未新候选/未GUI |
 | D36 | 窄arm fallback未改变失败后，先前置数据/缓存可达性区分，不逐guard盲加 | 实测跨日仍180s人物/183s统计、lateID257mask27无Pawn位、无HUD，428.325s精确清理/原Base180/hash不变。实际fallback/DynamicLoad未标记，不能判加载本身失败；先ProcessCharacterCreation replication/cache/PRI数据到达与最小reach信号，形成有证据修复方案，再完整审阅。保watchdog/本地身份/资源真实加载，不多个guard齐放或让用户无区分空轮，当前只读会诊/未新候选GUI |
 | D37 | 前置gate诊断先解决native参数类型边界，独立通过后才部署 | 旧c45e72validcase未测None/wrongPRI，native接受未知，复制前阻断不抹失败。v2入口TGPRI非None/否则voidReturn无queryreport，216core+72独立/全结构通过，08:30:51停机部署a461。两位schema与七bit分开，Owner/GRI缺错与asyncfalse/同PID限制保留，原资源序/门槛/watchdog不动；实际信号/PVE待单轮，不逐guard盲放 |
+| D38 | readiness同PID晚两真仍失败后，撤一直未就绪推论，不继续纯probe空轮 | 有效ZONE55206实验13s PID257 gate1→180s同257 gate3/183s统计，失败结算无HUD，473.865s全清/原hash不变。cache最终真但首次转真与watchdog/PCC/ARMhit先后未知，不能绕cache或认late3整加载完成；下一专家会诊一条原Standalone合法资源路径同PRI本地listen适配或最小reach证据，必须有信息量和真实修复可能，不逐guard盲扩/让用户无限点击，未新候选GUI |
 
 ## 当前待验证假设
 
