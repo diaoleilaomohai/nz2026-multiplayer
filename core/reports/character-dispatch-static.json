@@ -1,0 +1,86 @@
+{
+  "project": "COOP26",
+  "date_asia_shanghai": "2026-12-04",
+  "level": "Bounded original package export and inheritance evidence; no runtime active-class claim",
+  "targets": [
+    "ProcessCharacterCreation",
+    "BeginProcessCharacterData",
+    "StartProcessingCharacterData",
+    "TickCharacterMeshCreation",
+    "SendCharacterProcessingNotification",
+    "OnNotifyProcessingReplication"
+  ],
+  "plain_packages": [
+    {
+      "package": "UTGame.u",
+      "sha256": "3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b",
+      "export_rows": 171151,
+      "matching_functions": [
+        "TGGameReplicationInfo.SendCharacterProcessingNotification",
+        "TGGameReplicationInfo.OnNotifyProcessingReplication",
+        "TGGameReplicationInfo.StartProcessingCharacterData",
+        "TGGameReplicationInfo.BeginProcessCharacterData",
+        "TGGameReplicationInfo.ProcessCharacterCreation",
+        "TGGameReplicationInfo.TickCharacterMeshCreation",
+        "TGT2CBMGameReplicationInfo.ProcessCharacterCreation"
+      ]
+    },
+    {
+      "package": "TGADBase.u",
+      "sha256": "30737702705d6018db578adf0af924e75cb311927eb337df72176bbf372119a8",
+      "export_rows": 36894,
+      "matching_functions": []
+    },
+    {
+      "package": "TGADGame.u",
+      "sha256": "f780336bfc5e37bc0aabc1d313168d4e1d17aa6e55e08ee569a799d3fa55e0d4",
+      "export_rows": 7340,
+      "matching_functions": []
+    },
+    {
+      "package": "TGAD43Game.u",
+      "sha256": "fe2c2e9a11e312674c9e120d5eebf0591c5ab581a101ac9b28ebc59729fdec0c",
+      "export_rows": 14360,
+      "matching_functions": []
+    }
+  ],
+  "pve_package": {
+    "sha256": "ff1e4b8009807ab3a25ff443801c2d735e9def05ae19afb448820063257094c8",
+    "first_lzo_chunk_only": true,
+    "private_decoded_bytes": 39729172,
+    "chunk_table_physical_vs_logical_shift": 5296,
+    "names": 113944,
+    "imports": 12056,
+    "exports": 524258,
+    "table_end": 39729140,
+    "first_serial_private_position": 39729172,
+    "trailing_zero_bytes": 32,
+    "complete_export_records_before_first_serial": true,
+    "matching_functions": [],
+    "target_class_functions_enumerated": {
+      "PVEGameReplicationInfo": 46,
+      "TGADBaseGameReplicationInfoBase": 27
+    },
+    "target_inheritance": [
+      {
+        "class": "PVEGameReplicationInfo",
+        "index": 7004,
+        "super": "TGGameReplicationInfo",
+        "super_index": -2712
+      },
+      {
+        "class": "TGADBaseGameReplicationInfoBase",
+        "index": 102875,
+        "super": "PVEGameReplicationInfo",
+        "super_index": 7004
+      }
+    ],
+    "decode_limits": "Only table chunk was expanded into ignored sandbox; no remaining serial asset chunks decoded, repacked or deployed. Unicode names, legitimate positive import outers and large FName instance numbers are accepted in this local parser."
+  },
+  "selector_cdo_chain": "reports/ad43-game-gri-class-static.json",
+  "conclusion": "The configured AD43 GRI chain reaches TGGameReplicationInfo through PVEGameReplicationInfo. No script override of the six named character-processing functions appears in the bounded related packages; another unrelated UTGame TGT2CBM class overrides PCC. The AD43-specific script-override explanation is unsupported.",
+  "remaining_uncertainty": "Native class implementation/active runtime class and actual timer/member/local-predicate state are not directly observed. Absence of script override does not prove the parent function or a particular branch executed.",
+  "next": "Once per original StartProcessing invocation after BeginProcess returns, inspect actual selector, PCC timer-active state, same-PRI local predicate and AvatarCharStatus count using the existing guarded helper. No per-tick probe or broader resource permission.",
+  "native_world_verified": false,
+  "two_client_pve_verified": false
+}

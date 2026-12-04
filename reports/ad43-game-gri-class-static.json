@@ -1,0 +1,172 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-04T01:22:23.150785+00:00",
+  "level": "Bounded static game/GRI class selection and inheritance; in-process active classes unobserved",
+  "map540": "AD43-Europe_AD43_PBR_Main",
+  "config": {
+    "file": "copiedDefaultGame.ini",
+    "sha256": "67153ee5993138c690b5b6fa550226c6a1d9cfc5b8e182c393e361bd078f43c5",
+    "default_prefix": {
+      "line": 138,
+      "section": "Engine.GameInfo",
+      "prefix": "AD43",
+      "game_type": "TGAD43Game.TGAD43Game"
+    },
+    "mode_mapping": {
+      "line": 2032,
+      "section": "UTGame.TGGame",
+      "mode": 260,
+      "game_type": "TGAD43Game.TGAD43Game"
+    }
+  },
+  "selector": {
+    "function": "UTGame.SetGameType",
+    "script_offset": "0x110f060",
+    "script_bytes": 972,
+    "vm": 1328,
+    "full_vm_and_jump_decode": true,
+    "behavior": "Without explicitGame option, derive map prefix before first dash, compare configuredDefaultMapPrefixes, DynamicLoadObject configuredGameType asClass and return it"
+  },
+  "classes": [
+    {
+      "package": "TGAD43Game",
+      "package_sha256": "fe2c2e9a11e312674c9e120d5eebf0591c5ab581a101ac9b28ebc59729fdec0c",
+      "name": "TGAD43Game",
+      "index": 7476,
+      "super_index": -590,
+      "super_name": "TGADBaseGame"
+    },
+    {
+      "package": "TGAD43Game",
+      "package_sha256": "fe2c2e9a11e312674c9e120d5eebf0591c5ab581a101ac9b28ebc59729fdec0c",
+      "name": "TGAD43GameReplicationInfo",
+      "index": 7713,
+      "super_index": -592,
+      "super_name": "TGADBaseGameReplicationInfo"
+    },
+    {
+      "package": "TGAD43Game",
+      "package_sha256": "fe2c2e9a11e312674c9e120d5eebf0591c5ab581a101ac9b28ebc59729fdec0c",
+      "name": "TGAD43PlayerController",
+      "index": 9200,
+      "super_index": -640,
+      "super_name": "TGADBasePlayerController"
+    },
+    {
+      "package": "TGAD43Game",
+      "package_sha256": "fe2c2e9a11e312674c9e120d5eebf0591c5ab581a101ac9b28ebc59729fdec0c",
+      "name": "TGAD43PlayerPawn_Content",
+      "index": 9559,
+      "super_index": 9530,
+      "super_name": "TGAD43PlayerPawn"
+    },
+    {
+      "package": "TGADBase",
+      "package_sha256": "30737702705d6018db578adf0af924e75cb311927eb337df72176bbf372119a8",
+      "name": "TGADBaseGame",
+      "index": 19441,
+      "super_index": -987,
+      "super_name": "PVEGame"
+    },
+    {
+      "package": "TGADBase",
+      "package_sha256": "30737702705d6018db578adf0af924e75cb311927eb337df72176bbf372119a8",
+      "name": "TGADBaseGameReplicationInfo",
+      "index": 20612,
+      "super_index": -1633,
+      "super_name": "TGADBaseGameReplicationInfoBase"
+    },
+    {
+      "package": "TGADBase",
+      "package_sha256": "30737702705d6018db578adf0af924e75cb311927eb337df72176bbf372119a8",
+      "name": "TGADBasePlayerController",
+      "index": 27889,
+      "super_index": -1635,
+      "super_name": "TGADBasePlayerControllerBase"
+    },
+    {
+      "package": "TGADBase",
+      "package_sha256": "30737702705d6018db578adf0af924e75cb311927eb337df72176bbf372119a8",
+      "name": "TGADBasePlayerPawn",
+      "index": 28477,
+      "super_index": -1037,
+      "super_name": "PVEPlayerPawn"
+    }
+  ],
+  "cdo_class_properties": [
+    {
+      "package": "TGAD43Game",
+      "cdo": "Default__TGAD43Game",
+      "property": "GameReplicationInfoClass",
+      "tag_file_offset": "0x20352d",
+      "reference": 7713,
+      "class_name": "TGAD43GameReplicationInfo",
+      "serialized_type": "ObjectProperty"
+    },
+    {
+      "package": "TGAD43Game",
+      "cdo": "Default__TGAD43Game",
+      "property": "PlayerControllerClass",
+      "tag_file_offset": "0x2034f5",
+      "reference": 9200,
+      "class_name": "TGAD43PlayerController",
+      "serialized_type": "ObjectProperty"
+    },
+    {
+      "package": "TGAD43Game",
+      "cdo": "Default__TGAD43Game",
+      "property": "DefaultPawnClass",
+      "tag_file_offset": "0x201f5d",
+      "reference": 9559,
+      "class_name": "TGAD43PlayerPawn_Content",
+      "serialized_type": "ObjectProperty"
+    },
+    {
+      "package": "TGADBase",
+      "cdo": "Default__TGADBaseGame",
+      "property": "GameReplicationInfoClass",
+      "tag_file_offset": "0x51be3c",
+      "reference": 20612,
+      "class_name": "TGADBaseGameReplicationInfo",
+      "serialized_type": "ObjectProperty"
+    },
+    {
+      "package": "TGADBase",
+      "cdo": "Default__TGADBaseGame",
+      "property": "PlayerControllerClass",
+      "tag_file_offset": "0x51be04",
+      "reference": 27889,
+      "class_name": "TGADBasePlayerController",
+      "serialized_type": "ObjectProperty"
+    },
+    {
+      "package": "TGADBase",
+      "cdo": "Default__TGADBaseGame",
+      "property": "DefaultPawnClass",
+      "tag_file_offset": "0x51bde8",
+      "reference": 28477,
+      "class_name": "TGADBasePlayerPawn",
+      "serialized_type": "ObjectProperty"
+    }
+  ],
+  "gri_chain": [
+    "TGAD43Game.TGAD43GameReplicationInfo",
+    "TGADBase.TGADBaseGameReplicationInfo",
+    "PVEGame.TGADBaseGameReplicationInfoBase"
+  ],
+  "controller_chain": [
+    "TGAD43Game.TGAD43PlayerController",
+    "TGADBase.TGADBasePlayerController",
+    "PVEGame.TGADBasePlayerControllerBase"
+  ],
+  "findings": [
+    "Configuration and serializedCDOs supply a concreteAD43 GameInfo/GRI/controller/Pawn chain to inspect; class names must not be inferred only fromMode260.",
+    "The PVEGame base layer remains relevant to virtual overrides. Other-agent scoped export scan owns its same-name PCC/Start/SendNotification analysis.",
+    "TGAD43Game.RestartPlayer actual76B/VM112 delegates to its parent without aNetMode guard, then calls existing controller callbacks. It does not alone prove spawn success."
+  ],
+  "limitations": [
+    "The actual map WorldInfo GameInfo/GRI class has not been sampled in-process. A configured/default class chain is strong static selection evidence, not runtime identity.",
+    "The URL has no explicitGame class in inspected Notify command. Native engine package resolution and map overrides can still affect the active class.",
+    "No source asset/config or package was modified by this inspection. Full serialized game data remains private."
+  ]
+}

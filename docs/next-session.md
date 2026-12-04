@@ -20,7 +20,7 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 [原包同图普通房间对照](../reports/original-room-control-runtime-summary.json)真正进入Map540/Mode260/Sub4097普通PVE世界/HUD/下水道任务，计时28:42→26:55，非练习；319.788s精确清理/独立无残留/原save原包不变。listen v2/v3仍加载失败（矩阵E41/E46），目录WalkDir不follow junction造成的旧falsemissing已更正（E40）；不可再当素材缺失。尚无原生DS、双客户端同局、共享AI/伤害/死亡/进度成功。
 
-1. **下一仅只读Map540实际GameInfo/GRI类选择、继承、PCC同名override与双表activebody，未新候选/GUI。** core/runtime按mode540配置和PVEGame/TGAD43等压缩包exports限域LZO核查；当前UTGame仅base4相关函数/另一模式TGT2CBM PCC override，不先当根因。不能凭copiedDefaultGame ByPRI=true/静态调用调度就称本轮执行，先定位实际目标类与分派，必要最小运行关联信号；不叠加新guard，不让用户无区分重复轮次。722e[组件](../core/reports/local-material-candidate-verification.json)/[理由](../core/reports/local-material-route-rationale.json)/[独立review](../reports/local-material-independent-review.json)保8192+256/独立8192、76disk108VM8refs换原纯log→78NOP，仅ByPRI同LocalNM2权限，不担保native安全/效果，原资源args序/其他branch/gates/watchdog/两位探针不动。
+1. **T38类选择/有限script override核查完成，下一actual调度状态诊断未candidate/GUI。** [AD43独立类链](../reports/ad43-game-gri-class-static.json)配置/CDO指AD43→TGADBase→PVEGame；[core完整表证据](../core/reports/character-dispatch-static.json)核UTGame/TGADBase/TGADGame/TGAD43、PVE首表完整names/imports/exports+padding，相关GRI全部函数/全PVE同名未见PCC/Start/Begin/Tick/SendCharacter override。限制为script exports/config层，不证明inprocessactiveclass/native机制。root已授权core/runtime最小产物：复用既有helper，在BeginProcess append/SetTimer后一次及晚phase，actual bUsePRICompare/AvatarCharStatuslen/sameLocalPRI/timeractive最小状态，缩schema/不tick洪泛/无新flag或功能改动；身份/null/VM+独立review后再部署/运行，当前无GUI。
 2. runtime已完成[269顶层copied配置有界搜索](../reports/loading-watchdog-config-static.json)，只有TGNet5000/无关武器load2，未找到native180因果证据；后续仅具体TG watchdog/MaxLoadingTime/native函数名线索，不为180扫全世界。保留[配置层](../core/reports/timeout-config-layer-static.json)及[独立review](../reports/timeout-probe-independent-review.json)中的effective配置未知限制；65008阴性也不支持盲改endpoint。不上调/关闭timeout、不压ping或伪握手/ready。
 3. 每个稳定实测节点由docs形成最小allowlist并正常commit/push/SSH复核，不等下一候选；root只指挥。只有主机真正进图/持续监听/NetMode有证据后，才恢复真实成员/endpoint/token并做双端，不能关smoke即称多人。
 
@@ -70,7 +70,7 @@ C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pws
 
 ## Git与可执行接力
 
-用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已SSH push并经只读HTTPS远端引用精确复核为`4062511089aed341c5351b625151ac5af115edf8`（material源码/双审/理由/部署/启动，15files/196430B），`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
+用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已SSH push并经只读HTTPS远端引用精确复核为`7d7d660e3a6fa326f772dc0c88efefe0b114ffac`（material实际结果/完整清理，10files/194171B），`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
 
 仅纳明确allowlist源码/文档/精简证据；不纳sandbox、原包/115MB候选/回滚、DB/save、deps/wheel、54MB解包、截图/完整日志/个人全局AGENTS。ignore已核查不替代实际暂存/敏感/大小审查。不要为每个文字改动单独commit，按实质节点提交。[工程规则](development.md)。
 

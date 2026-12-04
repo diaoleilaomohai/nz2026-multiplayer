@@ -54,7 +54,7 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 前一[object-state结果](reports/object-state-runtime-summary.json)也是早0/24不可关联、晚UIN100001/ID257=27，180/183秒后回大厅，无HUD，352.36秒/319样本完整清理。
 
-**下一仅只读实际Map540 GameInfo/GRI类选择、继承与PCC同名override/双表activebody，未新候选/GUI。** core/runtime先查实际mode配置与PVEGame/TGAD43压缩包export，限域只读LZO；现UTGame仅base相关4函数及其他模式TGT2CBM PCC override，尚是假设非根因。不叠加新guard或再凭静态selector当runtime命中；722e[组件](core/reports/local-material-candidate-verification.json)/[独立review](reports/local-material-independent-review.json)8192+256/独立8192仅结构与权限证据，native内部未知/预算76-108/纯log替换及原资源门槛保留。
+**T38有限script override检查完成，下一实际调度状态诊断未candidate/GUI。** [AD43类链](reports/ad43-game-gri-class-static.json)配置/CDO指AD43→TGADBase→PVEGame；[core完整表证据](core/reports/character-dispatch-static.json)已核UTGame/TGADBase/TGADGame/TGAD43及PVE首表完整names/imports/exports边界，相关GRI全函数/全PVE同名无PCC/Start/Begin/Tick/SendCharacter override。阴性仅script层，静态selector/CDO非inprocessactive。下一root授权core/runtime复用既有helper，在BeginProcess append/SetTimer后与晚phase，最小实际bUsePRICompare/AvatarCharStatuslen/sameLocalPRI/timeractive状态；缩schema/有限一次，不tick洪泛/新flag/功能改动。保身份/null/VM完整审阅后才部署，当前overlay722e/Base180无实例。
 
 [GRI watchdog实际证据](core/reports/character-processing-watchdog-static.json)完整11tags/6819B证MaxSetCharTime typedFloat180；缺臂/unprocessed elapsed>Max时设1秒ForceReturnRoom并跳过Cache/PreLoad/BeginProcess。与180/183相符但实际GRI类型/本轮命中未正控，不写已确证根因；不改watchdog/菜单SkipAllProcessing/强资源LoadingRestart或造PC。
 
@@ -74,7 +74,7 @@ runtime[独立arm静态](reports/first-person-arm-fallback-static.json)已核3�
 
 当前物理overlay为local-material-v1，SHA`722e4fcf49927bdda137a74b6420373ea70c8b0347422505877c3cbf80b7588f`，回滚preload-gates a461；只停机替换。SourceCatalog只server只读原Client资产，entry/DB/config/log仍workspace，Ordinary/smoke=true禁native allocator；本instance ROLE/ZONE/GM=55105/55206/55180、register55181（默认ZONE仍55106），smoke65008非DS/临时7777非ready。AD43/Map540与AD34/Map457分开，UIN100001隔离DB，原个人save不动，非smoke成员/endpoint/token仍待解。
 
-Git最新已SSH push并通过只读HTTPS远端引用精确复核为`4062511089aed341c5351b625151ac5af115edf8`（material源码/双审/理由/部署/启动，15files/196430B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
+Git最新已SSH push并通过只读HTTPS远端引用精确复核为`7d7d660e3a6fa326f772dc0c88efefe0b114ffac`（material实际结果/完整清理，10files/194171B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
 
 ## 运行与记录规则
 
