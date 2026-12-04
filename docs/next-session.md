@@ -1,5 +1,9 @@
 # 接力入口：COOP26
 
+**用户明确“先暂停一下”；暂停记忆记录于2026-12-04 10:21:42 +08:00。** 所有研究、开发、测试和GUI停止，后续须等待用户明确“继续”；本项目尚未完成。最后实测[100629-199简报](../reports/character-route-runtime-summary.json)/[postrun](../reports/character-route-postrun.json)：早晚同PID257 selector/local均3，仍180-181秒人物/184秒统计/失败结算noHUD，388.046秒/349样本；10:14:06独立全清，runtime10:21:00再确认本任务game/entry/server/controller/observer活动0。当前实体overlay仍22dbe…ede2、Base180/ZONE55206，原包/存档未变。
+
+**暂停未验证清单及恢复第一步：** 工作区仅`core/build_character_scheduler_diagnostics.py`未跟踪，保留未纳暂停提交；私有sandbox/character-scheduler-probes-v1的UTGame.character-scheduler.u及manifest.json（4c16770369c0712a731f8cbae86089ab72a735326abb498022e3f69129ea3dfe/115973244B，单Show59差字节）未部署，**core tests未写/未跑、独立review未完成，不能称PASS/ready，不可直接启动**。拟-239/PID bit0=原IsProcessingAvatarData(queue非空)、bit1=PCCtimeractive；当前22dbe仍selector/local schema。用户继续后先补core tests、核该单名称继承override并独立review，双方PASS才允许停机部署；不在暂停期间继续补实现/测试或新GUI。私包/依赖/原始payload不入Git。
+
 更新：2026-12-04（Asia/Shanghai）。Project ID `nz2026-multiplayer`，代号 `COOP26`，独立仓库 `D:\work\nz2026-multiplayer`。先读本页和根 [AGENTS.md](../AGENTS.md)，历史完整事实/失败与更正在 [证据矩阵](validation.md)、[看板](taskboard.md)、[决策](decisions.md)，无需回看聊天。
 
 ## 当前结论与下一动作
@@ -75,7 +79,7 @@ C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pws
 
 ## Git与可执行接力
 
-用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已SSH push并经只读HTTPS远端引用精确复核为`1bca79d0d4105f0683123c28423f27573acff260`（LocalPRI实际script/身份静态/独立术语更正，6files/121939B），`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
+用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已SSH push并经只读HTTPS远端引用精确复核为`73a1010644dbd61b33cb59ba86547c81d7959255`（selector/local实测及完整清理，11files/194252B），`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
 
 仅纳明确allowlist源码/文档/精简证据；不纳sandbox、原包/115MB候选/回滚、DB/save、deps/wheel、54MB解包、截图/完整日志/个人全局AGENTS。ignore已核查不替代实际暂存/敏感/大小审查。不要为每个文字改动单独commit，按实质节点提交。[工程规则](development.md)。
 

@@ -1,5 +1,9 @@
 # COOP26 项目持久记忆
 
+**用户明确暂停（暂停记忆记录于2026-12-04 10:21:42 +08:00）。** 停止研究、开发、测试、GUI和常规提交；必须等待用户明确“继续”后再恢复。主任务未完成。最后实际100629-199已10:14:06全清，runtime10:21:00再次确认本任务game/entry/server/controller/observer活动0。当前实体overlay仍22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2，Base180/ZONE55206，不部署新候选。
+
+暂停未验证清单：仅工作区`core/build_character_scheduler_diagnostics.py`未跟踪；私有sandbox/character-scheduler-probes-v1/UTGame.character-scheduler.u及manifest.json已生成（SHA4c16770369c0712a731f8cbae86089ab72a735326abb498022e3f69129ea3dfe，115973244B，相对22dbe仅Show59差字节），**core tests尚未写/跑、独立review未完成、未部署/未运行，不是ready**，源码保留未纳本暂停提交，私包/manifest不入Git。拟新-239/PID bit0=IsProcessingAvatarData(queue非空)、bit1=PCCtimeractive，不能和已实测selector/local混用。用户继续后先补tests/继承override单名称核查+独立review，双PASS后才能停机部署，绝不直接launch4c。
+
 作用范围：`D:\work\nz2026-multiplayer` 及子目录。此文件是项目级共享记忆；用户授权的全局开发偏好另存本机用户配置目录，不随仓库发布。会话日期与文档日期采用 Asia/Shanghai；当前阶段日期为 **2026-12-04**。
 
 Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持独立目录/仓库/产物，文档在 `nz2026-multiplayer/docs`，无需移动现有目录。全局用户记忆另由文档 agent 按用户授权维护，只存本机，不提交仓库。
@@ -78,7 +82,7 @@ runtime[独立arm静态](reports/first-person-arm-fallback-static.json)已核3�
 
 当前物理overlay为character-route-probes-v1，SHA`22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2`，回滚local-material722e；只停机替换。SourceCatalog只server只读原Client资产，entry/DB/config/log仍workspace，Ordinary/smoke=true禁native allocator；ROLE/ZONE/GM=55105/55206/55180、register55181（默认ZONE55106未迁移）。新-239两位selector/local非readycache/七bit，smoke65008非DS，临时7777非ready。AD43Map540/AD34Map457分开，UIN100001隔离DB，原个人save不动，非smoke成员/endpoint/token仍待解。
 
-Git最新已SSH push并通过只读HTTPS远端引用精确复核为`1bca79d0d4105f0683123c28423f27573acff260`（LocalPRI实际script/身份静态/独立术语更正，6files/121939B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
+Git最新已SSH push并通过只读HTTPS远端引用精确复核为`73a1010644dbd61b33cb59ba86547c81d7959255`（selector/local实测及完整清理，11files/194252B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
 
 ## 运行与记录规则
 

@@ -1,5 +1,7 @@
 # 任务看板
 
+**用户暂停（暂停记忆记录于2026-12-04 10:21:42 +08:00）。** 停止研究/开发/测试/GUI，等待用户明确“继续”才恢复，任务未完成。最后真实100629 run已全清，10:21:00快确认自有活动0；overlay22dbe/Base180/ZONE55206。未验证源码core/build_character_scheduler_diagnostics.py留工作区未跟踪，4c167…ea3dfe仅私产物/单Show59B、core tests未写跑/独立review未完/未部署，禁止标ready或直接launch；恢复先补tests与独立review。
+
 更新：2026-12-04（Asia/Shanghai）。状态来自原始文件及负责 agent 的汇报。`完成`仅表示本行验收完成，不代表整个联机 Mod 完成。当前接力：host=`pve_runtime_v2`，core=`pve_core_v2`，docs/Git=`project_docs_v2`；历史条目保留原负责人名。
 
 | ID | 任务/负责人 | 状态 | 验收与现有证据 | 依赖/下一步 | 更新时间（北京时间） |
@@ -20,7 +22,7 @@
 | T14 | 用户正常启动基线信息 / root 协调、project_docs 核查 | 信息核对完成 | 用户指向的 `E:\夸克\NZ2026\安装说明.txt` 已全文读取：管理员启动 GM → 使用原有单机存档 → 启动游戏；[来源梳理](known-startup.md) | T07 普通权限实验未复现原说明；管理员隔离对照由 root 协调 | 2026-12-03 |
 | T15 | 管理员隔离普通基准 / game_recon 执行、root 协调 | 引擎/大厅协议已恢复；画面未直接验收 | [更正汇总](../reports/admin-ordinary-corrected-summary.json)：真实ZONE查询/原save未变/资源写入0；原清理误报已由T16后续清理闭环 | 原报告保留不改；本次UIN100001与preflight100003分开记录 | 2026-12-03 |
 | T16 | 提权游戏残留清理与核验修复 / game_recon、root 协调 | 本轮真实生命周期验收通过 | [有效Native汇总](../reports/native-server-valid-summary.json)：game_exit_verified=true、ownership_unresolved=false、无清理错误；独立游戏/入口/TCP/UDP0、原save未变；Ordinary旧误报仍保留 | 后续运行继续持句柄/身份核验，未知状态不能报0 | 2026-12-03 |
-| T17 | Git范围审查、阶段提交与推送 / project_docs_v2 | 稳定节点均push/远端精确复核，最新1bca79d | [1bca79d](https://github.com/diaoleilaomohai/nz2026-multiplayer/commit/1bca79d0d4105f0683123c28423f27573acff260)为LocalPRI script/身份静态/术语更正，6files/121939B，SSH push+HTTPS精确refs复核；23b560b为ARM准备/启动，3b55536为watchdog/arm静态；旧错/更正/原包对照均保留，每次实际allowlist/敏感/大小/链接检查 | 收下一角色处理窄候选稳定节点；全局个人文件/包/回滚/DB/沙箱/dump/截图不入库，独占index，不等下一候选才提交稳定证据 | 2026-12-03 |
+| T17 | Git范围审查、阶段提交与推送 / project_docs_v2 | 稳定节点均push/远端精确复核，最新73a1010 | [73a1010](https://github.com/diaoleilaomohai/nz2026-multiplayer/commit/73a1010644dbd61b33cb59ba86547c81d7959255)为selector/local实测/全清，11files/194252B，SSH push+HTTPS精确refs复核；23b560b为ARM准备/启动，3b55536为watchdog/arm静态；旧错/更正/原包对照均保留，每次实际allowlist/敏感/大小/链接检查 | 收下一角色处理窄候选稳定节点；全局个人文件/包/回滚/DB/沙箱/dump/截图不入库，独占index，不等下一候选才提交稳定证据 | 2026-12-03 |
 | T18 | 全局开发偏好与项目治理 / project_docs | 规则合并/核查完成，持续维护 | 项目AGENTS与[development.md](development.md)已入首push；本地全局规则12项覆盖核查全true，9份项目文档链接无失效 | 全局文件与安全本地备份不入库；后续按实质变化节点提交，避免无必要commit | 2026-12-03 |
 | T19 | 自有引擎只读image采样 / pve_core_v2工具、pve_runtime_v2运行/review | 真实尝试首读Win32=5拒绝，无dump | [组件7项](../core/reports/image-sampler-verification.json)/[独立review](../reports/image-sampler-independent-review.json)后，host集成经core复审；[真实300秒简报](../reports/image-ui-runtime-summary.json)：身份核验成功，PEB8B读0/sections空，未改保护；236样本UDP0、持句柄清理通过、独立全空/原save未变 | 不重复拒绝采样或绕保护；定位Exec/LoadMap的运行image路线当前未取得字节，改先区分支持的输入与正常PVE进图；不读heap/凭据/存档、不注入写入 | 2026-12-03 |
 | T20 | F8控制台/运行时open最小实验 / pve_runtime_v2 | 阴性闭环，未执行open | [运行简报](../reports/console-f8-runtime-summary.json)：真实自有大厅截图已确认，一次F8后及延迟刷新无Console；144样本目标UDP0、持句柄清理通过、独立无残留、原save未变 | 不据阴性判断无Exec，不盲按更多键；转T19一次采样/合法PVE UI观察。静态F8/LocalMap线索仍不证明启动URL被覆盖 | 2026-12-03 |
@@ -43,7 +45,7 @@
 | T37 | 原Standalone material-processing同PRI listen适配 / pve_core_v2实现、pve_runtime_v2独立review | 实际仍gate1→3/180秒失败回房，无HUD，完整清理 | [简报](../reports/local-material-runtime-summary.json)/[postrun](../reports/local-material-postrun.json)：09:09:13start→11s PID257gate1→180s同257gate3/183s统计→09:14:45回Map540房间，无HUD；474.116s/428samples，09:16:20独立全空/原hash不变 | actualselector/PCC/nativehit未证，不声称资源调用已执行/判native失败；下一T38类选择/继承/双表，同名override只读，不叠guard/GUI | 2026-12-04 |
 | T38 | Map540 GameInfo/GRI选择与PCC override/双表activebody / pve_core_v2 + pve_runtime_v2 | AD43配置/CDO链+有界script override阴性完成 | [AD43独立证据](../reports/ad43-game-gri-class-static.json)给8super/6CDOtags；[core完整表](../core/reports/character-dispatch-static.json)PVE首表与相关GRI函数/全同名无PCC/Start/Begin/Tick/SendCharacter override | 阴性仅script层，config/CDO不代inprocclass。下一T39实际selector/queue/localPRI/timer状态，不叠功能guard或新GUI | 2026-12-04 |
 | T39 | 既有helper实际ByPRI选择/sameLocalPRI有限诊断 / pve_core_v2 + pve_runtime_v2 | 早晚同PID257 selector/local3仍失败，完整清理 | [简报](../reports/character-route-runtime-summary.json)/[postrun](../reports/character-route-postrun.json)：10:07:33start/44postBegin3→180-181s人物/同2573→184s统计/7777释放/失败结算noHUD；388.046s/349samples，10:14:06独立全空/原hash | 仅排采样许可false不证PCCbody/material/native/Begin尾，authUID替代不实施。下一T40单Show queue0/timer1二位，未部署/GUI，勿混旧schema | 2026-12-04 |
-| T40 | 同位置queue/PCCtimer状态二分 / pve_core_v2实现、pve_runtime_v2独立review | 最小单Show方案，未定稿/双审/部署/GUI | bit0原IsProcessingAvatarData(queue非空)，bit1GRI.IsTimerActive(PCC)，仅validtypedcontext读0none/1queue/2timer/3both；原StartpostBegin/late和全部功能/typeguards保，26refs无第三位 | 不清timer/强Restart/加字段，StarttimerActive早退仅未命中假设，新bits不证PCCbodyhit；同有效ID/缺signal限制，不混旧schema | 2026-12-04 |
+| T40 | 同位置queue/PCCtimer状态二分 / pve_core_v2实现、pve_runtime_v2独立review | 用户暂停；仅4c167私产物，未验证/未部署 | 单Show59B；拟bit0原IsProcessingAvatarData(queue非空)、bit1PCCtimeractive。工作区builder未跟踪，core tests尚未写/跑、独立review未完成，不是ready | 等用户继续后先tests/继承override单名称核查+独立review；双方PASS才可停机部署，绝不直接launch4c。当前overlay22dbe/Base180/无活动 | 2026-12-04 |
 
 ## 当前关键路径
 
