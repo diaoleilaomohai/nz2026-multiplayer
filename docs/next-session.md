@@ -34,6 +34,8 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 2. **冻结Listen功能补丁，转正常专服路线。** 只有定位可信加载断点且可预言用户可见改进时再评估Listen，同轮不再请用户重跑。用户点名的 E:\夸克\NZ2026\安装说明.txt 只说明管理员GM登录与原单机存档。v105版本状态与GM/库存修复说明无专服入口。现装Server为Go ROLE/ZONE/GM及client-entry，Client Win64直列TGame.exe和CEFProcess.exe。包根说明引用的v105作者安装说明及累计补丁两条路径缺失，旁边更新ZIP的135个目录项按专服入口、原helper及匹配说明的名称检索无匹配。Go allocator引用缺失的 ../nz-re/probe_engine_command.py，现兼容helper的5项测试通过，历史186秒实际专服启动未见目标世界或由该进程持有的UDP。下一步获取匹配v105专服入口与说明（作者原helper配套组件或单发程序与资源），先隔离无界面启动目标地图并核实当次地图完成日志及进程自有UDP。 [核心状态](../core/reports/core-status.md)、[真实启动对照](../reports/native-server-valid-summary.json)。
 
+补查用户指定的 NZ26-服务端-v105 与 NZ26-用户端-v105，两者是配套分发包装。用户端的 Client 是指向原游戏 Client 的 junction，start-client.ps1 选择本地 Client 或 GAME_ROOT，再将远端连接参数传给 client-entry。服务端根无 Client，start-server.ps1 只检查同级 Client/Binaries/Win64/TGame.exe，有该入口才传 game-root 与 Python，当前默认大厅，两个根没有自动共享。与原安装逐文件同 SHA-256，前缀分别为 nzserver.exe CE75F8D1、nzserver-gm.exe 4AB06DF2、client-entry.exe CD75C6D3、TGame.exe 20E5BF31、UTGame.u 3CB93B69。两包未查到额外专服组件，原生 DS 仍待实测。分发的启动服务端.cmd 和开始游戏.cmd 显式调用 Windows PowerShell 5，本机按 PS7 要求未执行。
+
 如后续有明确的普通房间实验，使用600秒控制器窗口并在前390秒确认服务端开局，为开局后采样预留210秒。 [采样流程](../host/README.md#普通房间完整采样)。
 
 3. **双人大厅待验。** 启动同一隔离smoke主机（host/host.ps1），使用两台Windows、两个测试账号及匹配NZ26副本，各保独立可写日志/配置。通过同一个主机的LAN/Radmin IPv4配置ROLE55105、ZONE55206、panel55180，先核对panel/register管理面绑定范围。launcher离线20项通过，ZONE选项用于连通检查。现有admin-baseline以单房主为边界。双方进入local channel/local subchannel的同一Map540房，核服务端两UIN、双端名单和离开/重进传播，实验截止于开局前。第二台客户端及真实跨机连通待验，现有用户VM只作已完成的盘点。
