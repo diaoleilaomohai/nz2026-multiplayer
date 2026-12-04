@@ -46,6 +46,8 @@
 | T38 | Map540 GameInfo/GRI选择与PCC override/双表activebody / pve_core_v2 + pve_runtime_v2 | AD43配置/CDO链+有界script override阴性完成 | [AD43独立证据](../reports/ad43-game-gri-class-static.json)给8super/6CDOtags；[core完整表](../core/reports/character-dispatch-static.json)PVE首表与相关GRI函数/全同名无PCC/Start/Begin/Tick/SendCharacter override | 阴性仅script层，config/CDO不代inprocclass。下一T39实际selector/queue/localPRI/timer状态，不叠功能guard或新GUI | 2026-12-04 |
 | T39 | 既有helper实际ByPRI选择/sameLocalPRI有限诊断 / pve_core_v2 + pve_runtime_v2 | 早晚同PID257 selector/local3仍失败，完整清理 | [简报](../reports/character-route-runtime-summary.json)/[postrun](../reports/character-route-postrun.json)：10:07:33start/44postBegin3→180-181s人物/同2573→184s统计/7777释放/失败结算noHUD；388.046s/349samples，10:14:06独立全空/原hash | 仅排采样许可false不证PCCbody/material/native/Begin尾，authUID替代不实施。下一T40单Show queue0/timer1二位，未部署/GUI，勿混旧schema | 2026-12-04 |
 | T40 | 同位置队列与PCC定时器诊断 / core_sol、runtime_sol | 已运行并清理，观察窗口不足 | Map540已建房开局，13秒PlayerID257的-239为3，队列非空且定时器已注册。最后采样为开局后74.693秒。 [运行摘要](../reports/character-scheduler-runtime-summary.json) | 晚期采样与PVE验收未完成，冻结Listen功能补丁 | 2026-12-04 |
+| T41 | 双人大厅 / runtime_sol | 离线准备，待真双端 | launcher离线20项通过 | 两台Windows、匹配隔离副本、两个账号及同一隔离smoke主机。核同房名单、两UIN及离开重进传播，截止开局前 | 2026-12-04 |
+| T42 | 房主加载差分 / core_sol | 日志对比完成一轮，断点待证 | 原包+103.788秒已有HUD并见AD43 AI资源告警，T39/T40未见同类日志 | 查可归属Pawn/Notify/Restart或更早事件，T40晚期无样本 | 2026-12-04 |
 
 ## 当前关键路径
 

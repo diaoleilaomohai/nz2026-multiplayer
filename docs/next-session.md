@@ -32,6 +32,10 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 如后续有明确的普通房间实验，使用600秒控制器窗口并在前390秒确认服务端开局，为开局后采样预留210秒。 [采样流程](../host/README.md#普通房间完整采样)。
 
+3. **双人大厅待验。** 启动同一隔离smoke主机（host/host.ps1），使用两台Windows、两个测试账号及匹配NZ26副本，各保独立可写日志/配置。通过同一个主机的LAN/Radmin IPv4配置ROLE55105、ZONE55206、panel55180，先核对panel/register管理面绑定范围。launcher离线20项通过，ZONE选项用于连通检查。现有admin-baseline以单房主为边界。双方进入local channel/local subchannel的同一Map540房，核服务端两UIN、双端名单和离开/重进传播，实验截止于开局前。第二台客户端及真实跨机连通待验，现有用户VM只作已完成的盘点。
+
+4. **房主加载差分继续。** 原包同图成功对照开局+103.788秒已有HUD，entry-stdout出现AD43鳄鱼AI武器挂件告警。T39/T40日志无同类命中。T39人物信号在+180/+181秒，T40仅+13秒队列与计时器皆有，+74.693秒为最后采样。原包-233/-239的item语义与探针不同。现有日志缺Pawn/Notify/Restart可核事件，成功与失败之间的因果断点待证。 [原包对照](../reports/original-room-control-runtime-summary.json)、[T39](../reports/character-route-runtime-summary.json)、[T40](../reports/character-scheduler-runtime-summary.json)。
+
 本轮runtime已核实际run`admin-ordinary-20261204-100629-199`，35932→entry3484→held game51832（10:06:30创建/mapping/held）；10:07:30同Map540/Mode260/Sub4097单成员房，33真实start，44 postBegin新-239 PID257=3，actualByPRI/local两条件同时true，非ready/cache。只证明原Begin调用返回后的采样，不证append/timer尾、PCC/ByPRI分支或native实际执行；晚phase/终态/HUD/持续端口/清理仍待本轮，不热改。
 3. runtime已完成[269顶层copied配置有界搜索](../reports/loading-watchdog-config-static.json)，只有TGNet5000/无关武器load2，未找到native180因果证据；后续仅具体TG watchdog/MaxLoadingTime/native函数名线索，不为180扫全世界。保留[配置层](../core/reports/timeout-config-layer-static.json)及[独立review](../reports/timeout-probe-independent-review.json)中的effective配置未知限制；65008阴性也不支持盲改endpoint。不上调/关闭timeout、不压ping或伪握手/ready。
 4. 每个稳定实测节点由docs形成最小allowlist并正常commit/push/SSH复核，不等下一候选；root只指挥。只有主机真正进图/持续监听/NetMode有证据后，才恢复真实成员/endpoint/token并做双端，不能关smoke即称多人。
