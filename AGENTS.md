@@ -54,7 +54,9 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 前一[object-state结果](reports/object-state-runtime-summary.json)也是早0/24不可关联、晚UIN100001/ID257=27，180/183秒后回大厅，无HUD，352.36秒/319样本完整清理。
 
-**T39 ready22dbe已双审/停机部署，待fresh用户可用性答复/主会话最终调度，尚无launch。** [组件](core/reports/character-route-diagnostics-verification.json)/[独立review](reports/character-route-independent-review.json)/[部署](reports/character-route-deployment.json)216paths/两body251B，Base180/ZONE55206，09:39:36runtime-controller-observer0、原hash/回滚722e。新-239 bit0 actualGRI ByPRI/bit1 samePRI.IsLocalPlayerPRI，itemPlayerID，非旧readycache/七bit，无queue/timer。typedPRI+GRI无效直接voidReturn无queryreport，26refs无Nonepadding；Start移原Begin返回后+late，原Begin/PCC不变。post仅caller返回非append/timer保证，Owner反向一致性/零冲突不关联限制。等待必要人工开始不等任务完成，未答复不视授权，不自行启动或改包。
+**T39实际selector/local早晚同PID257均3、仍失败，完整清理无实例。** [简报](reports/character-route-runtime-summary.json)/[raw](reports/admin-ordinary-20261204-100629-199.json)/[stop](reports/owned-stop-admin-ordinary-20261204-100629-199.json)/[postrun](reports/character-route-postrun.json)：35932→entry3484→held game51832，10:07:33 Map540 start→44 postBegin新-239PID257=3（ByPRI1/local1），10:10:33=180s232/34=181s233 UIN100001/NM2及同257=3，37Stats184s，owned7777临时后释放；10:12:15失败结算，无HUD/任务计时/未观察回房。仅排两采样点许可false，不证实际PCCbody/material/Begin append-timer尾或native完成，authUID替代不实施。10:12:52.187精确heldstop/57finally，388.046s/349样本，10:14:06独立进程TCP/观察UDP全空，sourcepkg/save/Base180原hash，overlay22dbe。newschema非旧readycache/七bit，早PBP UIN0不合并，ab92仅FORBID_TALK。
+
+**下一T40仅同位置Show helper单body换queue/timer两位，未候选定稿/双审/部署/GUI。** 最终bit0=原IsProcessingAvatarData()即AvatarCharStatus非空，bit1=GRI.IsTimerActive('ProcessCharacterCreation')；0/1/2/3分别none/queueonly/timeronly/both，仅nonnulltypedcontext解释，不代表PCCbodyhit。原StartpostBegin/late位置、typedPRI-GRIguard、报告通道、全部功能保留，26ref预算不加第三位，不清timer/强Restart。Begin内StarttimerActive对NM2可早退是有依据但未命中假设，下一区分状态而非已认根因。
 
 [LocalPRI身份静态更正](core/reports/local-pri-identity-static.json)：IsLocalPlayerPRI实际Engine脚本74disk118VM（Owner→PC.Player→LocalPlayer非None），非旧称native；旧artifact/审阅调用安全结论不变。FindLocalPlayer原脚本224/332按GRI.PRIArray的PRI.Uin==LoginUIN返回首匹配，无LocalPlayer依赖；仅未来非空exact当前PRI+typed reciprocalOwner方案准备，未预算/实现/测试，不当独立认证/唯一玩家/多人证明。current22dbe不变/无GUI。
 
@@ -76,7 +78,7 @@ runtime[独立arm静态](reports/first-person-arm-fallback-static.json)已核3�
 
 当前物理overlay为character-route-probes-v1，SHA`22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2`，回滚local-material722e；只停机替换。SourceCatalog只server只读原Client资产，entry/DB/config/log仍workspace，Ordinary/smoke=true禁native allocator；ROLE/ZONE/GM=55105/55206/55180、register55181（默认ZONE55106未迁移）。新-239两位selector/local非readycache/七bit，smoke65008非DS，临时7777非ready。AD43Map540/AD34Map457分开，UIN100001隔离DB，原个人save不动，非smoke成员/endpoint/token仍待解。
 
-Git最新已SSH push并通过只读HTTPS远端引用精确复核为`e520730448a3a18bc2abc1043f75ee34286e7411`（character-route源码/双审/调度静态/部署，14files/201348B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
+Git最新已SSH push并通过只读HTTPS远端引用精确复核为`1bca79d0d4105f0683123c28423f27573acff260`（LocalPRI实际script/身份静态/独立术语更正，6files/121939B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
 
 ## 运行与记录规则
 

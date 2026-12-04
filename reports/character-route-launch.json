@@ -1,0 +1,21 @@
+{
+  "At": "2026-12-04T10:06:28.7241917+08:00",
+  "ControllerPid": 35932,
+  "ControllerCreated": "2026-12-04T02:06:28.7061734Z",
+  "PS7": "7.7.0",
+  "ExclusiveBindClose": [
+    55105,
+    55206,
+    55180,
+    55181
+  ],
+  "PreexistingRuntime": 0,
+  "PreexistingControllers": 0,
+  "TcpAllStates": [],
+  "Hashes": {
+    "overlay": "22DBE984871165948D66F011D02F21EA70B10AA76E8E43E41B85365D5B52EDE2",
+    "base180": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+    "source": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B"
+  },
+  "Mode": "Ordinary600/strict1owner/sourcecatalog/observeroff/ZONE55206"
+}

@@ -1,0 +1,184 @@
+{
+  "Project": "COOP26",
+  "AtUtc": "2026-12-04T02:15:01.605930+00:00",
+  "Level": "Real bounded post-Begin selector/local diagnostic; no playable PVE",
+  "Run": "admin-ordinary-20261204-100629-199",
+  "ControllerPid": 35932,
+  "EntryPid": 3484,
+  "Game": {
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "mapping_verified": true,
+    "process_handle_held": true,
+    "pid": 51832,
+    "created": "2026-12-04T10:06:30.1964460+08:00",
+    "parent_pid": 3484,
+    "image_path_visible": true
+  },
+  "WindowId": 2233964,
+  "CandidateSha256": "22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2",
+  "EffectiveZonePort": 55206,
+  "BaseInitialConnectTimeout": 180,
+  "ObserverEnabled": false,
+  "SingleOwnerScope": {
+    "experimentalSingleOwnerUi": true,
+    "authenticated_uins": [
+      "100001"
+    ],
+    "start_count": 1,
+    "single_member_smoke_owner_verified": true,
+    "checked_utc": "2026-12-04T02:12:55.6017901Z"
+  },
+  "Room": {
+    "CreatedLocal": "2026-12-04T10:07:30+08:00",
+    "StartLocal": "2026-12-04T10:07:33+08:00",
+    "Map": 540,
+    "Mode": 260,
+    "SubMode": 4097,
+    "OwnerUin": 100001,
+    "Members": 1
+  },
+  "ProbeSchema": {
+    "key": -239,
+    "item": "PC.PRI.PlayerID",
+    "bit0": "actual TGGRI.bUsePRIComparingDuringPlayerPreload",
+    "bit1": "same PC.PRI.IsLocalPlayerPRI, original inherited Engine script method",
+    "not_ready_cache": true,
+    "not_avatar_queue_or_pcc_timer": true
+  },
+  "ProbeObservations": [
+    {
+      "local_time": "2026/12/04 10:07:39+08:00",
+      "uin": 100001,
+      "item": 540,
+      "key": -220,
+      "value": -1
+    },
+    {
+      "local_time": "2026/12/04 10:07:39+08:00",
+      "uin": 100001,
+      "item": 540,
+      "key": -229,
+      "value": 260
+    },
+    {
+      "local_time": "2026/12/04 10:07:39+08:00",
+      "uin": 100001,
+      "item": 540,
+      "key": -222,
+      "value": 4097
+    },
+    {
+      "local_time": "2026/12/04 10:07:39+08:00",
+      "uin": 100001,
+      "item": 0,
+      "key": -230,
+      "value": 2
+    },
+    {
+      "local_time": "2026/12/04 10:07:44+08:00",
+      "uin": 100001,
+      "item": 257,
+      "key": -239,
+      "value": 3
+    },
+    {
+      "local_time": "2026/12/04 10:10:33+08:00",
+      "uin": 100001,
+      "item": 100001,
+      "key": -232,
+      "value": 2
+    },
+    {
+      "local_time": "2026/12/04 10:10:34+08:00",
+      "uin": 100001,
+      "item": 100001,
+      "key": -233,
+      "value": 2
+    },
+    {
+      "local_time": "2026/12/04 10:10:34+08:00",
+      "uin": 100001,
+      "item": 257,
+      "key": -239,
+      "value": 3
+    }
+  ],
+  "Protocol": [
+    {
+      "local_time": "2026/12/04 10:07:44+08:00",
+      "command": "0xab92",
+      "body_length": 8,
+      "body_sha256": "91ddd3cc53e4d964372658bf5b21b63fd5a1d2ad36ef54b62e29fc676b54fef8",
+      "raw_body_stored_in_public_report": false
+    },
+    {
+      "local_time": "2026/12/04 10:10:37+08:00",
+      "command": "0x423d",
+      "body_length": 64,
+      "body_sha256": "a36761c46a4857614f450f81acdee1624dba25eee9af2efa0a067cc271e13405",
+      "raw_body_stored_in_public_report": false
+    }
+  ],
+  "Interpretation": [
+    "At +11s, post-Begin caller snapshot PID257=3 establishes selector=true and localPRI=true on the sampled PC/GRI.",
+    "At +180s CharacterProcessingComplete and +181s RealCharacterProcessingComplete, same PID257=3 still has both conditions true; late stage UIN100001 and NetMode2 provide adjacent identity context.",
+    "The earlier PBP UIN0 cannot by itself be associated as a stable identity; authenticated run UIN and later same PID identify only this controlled one-owner sequence, not native object identity.",
+    "These observations reject false ByPRI selection or false localPRI at the two sampled points as this run's missing permission. They do not establish PCC dispatch, queue membership, timer activation, material call or native completion.",
+    "Post-Begin reports prove the original caller returned from its Begin invocation. Begin may still return early before append/SetTimer.",
+    "ClientMatchStat at +184s and the failed settlement screen show no playable match; 0xab92 is FORBID_TALK and is not character progress."
+  ],
+  "UiObservations": [
+    {
+      "State": "Map540 loading screen, no playable HUD",
+      "Phase": "After observed room start and before late character callbacks"
+    },
+    {
+      "State": "Same loading screen near65%, no playable HUD",
+      "Phase": "After10:09:43 owned-UDP query, before10:10:33 late callback"
+    },
+    {
+      "LocalTime": "2026-12-04T10:12:15+08:00",
+      "State": "Failure settlement, not completed, failed to get settlement data; no playable HUD",
+      "PrivateScreenshot": "character-route-failed-settlement.png"
+    }
+  ],
+  "OwnedUdp7777Observations": [
+    {
+      "LocalTime": "2026-12-04T10:09:43.9229314+08:00",
+      "OwnerPid": 51832,
+      "Present": true
+    },
+    {
+      "OwnerPid": 51832,
+      "Present": false,
+      "Phase": "Query after10:10:37 ClientMatchStat and before10:12:15 failed-settlement capture"
+    }
+  ],
+  "RuntimeResult": {
+    "PlayablePveHudObserved": false,
+    "SharedAiDamageDeathProgressVerified": false,
+    "TwoClientPveVerified": false,
+    "FailureSettlementObserved": true,
+    "ReturnToOrdinaryRoomObserved": false
+  },
+  "Cleanup": {
+    "ExactHeldStopAt": "2026-12-04T10:12:52.1871201+08:00",
+    "GameExitVerified": true,
+    "EntryExitObserved": true,
+    "ControllerElapsedSeconds": 388.046,
+    "SampleCount": 349,
+    "ControllerFinallyNoCleanupErrors": true,
+    "IndependentPostrunAt": "2026-12-04T10:14:06.3052086+08:00",
+    "RuntimeProcesses": [],
+    "TcpAllStates": [],
+    "ObservedUdp": [],
+    "SourcePackageSaveAndBase180HashesUnchanged": true,
+    "PostrunOverlaySha256": "22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2"
+  },
+  "NextEvidence": "Existing same post-Begin/late helper may separately sample actual PCC timer active plus AvatarCharStatus nonempty. No functional guard change follows from this result.",
+  "Limitations": [
+    "UI state capture briefly showed an underlying foreground app; discarded that observation, reselected the unique returned workspace game window and captured the genuine failed-settlement state.",
+    "Owned7777 occupancy is not engine readiness or multiplayer proof; its release is a finite observation.",
+    "Raw protocol bodies, DSKey, full runtime logs and screenshot remain private sandbox."
+  ]
+}
