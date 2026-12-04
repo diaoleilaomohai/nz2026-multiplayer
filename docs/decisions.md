@@ -44,6 +44,7 @@
 | D38 | readiness同PID晚两真仍失败后，撤一直未就绪推论，不继续纯probe空轮 | 有效ZONE55206实验13s PID257 gate1→180s同257 gate3/183s统计，失败结算无HUD，473.865s全清/原hash不变。cache最终真但首次转真与watchdog/PCC/ARMhit先后未知，不能绕cache或认late3整加载完成；下一专家会诊一条原Standalone合法资源路径同PRI本地listen适配或最小reach证据，必须有信息量和真实修复可能，不逐guard盲扩/让用户无限点击，未新候选GUI |
 | D39 | material权限未变结果后，先实际类选择/继承/override/activebody，不叠新guard | 722e实测同PID257早1→晚3、180/183秒后回Map540普通房，无HUD，474.116s全清/原hash。实际PCC/selector/LocalPRI/Avatar/nativehit未知，不能把结构通过当执行或判native失败；先mode540 GameInfo/GRI/PVEGame/TGAD43压缩包exports限域核查、必要最小关联信号，当前假设非根因，不新GUI/无限无区分空轮 |
 | D40 | 早晚selector/local同真后，不实施authUID替代，下一同位置queue/timer二分 | 22dbe实际postBegin与晚phase PID257均3，仍180-181s人物/184s统计/失败结算noHUD，388.046s全清/原hash。只排采样许可false，不证Begin尾/PCCbody或native完成。下一仅Show单body两位bit0原IsProcessingAvatarData(queue非空)、bit1PCCtimeractive，原位置/typeguard/全部功能保，不加第三位/清timer/强Restart。StarttimerActive对NM2可早退只是有依据未命中假设，当前候选准备/未GUI |
+| D41 | 以队列和PCC定时器诊断决定Listen路线 | 定位具体断点且能预言可见改进时才做最小修正，否则冻结Listen补丁并评估正常专服。第一关是房主可操作、任务推进、跨180秒，第二关是不同玩家同局共同看到战斗。4c1677组件与独立复核通过后已停机部署。用户验收待开房。 [部署](../reports/character-scheduler-deployment.json) |
 
 ## 当前待验证假设
 

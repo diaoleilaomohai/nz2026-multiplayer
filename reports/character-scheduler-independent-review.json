@@ -1,0 +1,36 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-04T04:35:15.916514+00:00",
+  "passed": true,
+  "candidate_sha256": "4c16770369c0712a731f8cbae86089ab72a735326abb498022e3f69129ea3dfe",
+  "base_sha256": "22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2",
+  "changed_bytes": 59,
+  "changed_script": "TGPlayerController.ShowMoveStats",
+  "both_export_references": [
+    397,
+    501
+  ],
+  "script_object_refs": 26,
+  "retained": [
+    "typed PRI and GRI guards",
+    "online report instance and method",
+    "PlayerID and -239 arguments",
+    "phase callers and all outside-helper bytes"
+  ],
+  "encoding": {
+    "bit0": "original IsProcessingAvatarData returns AvatarCharStatus.Length > 0",
+    "bit1": "Actor.IsTimerActive on GRI with ProcessCharacterCreation and omitted object",
+    "0": "neither",
+    "1": "queue only",
+    "2": "timer only",
+    "3": "both"
+  },
+  "limits": [
+    "Queue state is GRI-wide.",
+    "Timer active means registered at the observation point.",
+    "Neither bit proves the timer callback or character processing executed.",
+    "Only matching nonzero PlayerID may correlate phases."
+  ],
+  "runtime_verified": false,
+  "two_client_pve_verified": false
+}

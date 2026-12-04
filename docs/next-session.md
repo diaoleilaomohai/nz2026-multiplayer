@@ -1,8 +1,10 @@
 # 接力入口：COOP26
 
-**用户明确“先暂停一下”；暂停记忆记录于2026-12-04 10:21:42 +08:00。** 所有研究、开发、测试和GUI停止，后续须等待用户明确“继续”；本项目尚未完成。最后实测[100629-199简报](../reports/character-route-runtime-summary.json)/[postrun](../reports/character-route-postrun.json)：早晚同PID257 selector/local均3，仍180-181秒人物/184秒统计/失败结算noHUD，388.046秒/349样本；10:14:06独立全清，runtime10:21:00再确认本任务game/entry/server/controller/observer活动0。当前实体overlay仍22dbe…ede2、Base180/ZONE55206，原包/存档未变。
+**用户已于2026-12-04恢复。** 暂停历史在Git3490195。docs_sol管理Git及接力，core_sol负责组件，runtime_sol负责独立复核与运行，root负责指挥和用户沟通。上次实际开房早晚同PID257 selector/local均3，180秒附近仍失败，388.046秒/349样本，10:14:06全清。 [T39简报](../reports/character-route-runtime-summary.json)、[清理](../reports/character-route-postrun.json)。
 
-**暂停未验证清单及恢复第一步：** 工作区仅`core/build_character_scheduler_diagnostics.py`未跟踪，保留未纳暂停提交；私有sandbox/character-scheduler-probes-v1的UTGame.character-scheduler.u及manifest.json（4c16770369c0712a731f8cbae86089ab72a735326abb498022e3f69129ea3dfe/115973244B，单Show59差字节）未部署，**core tests未写/未跑、独立review未完成，不能称PASS/ready，不可直接启动**。拟-239/PID bit0=原IsProcessingAvatarData(queue非空)、bit1=PCCtimeractive；当前22dbe仍selector/local schema。用户继续后先补core tests、核该单名称继承override并独立review，双方PASS才允许停机部署；不在暂停期间继续补实现/测试或新GUI。私包/依赖/原始payload不入Git。
+**本轮决策门槛与用户验收：** 开房要尽可能区分queue/PCCtimer。只在定位具体断点且能预言可观测改进时实施最小修正，否则冻结Listen补丁并评估正常专服路线。第一关=房主可操作、任务推进、跨过180秒；第二关=不同玩家同一局共同看到战斗。当前均未验收，不以新probe信号或占口替代。
+
+**T40已通过组件验证、独立复核及停机隔离部署，待实际开房。** 4c1677…3dfe相对22dbe仅Show改59字节。-239 item=PlayerID，bit0=GRI全局队列非空，bit1=PCC定时器已注册，四值0/1/2/3对应均无/仅队列/仅定时器/两者均有。仅关联同一个非零PlayerID。实际报告送达、引擎派发及回调执行待观察。 [组件](../core/reports/character-scheduler-diagnostics-verification.json)、[独立复核](../reports/character-scheduler-independent-review.json)、[部署](../reports/character-scheduler-deployment.json)。
 
 更新：2026-12-04（Asia/Shanghai）。Project ID `nz2026-multiplayer`，代号 `COOP26`，独立仓库 `D:\work\nz2026-multiplayer`。先读本页和根 [AGENTS.md](../AGENTS.md)，历史完整事实/失败与更正在 [证据矩阵](validation.md)、[看板](taskboard.md)、[决策](decisions.md)，无需回看聊天。
 
@@ -26,7 +28,7 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 1. **T39早晚同有效PID257 selector/local均3，仍失败，全清无实例。** [简报](../reports/character-route-runtime-summary.json)/[raw](../reports/admin-ordinary-20261204-100629-199.json)/[stop](../reports/owned-stop-admin-ordinary-20261204-100629-199.json)/[postrun](../reports/character-route-postrun.json)，35932→entry3484→heldgame51832，10:07:33start/44postBeginPID257=3；10:10:33=180s232/34=181s233 UIN100001/NM2、同257=3，37Stats184s，临时7777释放。10:12:15仅失败结算/noHUD/无任务计时/未见回房。仅排两采样点ByPRIfalse/localfalse，不能证实际PCC/material/native完成或Begin成功append/timer尾，authUID替代不实施。10:12:52.187heldstop/57finally，388.046s/349样本，10:14:06独立进程TCP/观察UDP全空，sourcepkg/save/Base180原hash/overlay22dbe，当前不新GUI/热改。
 
-2. **T40下一只Show helper单body、同postBegin/late位置改queue/timer二位，未candidate定稿/双审/部署/GUI。** 固定bit0=原IsProcessingAvatarData()(AvatarCharStatus非空)，bit1=GRI.IsTimerActive('ProcessCharacterCreation')，0/1/2/3在validtypedcontexts下为none/queueonly/timeronly/both。原Start/late位置/全部功能/typeguards/报告通道保，26refs不加第三位，不清timer/强Restart或改门槛。Begin前置StarttimerActive对NM2会早退仅有依据候选，未实际命中确证；新bits也不证明PCCbody执行，不混T39selector/local或更旧readycache。
+2. **T40由主会话调度开房。** 用Map540普通房、Base180、ZONE55206，观察同一个非零PlayerID的postBegin和晚期-239、180秒前后的HUD及任务进展。定时器bit只表示采样时注册，回调是否执行仍需实证。Begin前置Start timer active导致NM2早退目前是静态假设。
 
 本轮runtime已核实际run`admin-ordinary-20261204-100629-199`，35932→entry3484→held game51832（10:06:30创建/mapping/held）；10:07:30同Map540/Mode260/Sub4097单成员房，33真实start，44 postBegin新-239 PID257=3，actualByPRI/local两条件同时true，非ready/cache。只证明原Begin调用返回后的采样，不证append/timer尾、PCC/ByPRI分支或native实际执行；晚phase/终态/HUD/持续端口/清理仍待本轮，不热改。
 3. runtime已完成[269顶层copied配置有界搜索](../reports/loading-watchdog-config-static.json)，只有TGNet5000/无关武器load2，未找到native180因果证据；后续仅具体TG watchdog/MaxLoadingTime/native函数名线索，不为180扫全世界。保留[配置层](../core/reports/timeout-config-layer-static.json)及[独立review](../reports/timeout-probe-independent-review.json)中的effective配置未知限制；65008阴性也不支持盲改endpoint。不上调/关闭timeout、不压ping或伪握手/ready。
@@ -41,7 +43,7 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 [身份接口静态](../core/reports/local-pri-identity-static.json)恢复IsLocalPlayerPRI74disk118VM为Owner→PC.Player→LocalPlayer的原Engine脚本，旧native术语撤回但artifact/调用typeguard不变。原FindLocalPlayer224/332按PRI.Uin==LoginUIN取GRI.PRIArray首匹配，无LocalPlayer条件；非空identity/exact当前PRI/typed reciprocalOwner的未来权限表达式仅准备，未预算/实施/测试，不是独立认证/唯一用户/多人证明。当前22dbe本轮已完成/全清，无功能变化，下一schema候选未部署。
 ## 当前物理状态与回滚
 
-- 运行壳sandbox/host-pve-01，当前实体overlay **character-route-probes-v1** 22dbe…ede2、Base180；10:14:06独立全清，未新GUI。回滚sandbox/local-material-candidate-v1/UTGame.local-material.u为722e，只停机操作。当前-239两位selector/local/itemPlayerID，下一计划queue0/timer1未部署，勿混schema；ROLE/ZONE/GM=55105/55206/55180、register55181。
+- 运行壳sandbox/host-pve-01，当前实体overlay character-scheduler-probes-v1，4c1677…3dfe、Base180，12:36停机读回并确认自有运行进程、控制器、观察器和监听均为空。停机回滚路径为 sandbox/character-route-probes-v1/UTGame.character-route.u（22dbe…ede2）。ROLE/ZONE/GM=55105/55206/55180，register55181。 [部署证据](../reports/character-scheduler-deployment.json)。
 - workspace `Client/Engine/Config/BaseEngine.ini` 已由[postrun恢复](../reports/timeout-probe-postrun-restore.json)exact回原180，SHA`39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7`；15候选/原backup/manifest仅sandbox/timeout-probe-v1私存，不入Git，不要为查状态重新apply。23:05[预检restore](../reports/timeout-probe-restore.json)保留原记录，23:14最终恢复另文件，不能混用。
 - 原包hash `3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b`，位于原安装 `E:\夸克\NZ2026\本体\NZ26`；从未用实验覆盖原包/个人save。工作区`CookedPC`指向物理overlay，原源junction保留`CookedPC.source-link`，其他素材仍只读联接。
 - [overlay脚本](../host/prepare-cooked-overlay.ps1)仅停机操作精确workspace junction，Restore只移junction本身，禁止递归删除/写穿资源。Prepare默认v2是历史入口；当前character-route以[专门部署](../reports/character-route-deployment.json)为准，勿为查状态重跑Prepare。

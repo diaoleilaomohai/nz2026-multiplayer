@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "candidate_sha256": "4c16770369c0712a731f8cbae86089ab72a735326abb498022e3f69129ea3dfe",
+  "changed_bytes_in_show_helper": 59,
+  "guard_acceptances": 3,
+  "guard_rejections": 51,
+  "queue_timer_values": {
+    "false,false": 0,
+    "false,true": 2,
+    "true,false": 1,
+    "true,true": 3
+  },
+  "getter_export_indices": [
+    29700
+  ],
+  "getter_same_name_import_count": 0,
+  "visible_direct_subclasses": [
+    "TGPVPGameReplicationInfo"
+  ],
+  "getter_table_variants": [
+    "0x45bab8",
+    "0x652b8d2"
+  ],
+  "getter_physical_script_offset": "0x116ea50",
+  "scope": "Offline script and visible UTGame tables. In-engine dispatch, native optional target behavior, and report delivery are untested."
+}
