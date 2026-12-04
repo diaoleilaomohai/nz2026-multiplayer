@@ -1,0 +1,88 @@
+{
+  "plan": {
+    "project": "COOP26",
+    "mode": "Ordinary",
+    "instance": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01",
+    "entry": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\client-entry.exe",
+    "entry_args": [
+      "-game-root",
+      "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client",
+      "-account",
+      "COOP26_baseline",
+      "-server",
+      "127.0.0.1",
+      "-port",
+      "55105",
+      "-panel",
+      "http://127.0.0.1:55180",
+      "-wait=true",
+      "--",
+      "-windowed",
+      "-ResX=1280",
+      "-ResY=720",
+      "-abslog=D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-ordinary-20261204-083235-300\\native.log"
+    ],
+    "engine": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "engine_working_directory": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64",
+    "seconds": 600,
+    "log_directory": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Logs\\admin-ordinary-20261204-083235-300",
+    "host_command": [
+      "host.ps1",
+      "-Action",
+      "Start",
+      "-GameRoot",
+      "E:\\夸克\\NZ2026\\本体\\NZ26\\Client"
+    ],
+    "catalog_game_root": "E:\\夸克\\NZ2026\\本体\\NZ26\\Client",
+    "catalog_read_only": true,
+    "host_mode": "infrastructure-only-smoke; native world is a separate direct engine probe",
+    "ports": {
+      "native_probe_udp": 55108,
+      "panel_tcp": 55180,
+      "zone_tcp": 55106,
+      "role_tcp": 55105
+    },
+    "effects": [
+      "Uses only copied runtime, dedicated Data and task-owned processes.",
+      "Read-only use of CookedPC/Movies/Splash resource junctions.",
+      "No original Data, system settings, firewall or existing VM changes.",
+      "Stops its own engine, entry and host when the bounded probe finishes."
+    ],
+    "native_multiplayer_verified": false,
+    "experimentalSingleOwnerUi": true,
+    "observeOldDsUdp": false,
+    "timeoutCausalityProbe": false,
+    "lifecycle_controls": [
+      "A candidate process is assigned ownership only after mapping, parent, name and held-handle creation-time checks.",
+      "Game, entry, descendants and host cleanup are independent error-handled steps.",
+      "Unknown ownership is reported as unresolved; invisible image paths are not counted as zero.",
+      "No preexisting game/entry/managed host is reused or terminated."
+    ],
+    "single_owner_preflight": {
+      "experimentalSingleOwnerUi": true,
+      "account_count": 1,
+      "uin": 100001,
+      "credential_columns_read": false,
+      "database_modified": false
+    }
+  },
+  "elevated_admin": true,
+  "samples": [],
+  "monitoring_warnings": [],
+  "ordinary_baseline_verified": false,
+  "native_multiplayer_verified": false,
+  "lifecycle_validation": {
+    "preflight_rejected_preexisting_sessions": true,
+    "candidate_committed_only_after_held_identity_check": true,
+    "cleanup_stages_independent": true,
+    "actual_owned_exit_verified": null
+  },
+  "error": "调用“Start”并传入“0”个参数时发生异常：“通常每个套接字地址(协议/网络地址/端口)只允许使用一次。”",
+  "source_save_unchanged": true,
+  "owned_game_exited": null,
+  "ownership_unresolved": true,
+  "residual_instance_game_processes": null,
+  "tcp_listeners_after_stop": 0,
+  "cleanup_errors": [],
+  "controller_elapsed_seconds": 1.435
+}

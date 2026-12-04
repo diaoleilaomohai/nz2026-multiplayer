@@ -18,7 +18,7 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 [原包同图普通房间对照](../reports/original-room-control-runtime-summary.json)真正进入Map540/Mode260/Sub4097普通PVE世界/HUD/下水道任务，计时28:42→26:55，非练习；319.788s精确清理/独立无残留/原save原包不变。listen v2/v3仍加载失败（矩阵E41/E46），目录WalkDir不follow junction造成的旧falsemissing已更正（E40）；不可再当素材缺失。尚无原生DS、双客户端同局、共享AI/伤害/死亡/进度成功。
 
-1. **T36 gatev2双审/部署完成，首次08:32控制器socket占用早退，实际有效运行待核。** [启动](../reports/admin-preload-gates-uac-launch.json)08:32:34/controller46500仅声明，raw083235-300为0样本/1.435秒/Start socket地址占用/ownership unresolved，runtime先核归属与清理后才受控重起，不据此判功能。 [更正](../core/reports/preload-gate-guard-correction.json)/[组件](../core/reports/preload-gate-diagnostics-verification.json)/[独立review](../reports/preload-gates-independent-review.json)/[部署](../reports/preload-gates-deployment.json)同candidate`a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0`，基7c6四physicalbody/727B，72valid+144缺错PRI paths+独立72cases/全包mask与Start exactexpected通过。12-04 08:30:51实体overlay/readback a461/Base180/原sourcehash/runtime0，回滚7c6，实际有效run/独立清理/是否重起先向runtime取最新证据。旧[c45e72valid](../core/reports/preload-gate-v1-verification.json)/[独立失败](../reports/preload-gate-v1-review-failure.json)保留、未部署；v2入口TGPRI非None否则VM302 voidReturn，无native/queryreport，25exec+1不可达paddingrefs。新-239两位bit0ReadyByPRI/bit1TextureCache，item=PC.PRI.PlayerID，非旧七bit。Start在原Cache/Async后Begin前safe LoopPRI.Owner→TGPC.Show读PC.PRI，反向一致性未证；owner缺/无signal不作false，GRI缺错类defaultfalse且不调native，早false异步可正常，仅有效同PID比较。native内部未知不绝对无副作用，资源args序/全部gate/watchdog不动，PBP早Show撤但NMstage保，late邻-233同Show。
+1. **gatev2重起08:37:48 controller51068，ZONE55206，实际结果/清理待证。** [首失败更正](../reports/preload-gates-launch-conflict.json)/[重起](../reports/admin-preload-gates-zone55206-relaunch.json)：08:32原46500无game/0sample/1.435s因外部Doubao占55106 Bound/Established sourceport（非Listen），原进程未动/无系统设置改变，非candidatefail。仅baseline可选ZonePort+本instance55206，ROLE动态下发，entryROLE55105/GM55180/register55181不变；55206所有状态空/exclusive bind立close/PS7Parse/ValidateOnly通过。新controller600s/SourceCatalog/strict1owner/observeroff/Base180/a461，RuntimeVerified=false，先取实际heldrun/roomstart/gate信号/清理，勿另起GUI/热改。公开无既有用户PID/path/创建信息，launcher默认迁移后续不阻实验；两位schema/Owner/GRI/defaultfalse/asyncfalse/同有效PID限制仍按[更正](../core/reports/preload-gate-guard-correction.json)及[review](../reports/preload-gates-independent-review.json)。
 2. runtime已完成[269顶层copied配置有界搜索](../reports/loading-watchdog-config-static.json)，只有TGNet5000/无关武器load2，未找到native180因果证据；后续仅具体TG watchdog/MaxLoadingTime/native函数名线索，不为180扫全世界。保留[配置层](../core/reports/timeout-config-layer-static.json)及[独立review](../reports/timeout-probe-independent-review.json)中的effective配置未知限制；65008阴性也不支持盲改endpoint。不上调/关闭timeout、不压ping或伪握手/ready。
 3. 每个稳定实测节点由docs形成最小allowlist并正常commit/push/SSH复核，不等下一候选；root只指挥。只有主机真正进图/持续监听/NetMode有证据后，才恢复真实成员/endpoint/token并做双端，不能关smoke即称多人。
 
@@ -30,12 +30,12 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 ## 当前物理状态与回滚
 
-- 运行壳sandbox/host-pve-01，当前实体overlay **preload-gate-probes-v2** hash`a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0`；12-04 08:30:51停机部署/runtime0；08:32首次控制器socket错误早退，实际归属/清理由runtime核，不另起GUI。回滚sandbox/arm-fallback-candidate-v1/UTGame.arm-fallback.u为7c6…6974d57，只停机操作。gate schema是两位-239/itemPlayerID，勿混历史七bit/旧localbool。
+- 运行壳sandbox/host-pve-01，当前实体overlay **preload-gate-probes-v2** a461…3e0fb0，Base180；08:37:48 controller51068重起/ZONE55206，当前勿替换。回滚sandbox/arm-fallback-candidate-v1/UTGame.arm-fallback.u为7c6，只停机操作。-239两位gate/itemPlayerID，勿混历史七bit/localbool。
 - workspace `Client/Engine/Config/BaseEngine.ini` 已由[postrun恢复](../reports/timeout-probe-postrun-restore.json)exact回原180，SHA`39a3596b894b1de4247950ac6581e48694a4f61bf1f973ab442a8a3ede4750a7`；15候选/原backup/manifest仅sandbox/timeout-probe-v1私存，不入Git，不要为查状态重新apply。23:05[预检restore](../reports/timeout-probe-restore.json)保留原记录，23:14最终恢复另文件，不能混用。
 - 原包hash `3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b`，位于原安装 `E:\夸克\NZ2026\本体\NZ26`；从未用实验覆盖原包/个人save。工作区`CookedPC`指向物理overlay，原源junction保留`CookedPC.source-link`，其他素材仍只读联接。
 - [overlay脚本](../host/prepare-cooked-overlay.ps1)仅停机操作精确workspace junction，Restore只移junction本身，禁止递归删除/写穿资源。Prepare默认v2是历史入口；当前gate以[专门部署](../reports/preload-gates-deployment.json)为准，勿为查状态重跑Prepare。
 - 测试账号`COOP26_baseline`当前隔离UIN100001；preflight历史100003不可硬编码复用。workspace `player_level`曾插入一行level100/exp9574910作成熟进度对照，备份仅sandbox，[工具](../host/set-test-account-level.py)/[记录](../reports/mature-level-comparison.json)可精确恢复。本轮越过练习门槛，不证明等级是唯一原因；原个人档案未改，不让用户刷练习。
-- 服务端SourceCatalog只读原Client资产，entry/hostUI overlay/DB/config/log仍工作区；**仅Ordinary/smoke=true，native allocator禁用**。ROLE/ZONE/GM为55105/55106/55180，目标实验UDP55108；smoke广告65008不是真实DS就绪。监听过7777必须按真实PID/时间记，不能只盯55108，也不能凭占口通过。
+- SourceCatalog只server只读原Client资产，entry/overlay/DB/config/log仍workspace，Ordinary/smoke=true禁native allocator。本instance ROLE/ZONE/GM=55105/55206/55180、register55181，entry仍ROLE55105；ZONE55206仅本次可选参数，默认/launcher仍55106待后续统一，不硬读旧端口。smoke65008非DS，临时owned7777非ready。
 
 ## 近期关键证据
 
@@ -68,7 +68,7 @@ C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pws
 
 ## Git与可执行接力
 
-用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已SSH push并经只读HTTPS远端引用精确复核为`7f0adca962245e3379d65c2b2984e059aebed91c`（ARM真实跨日结果/完整清理，11files/202623B），`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
+用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已SSH push并经只读HTTPS远端引用精确复核为`956adf19d905705695e1ca999c457dfb5c76228f`（gatev2源码/旧失败更正/双审/部署/首启动声明，18files/219603B），`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
 
 仅纳明确allowlist源码/文档/精简证据；不纳sandbox、原包/115MB候选/回滚、DB/save、deps/wheel、54MB解包、截图/完整日志/个人全局AGENTS。ignore已核查不替代实际暂存/敏感/大小审查。不要为每个文字改动单独commit，按实质节点提交。[工程规则](development.md)。
 

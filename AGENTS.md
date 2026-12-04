@@ -52,7 +52,7 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 前一[object-state结果](reports/object-state-runtime-summary.json)也是早0/24不可关联、晚UIN100001/ID257=27，180/183秒后回大厅，无HUD，352.36秒/319样本完整清理。
 
-**T36 gatev2双审/部署通过，首次08:32控制器因socket占用早退，无游戏功能结论。** [启动](reports/admin-preload-gates-uac-launch.json)08:32:34/controller46500只是启动声明；对应raw083235-300为0样本/1.435秒，Start socket占用异常、ownership unresolved，runtime正独立核归属/清理，不另起并发GUI。 [更正](core/reports/preload-gate-guard-correction.json)/[组件](core/reports/preload-gate-diagnostics-verification.json)/[独立review](reports/preload-gates-independent-review.json)/[部署](reports/preload-gates-deployment.json)同candidate`a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0`基7c6四physicalbody/727B，72valid+144缺错PRI路径/独立72cases/全包mask与Start独立expected通过。入口typedTGPRIguard，缺错PRI直接voidReturn无native/queryreport；保旧c45e72validgap/[独立失败](reports/preload-gate-v1-review-failure.json)从未部署。新-239两位readiness/itemPlayerID，不再七bit；撤PBP早Show保NMstage，Start Cache/Async后Begin前safe LoopPRI.Owner→TGPC.Show读PC.PRI、late邻-233同Show。Owner缺/无signal不作false，反向PRI一致性未证；GRI缺/错class默认false且不调native，早asyncfalse可正常，仅有效同PID对照。原资源args序/门槛/watchdog不变，native内部未知不绝对称无副作用；当前overlay a461/Base180/原sourcehash/runtime0、回滚7c6，实际有效run/清理与重起仍待runtime收敛，先不称游戏已运行。
+**gatev2已08:37:48换ZONE55206重起，实际结果待证。** [首失败更正](reports/preload-gates-launch-conflict.json)/[重起](reports/admin-preload-gates-zone55206-relaunch.json)：08:32原46500无game/0sample/1.435s，因55106被既有Doubao外连sourceport Bound/Established占用（非Listen），未动原进程，非candidatefail。仅baseline新增可选ZonePort与本instance55206、ROLE动态下发，entryROLE55105/GM55180/register55181不变；55206全状态空/exclusive bindclose、PS7Parse/ValidateOnly通过。08:37:48 controller51068/600s/SourceCatalog/strict1owner/observeroff/Base180/a461，RuntimeVerified=false；不另起GUI/热改。公开无既有PID/path/创建时刻；产品默认55106未全局迁移。gate组件216+独立72/旧c45e失败与schema限制仍保留。
 
 [GRI watchdog实际证据](core/reports/character-processing-watchdog-static.json)完整11tags/6819B证MaxSetCharTime typedFloat180；缺臂/unprocessed elapsed>Max时设1秒ForceReturnRoom并跳过Cache/PreLoad/BeginProcess。与180/183相符但实际GRI类型/本轮命中未正控，不写已确证根因；不改watchdog/菜单SkipAllProcessing/强资源LoadingRestart或造PC。
 
@@ -70,9 +70,9 @@ runtime[独立arm静态](reports/first-person-arm-fallback-static.json)已核3�
 
 [有效probe-v3](reports/zone-probes-v3-runtime-summary.json)已证22:06:26 NM2/guard紧前此PC Local0、22:09:20普通timer及21 RealCharacter晚回调确实执行；不能再推人物未执行、所有PC不local或localfalse唯一根因。旧probe-v2入口false在Super前不能推guard值，旧context/Return-padding错误及更正均保留于[证据矩阵E48–E54](docs/validation.md)。[原包同图对照](reports/original-room-control-runtime-summary.json)正常Map540/Mode260/Sub4097普通PVE世界/HUD/下水道任务/计时28:42→26:55成功，非练习；仍无双端/共享AI/伤害/死亡/进度成功。
 
-当前物理overlay为preload-gate-probes-v2，SHA`a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0`，回滚arm-fallback 7c6…6974d57；只停机替换。SourceCatalog只server只读原Client资产，entry/DB/config/log仍workspace，Ordinary/smoke=true禁native allocator；ROLE/ZONE/GM55105/55106/55180，广告65008非DS、临时7777非ready。实际AD43/Map540；AD34/Map457不能混用。COOP26_baseline/UIN100001仅隔离DB，原个人save不动；非smoke成员/endpoint/token仍待解。
+当前物理overlay为preload-gate-probes-v2，SHA`a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0`，回滚arm-fallback7c6；只停机替换。SourceCatalog只server只读原Client资产，entry/DB/config/log仍workspace，Ordinary/smoke=true禁native allocator；本instance ROLE/ZONE/GM=55105/55206/55180（默认ZONE仍55106），register55181，广告65008非DS/临时7777非ready。实际AD43/Map540，AD34/Map457分开，UIN100001隔离账号；原个人save不动，非smoke成员/endpoint/token仍待解。
 
-Git最新已SSH push并通过只读HTTPS远端引用精确复核为`7f0adca962245e3379d65c2b2984e059aebed91c`（ARM真实跨日结果/完整清理，11files/202623B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
+Git最新已SSH push并通过只读HTTPS远端引用精确复核为`956adf19d905705695e1ca999c457dfb5c76228f`（gatev2源码/旧失败更正/双审/部署/首启动声明，18files/219603B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
 
 ## 运行与记录规则
 

@@ -1,0 +1,19 @@
+{
+  "At": "2026-12-04T08:37:48.7796824+08:00",
+  "ControllerPid": 51068,
+  "ControllerCreated": "2026-12-04T08:37:48.7506060+08:00",
+  "Seconds": 600,
+  "RolePort": 55105,
+  "ZonePort": 55206,
+  "PanelPort": 55180,
+  "RegisterPort": 55181,
+  "SourceCatalog": true,
+  "experimentalSingleOwnerUi": true,
+  "observeOldDsUdp": false,
+  "preloadGateDiagnostics": true,
+  "BaseEngineInitialConnectTimeout": 180,
+  "CandidateSha256": "a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0",
+  "Reason": "Single reviewed relaunch on vacant workspace ZONE55206; existing external Bound55106 process untouched",
+  "AdminLaunch": "Normal RunAs",
+  "RuntimeVerified": false
+}

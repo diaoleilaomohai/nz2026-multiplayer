@@ -3,6 +3,7 @@
 param(
     [ValidateSet('Ordinary','NativeWorld','ListenWorld')][string]$Mode='Ordinary',
     [ValidateRange(15,600)][int]$Seconds=180,
+    [ValidateRange(1,65535)][int]$ZonePort=55106,
     [uint32]$Uin=0,
     [string]$ImageSamplePython,
     [switch]$SourceCatalog,
@@ -38,11 +39,11 @@ $entryArgs=@('-game-root',$client)+$identityArgs+@('-server','127.0.0.1','-port'
 $plan=[ordered]@{
     project='COOP26'; mode=$Mode; instance=$instance; entry=$entry; entry_args=$entryArgs; engine=$game
     engine_working_directory=(Split-Path $game -Parent); seconds=$Seconds; log_directory=$run
-    host_command=@('host.ps1','-Action','Start','-GameRoot',$catalogRoot)
+    host_command=@('host.ps1','-Action','Start','-GameRoot',$catalogRoot,'-ZonePort',[string]$ZonePort)
     catalog_game_root=$catalogRoot
     catalog_read_only=$true
     host_mode='infrastructure-only-smoke; native world is a separate direct engine probe'
-    ports=@{role_tcp=55105;zone_tcp=55106;panel_tcp=55180;native_probe_udp=55108}
+    ports=@{role_tcp=55105;zone_tcp=$ZonePort;panel_tcp=55180;native_probe_udp=55108}
     effects=@('Uses only copied runtime, dedicated Data and task-owned processes.','Read-only use of CookedPC/Movies/Splash resource junctions.','No original Data, system settings, firewall or existing VM changes.','Stops its own engine, entry and host when the bounded probe finishes.')
     native_multiplayer_verified=$false
     experimentalSingleOwnerUi=[bool]$ExperimentalSingleOwnerUi
@@ -102,12 +103,12 @@ $sourceSaveBefore=(Get-FileHash -LiteralPath $sourceSave -Algorithm SHA256).Hash
 $controllerStarted=[DateTime]::UtcNow
 $report=[ordered]@{plan=$plan; elevated_admin=$true; samples=@();monitoring_warnings=@(); ordinary_baseline_verified=$false; native_multiplayer_verified=$false; lifecycle_validation=@{preflight_rejected_preexisting_sessions=$true;candidate_committed_only_after_held_identity_check=$true;cleanup_stages_independent=$true;actual_owned_exit_verified=$null}}
 try {
-    & (Join-Path $PSScriptRoot 'host.ps1') -Action Start -GameRoot $catalogRoot | Out-Host
+    & (Join-Path $PSScriptRoot 'host.ps1') -Action Start -GameRoot $catalogRoot -ZonePort $ZonePort | Out-Host
     $hostStarted=$true
     $ownedHostPid=[int]((Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json).pid)
     $hostDeadline=[DateTime]::UtcNow.AddSeconds(15)
     do {
-        $listeners=@(Get-NetTCPConnection -State Listen -LocalPort 55105,55106,55180 -ErrorAction SilentlyContinue | Where-Object OwningProcess -EQ $ownedHostPid)
+        $listeners=@(Get-NetTCPConnection -State Listen -LocalPort 55105,$ZonePort,55180 -ErrorAction SilentlyContinue | Where-Object OwningProcess -EQ $ownedHostPid)
         if($listeners.Count -eq 3) { break }
         if(-not (Get-Process -Id $ownedHostPid -ErrorAction SilentlyContinue)) { throw 'Isolated infrastructure process exited before becoming ready.' }
         Start-Sleep -Milliseconds 200
@@ -235,7 +236,7 @@ try {
     $report.ownership_unresolved=(-not [bool]$ownedGameHandle)
     $report.residual_instance_game_processes=if($ownedGameHandle){[int](-not $ownedGameHandle.HasExited)}else{$null}
     if($ownedGameHandle){$ownedGameHandle.Dispose()}
-    $report.tcp_listeners_after_stop=@(Get-NetTCPConnection -LocalPort 55105,55106,55180 -State Listen -ErrorAction SilentlyContinue).Count
+    $report.tcp_listeners_after_stop=@(Get-NetTCPConnection -LocalPort 55105,$ZonePort,55180 -State Listen -ErrorAction SilentlyContinue).Count
     $report.cleanup_errors=$cleanupErrors
     $report.controller_elapsed_seconds=[Math]::Round(([DateTime]::UtcNow-$controllerStarted).TotalSeconds,3)
     $text=$report | ConvertTo-Json -Depth 10

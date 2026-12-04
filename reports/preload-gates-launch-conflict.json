@@ -1,0 +1,32 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-04T00:37:10.843825+00:00",
+  "level": "Infrastructure launch failed before any game; external Bound endpoint isolated",
+  "failed_run": "admin-ordinary-20261204-083235-300",
+  "controller_pid": 46500,
+  "elapsed_seconds": 1.435,
+  "samples": 0,
+  "game_started": false,
+  "owned_game_identity_established": false,
+  "reason": "Temporary infrastructure TCP prebind failed with address already in use on oldZONE55106",
+  "conflict": {
+    "application": "Doubao",
+    "kind": "Existing external outbound local TCP source55106 in Bound/Established state; Listen-only scan missed it",
+    "external_process_untouched": true
+  },
+  "resolution": {
+    "zone_port_before": 55106,
+    "zone_port_after": 55206,
+    "scope": "Workspace baseline optionalZonePort parameter and this run wrapper; host supports CLI and ROLE dynamically advertises ZONE",
+    "no_system_firewall_proxy_or_external_process_change": true,
+    "all_state55206_connections_before": 0,
+    "exclusive55206_bind_close_passed": true,
+    "parse_validateonly_passed": true
+  },
+  "candidate_sha256": "a46178b484ed972605f10ef587a8b2e9bd1d257a610fe85c917a8f11123e0fb0",
+  "candidate_executed": false,
+  "limitations": [
+    "No engine or PVE conclusion follows from this infrastructure failure.",
+    "Existing user application was not stopped or reconfigured. Non-listening Bound endpoints are included in the revised prelaunch check."
+  ]
+}
