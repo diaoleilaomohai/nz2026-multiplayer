@@ -4,7 +4,7 @@
 
 **本轮决策门槛与用户验收：** 开房要尽可能区分queue/PCCtimer。只在定位具体断点且能预言可观测改进时实施最小修正，否则冻结Listen补丁并评估正常专服路线。第一关=房主可操作、任务推进、跨过180秒；第二关=不同玩家同一局共同看到战斗。当前均未验收，不以新probe信号或占口替代。
 
-**T40已通过组件验证、独立复核及停机隔离部署，待实际开房。** 4c1677…3dfe相对22dbe仅Show改59字节。-239 item=PlayerID，bit0=GRI全局队列非空，bit1=PCC定时器已注册，四值0/1/2/3对应均无/仅队列/仅定时器/两者均有。仅关联同一个非零PlayerID。实际报告送达、引擎派发及回调执行待观察。 [组件](../core/reports/character-scheduler-diagnostics-verification.json)、[独立复核](../reports/character-scheduler-independent-review.json)、[部署](../reports/character-scheduler-deployment.json)。
+**T40运行已结束。** 用户确认大厅→自建房间→local channel→local subchannel→房间列表创建。服务记录12:47:50建房、12:48:27开局，Map540/Mode260/Sub4097。13秒同局早样本PlayerID257、-239=3，采样时GRI队列非空且PCC定时器active。600秒控制器窗口从启动计时，自然到期前最后采样距实际开局74.693秒。晚期状态、是否跨180秒及可玩PVE均未验证。12:50:22独立复核自有进程与监听已清。游戏最后一次采样仍活，应用日志无对应崩溃或挂起事件，关闭时点符合控制器到期清理，报告未记单独终止时刻。 [运行摘要](../reports/character-scheduler-runtime-summary.json)。
 
 更新：2026-12-04（Asia/Shanghai）。Project ID `nz2026-multiplayer`，代号 `COOP26`，独立仓库 `D:\work\nz2026-multiplayer`。先读本页和根 [AGENTS.md](../AGENTS.md)，历史完整事实/失败与更正在 [证据矩阵](validation.md)、[看板](taskboard.md)、[决策](decisions.md)，无需回看聊天。
 
@@ -28,7 +28,7 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 1. **T39早晚同有效PID257 selector/local均3，仍失败，全清无实例。** [简报](../reports/character-route-runtime-summary.json)/[raw](../reports/admin-ordinary-20261204-100629-199.json)/[stop](../reports/owned-stop-admin-ordinary-20261204-100629-199.json)/[postrun](../reports/character-route-postrun.json)，35932→entry3484→heldgame51832，10:07:33start/44postBeginPID257=3；10:10:33=180s232/34=181s233 UIN100001/NM2、同257=3，37Stats184s，临时7777释放。10:12:15仅失败结算/noHUD/无任务计时/未见回房。仅排两采样点ByPRIfalse/localfalse，不能证实际PCC/material/native完成或Begin成功append/timer尾，authUID替代不实施。10:12:52.187heldstop/57finally，388.046s/349样本，10:14:06独立进程TCP/观察UDP全空，sourcepkg/save/Base180原hash/overlay22dbe，当前不新GUI/热改。
 
-2. **T40由主会话调度开房。** 用Map540普通房、Base180、ZONE55206，观察同一个非零PlayerID的postBegin和晚期-239、180秒前后的HUD及任务进展。定时器bit只表示采样时注册，回调是否执行仍需实证。Begin前置Start timer active导致NM2早退目前是静态假设。
+2. **冻结Listen功能补丁，转正常专服路线。** 只有定位可信加载断点且可预言用户可见改进时再评估Listen，同轮不再请用户重跑。有界盘点：现装Server为Go ROLE/ZONE/GM及client-entry，Client Win64直列TGame.exe和CEFProcess.exe。包根说明引用的v105作者安装说明及累计补丁两条路径缺失，旁边更新ZIP的135个目录项按专服入口、原helper及匹配说明的名称检索无匹配。Go allocator引用缺失的 ../nz-re/probe_engine_command.py，现兼容helper的5项测试通过，历史186秒实际专服启动未见目标世界或由该进程持有的UDP。下一步获取匹配v105专服入口与说明（作者原helper配套组件或单发程序与资源），先隔离无界面启动目标地图并核实当次地图完成日志及进程自有UDP。 [核心状态](../core/reports/core-status.md)、[真实启动对照](../reports/native-server-valid-summary.json)。
 
 本轮runtime已核实际run`admin-ordinary-20261204-100629-199`，35932→entry3484→held game51832（10:06:30创建/mapping/held）；10:07:30同Map540/Mode260/Sub4097单成员房，33真实start，44 postBegin新-239 PID257=3，actualByPRI/local两条件同时true，非ready/cache。只证明原Begin调用返回后的采样，不证append/timer尾、PCC/ByPRI分支或native实际执行；晚phase/终态/HUD/持续端口/清理仍待本轮，不热改。
 3. runtime已完成[269顶层copied配置有界搜索](../reports/loading-watchdog-config-static.json)，只有TGNet5000/无关武器load2，未找到native180因果证据；后续仅具体TG watchdog/MaxLoadingTime/native函数名线索，不为180扫全世界。保留[配置层](../core/reports/timeout-config-layer-static.json)及[独立review](../reports/timeout-probe-independent-review.json)中的effective配置未知限制；65008阴性也不支持盲改endpoint。不上调/关闭timeout、不压ping或伪握手/ready。

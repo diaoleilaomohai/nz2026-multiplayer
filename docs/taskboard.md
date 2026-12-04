@@ -1,6 +1,6 @@
 # 任务看板
 
-**用户已于2026-12-04恢复。** T40组件、独立复核和停机隔离部署完成，待开房。第一关房主可操作、任务推进、跨180秒，第二关不同玩家同局共同看到战斗，当前均待验收。
+**T40已收口，Listen功能补丁冻结。** 房间创建与13秒样本已确认，控制器窗口只覆盖开局后约75秒。第一关房主可操作、任务推进、跨180秒，第二关不同玩家同局共同看到战斗，当前均待验收。
 
 更新：2026-12-04（Asia/Shanghai）。状态来自原始文件及负责 agent 的汇报。`完成`仅表示本行验收完成，不代表整个联机 Mod 完成。当前接力：host=`pve_runtime_v2`，core=`pve_core_v2`，docs/Git=`project_docs_v2`；历史条目保留原负责人名。
 
@@ -45,7 +45,7 @@
 | T37 | 原Standalone material-processing同PRI listen适配 / pve_core_v2实现、pve_runtime_v2独立review | 实际仍gate1→3/180秒失败回房，无HUD，完整清理 | [简报](../reports/local-material-runtime-summary.json)/[postrun](../reports/local-material-postrun.json)：09:09:13start→11s PID257gate1→180s同257gate3/183s统计→09:14:45回Map540房间，无HUD；474.116s/428samples，09:16:20独立全空/原hash不变 | actualselector/PCC/nativehit未证，不声称资源调用已执行/判native失败；下一T38类选择/继承/双表，同名override只读，不叠guard/GUI | 2026-12-04 |
 | T38 | Map540 GameInfo/GRI选择与PCC override/双表activebody / pve_core_v2 + pve_runtime_v2 | AD43配置/CDO链+有界script override阴性完成 | [AD43独立证据](../reports/ad43-game-gri-class-static.json)给8super/6CDOtags；[core完整表](../core/reports/character-dispatch-static.json)PVE首表与相关GRI函数/全同名无PCC/Start/Begin/Tick/SendCharacter override | 阴性仅script层，config/CDO不代inprocclass。下一T39实际selector/queue/localPRI/timer状态，不叠功能guard或新GUI | 2026-12-04 |
 | T39 | 既有helper实际ByPRI选择/sameLocalPRI有限诊断 / pve_core_v2 + pve_runtime_v2 | 早晚同PID257 selector/local3仍失败，完整清理 | [简报](../reports/character-route-runtime-summary.json)/[postrun](../reports/character-route-postrun.json)：10:07:33start/44postBegin3→180-181s人物/同2573→184s统计/7777释放/失败结算noHUD；388.046s/349samples，10:14:06独立全空/原hash | 仅排采样许可false不证PCCbody/material/native/Begin尾，authUID替代不实施。下一T40单Show queue0/timer1二位，未部署/GUI，勿混旧schema | 2026-12-04 |
-| T40 | 同位置队列与PCC定时器诊断 / core_sol、runtime_sol | 组件及独立复核通过，隔离部署完成，待实际开房 | 4c1677…3dfe仅Show改59B。54种类型保护场景及四种状态通过。-239 item=PlayerID，bit0=队列非空，bit1=PCC定时器active。 [组件](../core/reports/character-scheduler-diagnostics-verification.json)、[独立复核](../reports/character-scheduler-independent-review.json)、[部署](../reports/character-scheduler-deployment.json) | 记录两采样点和用户可见结果。定位具体断点且能预言改进时才做最小修正，否则冻结Listen补丁评估正常专服 | 2026-12-04 |
+| T40 | 同位置队列与PCC定时器诊断 / core_sol、runtime_sol | 已运行并清理，观察窗口不足 | Map540已建房开局，13秒PlayerID257的-239为3，队列非空且定时器已注册。最后采样为开局后74.693秒。 [运行摘要](../reports/character-scheduler-runtime-summary.json) | 晚期采样与PVE验收未完成，冻结Listen功能补丁 | 2026-12-04 |
 
 ## 当前关键路径
 

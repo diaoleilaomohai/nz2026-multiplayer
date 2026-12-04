@@ -1,0 +1,81 @@
+{
+  "Project": "COOP26",
+  "At": "2026-12-04T12:50:22.0067835+08:00",
+  "Run": "admin-ordinary-20261204-123941-394",
+  "NaturalTimeout": true,
+  "ControllerPid": 40676,
+  "ServerPid": 52720,
+  "EntryPid": 49252,
+  "OwnedGame": {
+    "process_handle_held": true,
+    "image_path_visible": true,
+    "mapping_verified": true,
+    "parent_pid": 49252,
+    "created": "2026-12-04T12:39:42.476689+08:00",
+    "pid": 46656
+  },
+  "RoomCreated": "2026-12-04T12:47:50+08:00",
+  "Start": "2026-12-04T12:48:27+08:00",
+  "Map": 540,
+  "Mode": 260,
+  "SubMode": 4097,
+  "SingleOwnerScope": {
+    "experimentalSingleOwnerUi": true,
+    "authenticated_uins": [
+      "100001"
+    ],
+    "start_count": 1,
+    "single_member_smoke_owner_verified": true,
+    "checked_utc": "2026-12-04T04:49:41.693471Z"
+  },
+  "RoomEntry": "User reported self-created room via local channel / local subchannel, then server observed room-list requests and ordinary room creation.",
+  "SchedulerSamples": [
+    {
+      "time": "12:48:40",
+      "uin": 100001,
+      "item": 257,
+      "key": -239,
+      "value": 3
+    }
+  ],
+  "EarlySecondsFromStart": 13,
+  "LateObservation": "Unavailable: last live sample about 75 seconds after actual start, before the historical 180-second late phase.",
+  "LastLiveSample": {
+    "at_utc": "2026-12-04T04:49:41.6934889Z",
+    "game_pid": 46656,
+    "entry_alive": true,
+    "udp": []
+  },
+  "SampleCount": 541,
+  "Owned7777Seen": false,
+  "StartToLastSampleSeconds": 74.693,
+  "ControllerElapsedSeconds": 605.479,
+  "OwnedGameExited": true,
+  "OwnershipUnresolved": false,
+  "EntryExitedAtSamplingEnd": false,
+  "CleanupErrors": [],
+  "RuntimeProcesses": [],
+  "OwnedControllerRemaining": [],
+  "TcpListeners": [],
+  "UdpEndpoints": [],
+  "WorkspaceBase180Sha256": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+  "OverlaySha256": "4C16770369C0712A731F8CBAE86089AB72A735326ABB498022E3F69129EA3DFE",
+  "OriginalPackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+  "NativeMultiplayerVerified": false,
+  "PlayablePveVerified": false,
+  "ExitAssessment": {
+    "entry_alive_before_finally": true,
+    "application_event_ids": [
+      1000,
+      1001,
+      1002
+    ],
+    "application_log_window": "2026-12-04 12:39:41–12:52:00 +08:00",
+    "exact_game_matches": 0,
+    "controller_program": "Deadline exits sampling and finally terminates the held exact game if still running.",
+    "ReportWrittenAt": "2026-12-04T12:49:47.0050204+08:00",
+    "last_observed_game_alive": "2026-12-04T04:49:41.6934889Z",
+    "interpretation": "Closure timing and successful held cleanup are consistent with scheduled termination. The controller does not report a per-Kill timestamp, and absence of Application Error, WER or Application Hang is not conclusive alone."
+  },
+  "OriginalSaveHashUnchanged": true
+}

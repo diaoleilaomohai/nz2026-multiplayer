@@ -4,7 +4,7 @@
 
 本轮决断：开房诊断须尽可能区分队列与PCCtimer状态；只有定位具体断点且能预言可观测改进才做最小修正，否则冻结Listen补丁并评估正常专服路线。用户感知第一关=房主可操作/任务推进/跨过180秒，第二关=不同玩家同局共同看到战斗，均尚未通过。
 
-**T40组件与隔离部署已核。** 4c16770369c0712a731f8cbae86089ab72a735326abb498022e3f69129ea3dfe相对22dbe仅Show改59字节。-239 item=PlayerID，bit0=原IsProcessingAvatarData（GRI队列非空），bit1=ProcessCharacterCreation timer active。54个类型保护场景、四种状态及可见导出核查通过，12:36停机部署并回读同哈希。待实际开房观察引擎派发及报告送达，仅用一致的非零PlayerID关联两采样点。 [组件](core/reports/character-scheduler-diagnostics-verification.json)、[独立复核](reports/character-scheduler-independent-review.json)、[部署](reports/character-scheduler-deployment.json)。
+**T40运行已结束。** 用户确认大厅→自建房间→local channel→local subchannel→房间列表创建。服务记录12:47:50建房、12:48:27开局，Map540/Mode260/Sub4097。13秒同局早样本PlayerID257、-239=3，采样时GRI队列非空且PCC定时器active。600秒控制器窗口从启动计时，自然到期前最后采样距实际开局74.693秒。晚期状态、是否跨180秒及可玩PVE均未验证。任务自有运行进程与监听已清。 已冻结Listen功能补丁，待可信加载断点；转正常专服入口盘点。 [运行摘要](reports/character-scheduler-runtime-summary.json)。
 
 作用范围：`D:\work\nz2026-multiplayer` 及子目录。此文件是项目级共享记忆；用户授权的全局开发偏好另存本机用户配置目录，不随仓库发布。会话日期与文档日期采用 Asia/Shanghai；当前阶段日期为 **2026-12-04**。
 
@@ -62,7 +62,7 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 **T39实际selector/local早晚同PID257均3、仍失败，完整清理无实例。** [简报](reports/character-route-runtime-summary.json)/[raw](reports/admin-ordinary-20261204-100629-199.json)/[stop](reports/owned-stop-admin-ordinary-20261204-100629-199.json)/[postrun](reports/character-route-postrun.json)：35932→entry3484→held game51832，10:07:33 Map540 start→44 postBegin新-239PID257=3（ByPRI1/local1），10:10:33=180s232/34=181s233 UIN100001/NM2及同257=3，37Stats184s，owned7777临时后释放；10:12:15失败结算，无HUD/任务计时/未观察回房。仅排两采样点许可false，不证实际PCCbody/material/Begin append-timer尾或native完成，authUID替代不实施。10:12:52.187精确heldstop/57finally，388.046s/349样本，10:14:06独立进程TCP/观察UDP全空，sourcepkg/save/Base180原hash，overlay22dbe。newschema非旧readycache/七bit，早PBP UIN0不合并，ab92仅FORBID_TALK。
 
-**下一T40仅同位置Show helper单body换queue/timer两位，未候选定稿/双审/部署/GUI。** 最终bit0=原IsProcessingAvatarData()即AvatarCharStatus非空，bit1=GRI.IsTimerActive('ProcessCharacterCreation')；0/1/2/3分别none/queueonly/timeronly/both，仅nonnulltypedcontext解释，不代表PCCbodyhit。原StartpostBegin/late位置、typedPRI-GRIguard、报告通道、全部功能保留，26ref预算不加第三位，不清timer/强Restart。Begin内StarttimerActive对NM2可早退是有依据但未命中假设，下一区分状态而非已认根因。
+**T40探针解释。** -239 item为PlayerID，0/1/2/3对应两者皆无、仅GRI队列非空、仅PCC定时器active、两者均有。定时器登记状态与回调实际执行分别取证。
 
 [LocalPRI身份静态更正](core/reports/local-pri-identity-static.json)：IsLocalPlayerPRI实际Engine脚本74disk118VM（Owner→PC.Player→LocalPlayer非None），非旧称native；旧artifact/审阅调用安全结论不变。FindLocalPlayer原脚本224/332按GRI.PRIArray的PRI.Uin==LoginUIN返回首匹配，无LocalPlayer依赖；仅未来非空exact当前PRI+typed reciprocalOwner方案准备，未预算/实现/测试，不当独立认证/唯一玩家/多人证明。current22dbe不变/无GUI。
 
