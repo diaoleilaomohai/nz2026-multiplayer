@@ -20,7 +20,7 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 [原包同图普通房间对照](../reports/original-room-control-runtime-summary.json)真正进入Map540/Mode260/Sub4097普通PVE世界/HUD/下水道任务，计时28:42→26:55，非练习；319.788s精确清理/独立无残留/原save原包不变。listen v2/v3仍加载失败（矩阵E41/E46），目录WalkDir不follow junction造成的旧falsemissing已更正（E40）；不可再当素材缺失。尚无原生DS、双客户端同局、共享AI/伤害/死亡/进度成功。
 
-1. **T39 selector/local诊断22dbe双审/停机部署完成，未新GUI。** [组件](../core/reports/character-route-diagnostics-verification.json)/[独立review](../reports/character-route-independent-review.json)/[部署](../reports/character-route-deployment.json)同candidate`22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2`基722e两physicalbody251B，双方216paths=12valid/204缺错typedPRI-GRI拒绝，26refs/noNonepadding/fullStart rawexpected+全coords/context/IteratorEnd/demo目标通过。新-239 bit0 actualGRI.bUsePRICompare/bit1 samePC.PRI.IsLocalPRI，itemPlayerID，非原readycache两位/七bit，不采queue/timer。Start report移原Begin返回后，late邻-233同helper，原Cache/Async/Begin序和Begin/PCC字节全保；typed上下文无效voidReturn无localqueryreport。postBegin只证调用返回，不能保证append/timer成功；Owner/PC.PRI反向一致性未证，只有效同ID对比，零/冲突不合并。[调度静态](../reports/character-begin-scheduling-static.json)保早return/RemoveItem更正与真实60Hz。09:39:36实体overlay22dbe/Base180/ZONE55206/runtime-controller-observer0/sourcehash不变、回滚722e，root调度后一次实际字段/阶段/HUD/端口/held清理。
+1. **T39 ready22dbe已双审/部署，等待fresh用户可用性答复和root最终调度，尚无launch。** [组件](../core/reports/character-route-diagnostics-verification.json)/[review](../reports/character-route-independent-review.json)/[部署](../reports/character-route-deployment.json)双方216paths、两body251B、26refs无Nonepadding。09:39:36overlay22dbe/Base180/ZONE55206/runtime-controller-observer0、原pkg/savehash不变，回滚722e。新-239 bit0 actualGRI ByPRI/bit1 samePC.PRI.IsLocalPlayerPRI（原引擎script方法），itemPlayerID，非旧readycache/七bit，不采queue/timer。typedPRI+GRI无效直接return无queryreport；Start helper在原Begin返回后+late，原Cache/Async/Begin序和Begin/PCC字节不变，post仅caller返回不保证append/timer尾。Owner/PRI反向一致性未知，只有效同ID比较，零冲突/缺signal不读false。用户未答复不能当授权/elapsed不构成批准，主任务未完成，当前只是必要人工步骤等待，不自启新GUI。
 2. runtime已完成[269顶层copied配置有界搜索](../reports/loading-watchdog-config-static.json)，只有TGNet5000/无关武器load2，未找到native180因果证据；后续仅具体TG watchdog/MaxLoadingTime/native函数名线索，不为180扫全世界。保留[配置层](../core/reports/timeout-config-layer-static.json)及[独立review](../reports/timeout-probe-independent-review.json)中的effective配置未知限制；65008阴性也不支持盲改endpoint。不上调/关闭timeout、不压ping或伪握手/ready。
 3. 每个稳定实测节点由docs形成最小allowlist并正常commit/push/SSH复核，不等下一候选；root只指挥。只有主机真正进图/持续监听/NetMode有证据后，才恢复真实成员/endpoint/token并做双端，不能关smoke即称多人。
 
@@ -30,6 +30,7 @@ observer source SHA`2d84dce0ffbe0615546d16af2c23f8e68a1dce9c84a5fea395876daa8248
 
 [GRI watchdog证据](../core/reports/character-processing-watchdog-static.json)完整11tag流6819B证MaxSetCharTime typedFloat180；实际缺臂/unprocessed elapsed>Max→1sForceReturnRoom并跳过Cache/PreLoad/BeginProcess。与180/183相符但实际GRI subclass/本轮分支命中未正控。[独立arm静态](../reports/first-person-arm-fallback-static.json)setter先赋资源不先依赖Pawn；前置cache/readiness仍可使fallback不可达，保持不动。RestartPlayer等loading完成通知才续spawn，viewport仍需first-player/Pawn，不改watchdog/菜单shortcut/强资源LoadingRestart或造PC。
 
+[身份接口静态](../core/reports/local-pri-identity-static.json)恢复IsLocalPlayerPRI74disk118VM为Owner→PC.Player→LocalPlayer的原Engine脚本，旧native术语撤回但artifact/调用typeguard不变。原FindLocalPlayer224/332按PRI.Uin==LoginUIN取GRI.PRIArray首匹配，无LocalPlayer条件；非空identity/exact当前PRI/typed reciprocalOwner的未来权限表达式仅准备，未预算/实施/测试，不是独立认证/唯一用户/多人证明。当前22dbe不变，仍等待人工开始。
 ## 当前物理状态与回滚
 
 - 运行壳sandbox/host-pve-01，当前实体overlay **character-route-probes-v1** 22dbe…ede2、Base180；09:39:36停机部署/无runtime-controller-observer，未新GUI。回滚sandbox/local-material-candidate-v1/UTGame.local-material.u为722e，只停机操作。新-239两位selector/local/itemPlayerID，非历史readycache/七bit；ROLE/ZONE/GM=55105/55206/55180、register55181。
@@ -70,7 +71,7 @@ C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pws
 
 ## Git与可执行接力
 
-用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已SSH push并经只读HTTPS远端引用精确复核为`18e3aa667ecd5e30ec6db0739287129fd9636723`（AD43类链/有限override静态，6files/120291B），`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
+用户已授权`git@github.com:diaoleilaomohai/nz2026-multiplayer.git`正常commit/push。作者`Codex <codex@openai.com>`仅仓库本地配置；SSH严格hostkey，不读私钥/关闭验证/force push。最新已SSH push并经只读HTTPS远端引用精确复核为`e520730448a3a18bc2abc1043f75ee34286e7411`（character-route源码/双审/调度静态/部署，14files/201348B），`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；旧错误/更正与实测均保留。后续以实际git log及远端复核为准，暂存不等上传。
 
 仅纳明确allowlist源码/文档/精简证据；不纳sandbox、原包/115MB候选/回滚、DB/save、deps/wheel、54MB解包、截图/完整日志/个人全局AGENTS。ignore已核查不替代实际暂存/敏感/大小审查。不要为每个文字改动单独commit，按实质节点提交。[工程规则](development.md)。
 

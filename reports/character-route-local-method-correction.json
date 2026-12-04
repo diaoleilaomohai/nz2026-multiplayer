@@ -1,0 +1,52 @@
+{
+  "project": "COOP26",
+  "at_utc": "2026-12-04T01:50:18.176843+00:00",
+  "level": "Terminology correction with independent original serialized script verification; no runtime or artifact change",
+  "corrects": {
+    "file": "reports/character-route-independent-review.json",
+    "preserved_original_report_sha256": "2c79537e6975d7c5096fbc0c9497cbaf568994726df14458c738c9735b7069ed",
+    "field": "same_pc_pri_native_only_valid_tgpri",
+    "old_wording": "native",
+    "correct_wording": "original inherited Engine script method IsLocalPlayerPRI; the candidate still calls the same existing method on a type-checked PRI"
+  },
+  "implementation": {
+    "function": "Engine.PlayerReplicationInfo.IsLocalPlayerPRI",
+    "kind": "Serialized UnrealScript function",
+    "storage": 74,
+    "vm": 118,
+    "script_sha256": "4ab6bbb9cc107d054f15d909dee15cc47fc40fd6485cd4c9eab54ff4ef43789f",
+    "private_script_offset": 5381390,
+    "actual_behavior": [
+      "PC = PlayerController(PRI.Owner)",
+      "If PC != None: LP = LocalPlayer(PC.Player); return LP != None",
+      "Otherwise return false"
+    ]
+  },
+  "independent_verification": {
+    "private_engine_sha256_verified": true,
+    "exact_script_sha256_verified": true,
+    "full74_storage118_vm_decode": true,
+    "all_jump_and_context_extents_verified": true,
+    "owner_playercontroller_cast_and_localplayer_cast_verified": true,
+    "root_vm": [
+      0,
+      28,
+      43,
+      92,
+      105,
+      107,
+      117
+    ]
+  },
+  "effect_on_prior_review": "The inaccurate native label is withdrawn. The prior typed-PRI/typed-GRI guards, same-callee identity, report arguments, null-skip validation, fixed budgets, Start relocation and whole-package mutation-scope checks remain applicable; the report never claimed the method implementation was recovered or successfully executed in process.",
+  "related_core_evidence": "core/reports/local-pri-identity-static.json",
+  "core_evidence_sha256": "8171bdaa477eb56a79df0581d6654c41d969f9f9fbc7a75431fbb2be32f40fb1",
+  "current_candidate_sha256": "22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2",
+  "candidate_bytes_changed": false,
+  "new_gui_run": false,
+  "limits": [
+    "The newly recovered script explains how the local predicate can be false while a valid PRI exists: Owner PC.Player may not yet reference a LocalPlayer. Current22dbe selector/local values still require a new real run.",
+    "No process-memory identity or actual active script dispatch is claimed by this static correction.",
+    "FindLocalPlayer identity lookup remains read-only preparation in the core report; no permission adaptation is implemented."
+  ]
+}

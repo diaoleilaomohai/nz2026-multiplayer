@@ -54,7 +54,9 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 前一[object-state结果](reports/object-state-runtime-summary.json)也是早0/24不可关联、晚UIN100001/ID257=27，180/183秒后回大厅，无HUD，352.36秒/319样本完整清理。
 
-**T39 actual selector/local诊断22dbe双审/09:39:36停机部署通过，未新GUI。** [组件](core/reports/character-route-diagnostics-verification.json)/[独立review](reports/character-route-independent-review.json)/[部署](reports/character-route-deployment.json)同candidate`22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2`基722e仅两physicalbody/251B，216paths=12valid+204缺错typedPRI/GRI拒绝，两边均PASS/26refs无Nonepadding，全Start rawexpected/coords/context/IteratorEnd/demo-target核验。新-239 bit0 actualGRI ByPRI/bit1 samePC.PRI.IsLocalPRI，itemPlayerID，替代旧readiness两位，不采queue/timer；Start helper移原Begin返回后、晚邻-233同Show，原Cache/Async/Begin序和Begin/PCC原字节不变。typed上下文无效直接voidReturn、无localquery/report；postBegin仅调用返回证明，不保证append/timer尾，Owner/PC.PRI一致性未证、身份0/冲突不合并。[调度静态](reports/character-begin-scheduling-static.json)保RemoveItem更正/真实60Hz。当前overlay22dbe/Base180/ZONE55206/runtime-controller-observer0、sourcehash，回滚722e，实际字段/HUD/清理待root调度。
+**T39 ready22dbe已双审/停机部署，待fresh用户可用性答复/主会话最终调度，尚无launch。** [组件](core/reports/character-route-diagnostics-verification.json)/[独立review](reports/character-route-independent-review.json)/[部署](reports/character-route-deployment.json)216paths/两body251B，Base180/ZONE55206，09:39:36runtime-controller-observer0、原hash/回滚722e。新-239 bit0 actualGRI ByPRI/bit1 samePRI.IsLocalPlayerPRI，itemPlayerID，非旧readycache/七bit，无queue/timer。typedPRI+GRI无效直接voidReturn无queryreport，26refs无Nonepadding；Start移原Begin返回后+late，原Begin/PCC不变。post仅caller返回非append/timer保证，Owner反向一致性/零冲突不关联限制。等待必要人工开始不等任务完成，未答复不视授权，不自行启动或改包。
+
+[LocalPRI身份静态更正](core/reports/local-pri-identity-static.json)：IsLocalPlayerPRI实际Engine脚本74disk118VM（Owner→PC.Player→LocalPlayer非None），非旧称native；旧artifact/审阅调用安全结论不变。FindLocalPlayer原脚本224/332按GRI.PRIArray的PRI.Uin==LoginUIN返回首匹配，无LocalPlayer依赖；仅未来非空exact当前PRI+typed reciprocalOwner方案准备，未预算/实现/测试，不当独立认证/唯一玩家/多人证明。current22dbe不变/无GUI。
 
 [GRI watchdog实际证据](core/reports/character-processing-watchdog-static.json)完整11tags/6819B证MaxSetCharTime typedFloat180；缺臂/unprocessed elapsed>Max时设1秒ForceReturnRoom并跳过Cache/PreLoad/BeginProcess。与180/183相符但实际GRI类型/本轮命中未正控，不写已确证根因；不改watchdog/菜单SkipAllProcessing/强资源LoadingRestart或造PC。
 
@@ -74,7 +76,7 @@ runtime[独立arm静态](reports/first-person-arm-fallback-static.json)已核3�
 
 当前物理overlay为character-route-probes-v1，SHA`22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2`，回滚local-material722e；只停机替换。SourceCatalog只server只读原Client资产，entry/DB/config/log仍workspace，Ordinary/smoke=true禁native allocator；ROLE/ZONE/GM=55105/55206/55180、register55181（默认ZONE55106未迁移）。新-239两位selector/local非readycache/七bit，smoke65008非DS，临时7777非ready。AD43Map540/AD34Map457分开，UIN100001隔离DB，原个人save不动，非smoke成员/endpoint/token仍待解。
 
-Git最新已SSH push并通过只读HTTPS远端引用精确复核为`18e3aa667ecd5e30ec6db0739287129fd9636723`（AD43类链/有限override静态，6files/120291B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
+Git最新已SSH push并通过只读HTTPS远端引用精确复核为`e520730448a3a18bc2abc1043f75ee34286e7411`（character-route源码/双审/调度静态/部署，14files/201348B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
 
 ## 运行与记录规则
 

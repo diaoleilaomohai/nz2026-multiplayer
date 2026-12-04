@@ -1,0 +1,85 @@
+{
+  "project": "COOP26",
+  "date_asia_shanghai": "2026-12-04",
+  "level": "Bounded original serialized script identity evidence; functional alternative not implemented",
+  "is_local_player_pri": {
+    "function": "Engine.PlayerReplicationInfo.IsLocalPlayerPRI",
+    "utgame_import": -2577,
+    "implementation_kind": "Serialized script function, not an unrecovered native C++ predicate",
+    "engine_original_sha256": "95db8312aa4afd3c2e99fb27a9939f50b60b22977056773c716a7b1675e595c4",
+    "engine_private_decoded_sha256": "a4e76dfab8e33d8f206b73418db4e31cfb8fce5abab6a3bf1e57e060c5511aa4",
+    "logical_serial_offset": 5381150,
+    "private_chunk_table_shift": 192,
+    "private_serial_offset": 5381342,
+    "private_script_offset": 5381390,
+    "storage": 74,
+    "vm": 118,
+    "body_sha256": "9ad81f146451bc1ad7f85b0b2606d826777e0f1588f7922919495cfea5949819",
+    "script_sha256": "4ab6bbb9cc107d054f15d909dee15cc47fc40fd6485cd4c9eab54ff4ef43789f",
+    "actual_behavior": [
+      "PC = PlayerController(PRI.Owner)",
+      "If PC != None: LP = LocalPlayer(PC.Player); return LP != None",
+      "Otherwise return false"
+    ],
+    "root_vm": [
+      0,
+      28,
+      43,
+      92,
+      105,
+      107,
+      117
+    ],
+    "conditional_false_target_vm": 105,
+    "all_storage_vm_jumps_and_contexts_decoded": true,
+    "embedded_source_crosscheck_private_offset": "0xa9a723",
+    "source_matches_actual_script": true,
+    "implication": "A valid PRI can be nonlocal according to this method solely because its owner PC.Player has not yet been associated with a LocalPlayer. Earlier object probes observed PC.Player absent early and LocalPlayer present late, but current two-bit observations are still needed."
+  },
+  "existing_account_lookup": {
+    "function": "TGOnlineClient.FindLocalPlayer",
+    "index": 139075,
+    "utgame_original_sha256": "3cb93b6907601755cea433a6bc7406e7f5ad64d89353f355f38dfc93ffaf748b",
+    "script_offset": 72191146,
+    "script_offset_hex": "0x44d8caa",
+    "storage": 224,
+    "vm": 332,
+    "body_sha256": "962200dca7e185ae3920322870eaa9ad4fd85e1ff5b1b3a9b031645f89bc7ff0",
+    "script_sha256": "8f5915fd7571504c115ffaccbe86253f9bda6f86add58441bcb39ac596839bb5",
+    "actual_behavior": [
+      "WI = WorldInfo.GetWorldInfo()",
+      "Iterate WI.GRI.PRIArray and cast each entry to TGPlayerReplicationInfo",
+      "Compare PRI.Uin to self.LoginUIN using the existing string-equality native122",
+      "Return that actual matching PRI object; otherwise log and return None"
+    ],
+    "identity_properties": {
+      "tgpri_uin": 159602,
+      "online_client_login_uin": 55396
+    },
+    "compare_vm": 201,
+    "match_return_vm": 255,
+    "full_script_vm_jumps_contexts_decoded": true,
+    "calls_are_lookup_and_log_only": true,
+    "no_localplayer_requirement": true
+  },
+  "possible_functional_expression": {
+    "status": "Read-only preparation only; not implemented or authorized by elapsed time",
+    "idea": "For the existing NM2 standalone-material authorization only, require the same current nonnull AvatarPRI, nonempty AvatarPRI.Uin, a typed TGPlayerController Owner with reciprocal PC.PRI == AvatarPRI, then AvatarPRI == the guarded existing global TGOnlineClient.FindLocalPlayer() result.",
+    "purpose": "Identify this process account before LocalPlayer association using an interface the original game already uses, without hardcoding the test UIN or allowing every NM2 PRI.",
+    "must_preserve": "Original NM0 behavior, !MMCity, demo, legacy path, other ready/cache alternatives, resource actions, watchdog, DS1 and client3 restrictions.",
+    "not_yet_budgeted_or_tested": true
+  },
+  "corrections": [
+    "Earlier reports and messages called IsLocalPlayerPRI a native predicate. The recovered inherited Engine script gives its actual condition; contextual-call and type-safety verification remains valid, and no artifact bytes change.",
+    "Current deployed22dbe diagnostic remains unchanged. It records the actual ByPRI selector and same-PRI local result; it does not observe Avatar queue length, timer state or material branch execution."
+  ],
+  "limits": [
+    "Actual active classes and possible native overrides are not direct process-memory observations. Existing original-package script/source evidence is read-only; protected VM_READ was not retried.",
+    "LoginUIN is an existing process account identity field. Equality or FindLocalPlayer return alone is not independent proof of authentication, unique users or multiplayer replication.",
+    "The original lookup returns the first matching PRI and does not explicitly reject empty identities; any future permission adaptation must reject empty identity and use the exact current PRI plus typed reciprocal Owner association.",
+    "No candidate change, new game run, synthetic LocalPlayer, loading flag or ready flag is introduced by this report."
+  ],
+  "current_candidate_sha256": "22dbe984871165948d66f011d02f21ea70b10aa76e8e43e41b85365d5b52ede2",
+  "native_world_verified": false,
+  "two_client_pve_verified": false
+}
