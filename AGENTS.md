@@ -48,13 +48,13 @@ Project ID：`nz2026-multiplayer`；代号：`COOP26`。ID 稳定唯一，保持
 
 ## 当前继续工作入口
 
-**上轮gate诊断同PlayerID257由1→3，仍180秒失败，清理闭环。** [简报](reports/preload-gates-runtime-summary.json)/[raw](reports/admin-ordinary-20261204-083749-417.json)/[stop](reports/owned-stop-admin-ordinary-20261204-083749-417.json)/[postrun](reports/preload-gates-postrun.json)：51068→entry12960→held game52644、ZONE55206，08:40:57 Map540 start；08:41:10=start13秒Async后/Begin前-239 itemPID257=1（replication ready1/cache0）；08:43:57=180秒-232/-233 UIN100001/NM2、邻同PID257=3（两gate真），44:00统计183秒/44:24 owned7777释放。最终仅“结算数据失败/未通关”，无HUD/任务计时。08:45:39精确heldstop，473.865秒/428样本，08:46:03独立进程TCP55206等/观察UDP全空，原pkg/save/Base180不变、overlaya461，外部app未动。缓存最终真，不再说一直未就绪；首次转真时间/与watchdog先后、实际PCC/ARM分支命中未知，不能凭早false或晚3绕gate/认加载完成。两个有效同ID可限定比较，仍非native地址证明，早PBP UIN0不合并。
+**最新material722e实测仍失败/回Map540普通房间，完整清理无实例。** [简报](reports/local-material-runtime-summary.json)/[raw](reports/admin-ordinary-20261204-090806-040.json)/[stop](reports/owned-stop-admin-ordinary-20261204-090806-040.json)/[postrun](reports/local-material-postrun.json)：49424→entry51792→held game39436、ZONE55206，09:09:13 start，24=11秒PID257gate1；09:12:13=180秒人物UIN100001/NM2、同PID257gate3，16统计183秒，09:14:45已回同Map540普通房间，无HUD/任务计时，owned7777已释放。09:15:54.997精确heldstop，474.116秒/428样本，09:16:20独立进程TCP55206等/观察UDP全0，sourcepkg/save/Base180原hash，overlay722e。原ByPRI实际选中/IsLocalPRI值/PCC实现/AvatarCharStatus/native调用命中未观测，不能声称真实material流程已执行或把阴性归native失败；0xab92仅FORBID_TALK非人物进展。
 
 前一[ARM跨日结果](reports/arm-fallback-runtime-summary.json)仅fallback许可未改变180/183秒，无HUD；reach未证，不等DynamicLoad执行失败，428.325秒/388样本完整清理/原hash不变。
 
 前一[object-state结果](reports/object-state-runtime-summary.json)也是早0/24不可关联、晚UIN100001/ID257=27，180/183秒后回大厅，无HUD，352.36秒/319样本完整清理。
 
-**material候选已双审/部署，09:08已启动、实际结果待证。** [启动](reports/admin-local-material-uac-launch.json)09:08:05/controller49424、600s/ZONE55206/SourceCatalog/strict1owner/observeroff/Base180，RuntimeVerified=false，当前勿另起GUI/热改。 [组件](core/reports/local-material-candidate-verification.json)/[独立review](reports/local-material-independent-review.json)/[部署](reports/local-material-deployment.json)同candidate`722e4fcf49927bdda137a74b6420373ea70c8b0347422505877c3cbf80b7588f`基a461，仅PCC一body/1579差字节，同storage5069/VM6937；8192真值+256nullPRI及独立8192/全包exactexpected/context与EXSkip通过。新增guard76disk/108VM/8refs以原纯log154/186/8refs换78NOP（早74口算已更正），仅ByPRI原NM0授权增NM2&&sameAvatarPRI local，保!MMCity/demo/ready-cache alternatives/legacy/所有resourcecalls序args/arm/watchdog/两位探针，不清readyflag或强状态。copiedDefaultGame line1904 bUsePRIComparingDuringPlayerPreload=true仅静态，不证明inprocess选中；native内部未恢复，localNM2真实处理效果/安全/功能待实验，strict1owner。当前overlay722e/Base180/ZONE55206/runtime0/原sourcehash，回滚a461，实际HUD/人物/监听/held清理待本轮，不把启动当功能证据。
+**下一仅只读实际Map540 GameInfo/GRI类选择、继承与PCC同名override/双表activebody，未新候选/GUI。** core/runtime先查实际mode配置与PVEGame/TGAD43压缩包export，限域只读LZO；现UTGame仅base相关4函数及其他模式TGT2CBM PCC override，尚是假设非根因。不叠加新guard或再凭静态selector当runtime命中；722e[组件](core/reports/local-material-candidate-verification.json)/[独立review](reports/local-material-independent-review.json)8192+256/独立8192仅结构与权限证据，native内部未知/预算76-108/纯log替换及原资源门槛保留。
 
 [GRI watchdog实际证据](core/reports/character-processing-watchdog-static.json)完整11tags/6819B证MaxSetCharTime typedFloat180；缺臂/unprocessed elapsed>Max时设1秒ForceReturnRoom并跳过Cache/PreLoad/BeginProcess。与180/183相符但实际GRI类型/本轮命中未正控，不写已确证根因；不改watchdog/菜单SkipAllProcessing/强资源LoadingRestart或造PC。
 
@@ -74,7 +74,7 @@ runtime[独立arm静态](reports/first-person-arm-fallback-static.json)已核3�
 
 当前物理overlay为local-material-v1，SHA`722e4fcf49927bdda137a74b6420373ea70c8b0347422505877c3cbf80b7588f`，回滚preload-gates a461；只停机替换。SourceCatalog只server只读原Client资产，entry/DB/config/log仍workspace，Ordinary/smoke=true禁native allocator；本instance ROLE/ZONE/GM=55105/55206/55180、register55181（默认ZONE仍55106），smoke65008非DS/临时7777非ready。AD43/Map540与AD34/Map457分开，UIN100001隔离DB，原个人save不动，非smoke成员/endpoint/token仍待解。
 
-Git最新已SSH push并通过只读HTTPS远端引用精确复核为`6508b4486c6ffbc9abc9e041e7cb53fe2fe2e339`（gate同PID1→3实测/完整清理，10files/191708B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
+Git最新已SSH push并通过只读HTTPS远端引用精确复核为`4062511089aed341c5351b625151ac5af115edf8`（material源码/双审/理由/部署/启动，15files/196430B）。`23b560b`为ARM准备/启动（该次SSH读回超时后HTTPS精确复核），`3b55536`为watchdog/arm静态；其他历史以`git log`及矩阵为准。`project_docs_v2`独占index/commit/push，稳定allowlist阶段提交；全局个人文件/备份只本机.codex，不入库。
 
 ## 运行与记录规则
 

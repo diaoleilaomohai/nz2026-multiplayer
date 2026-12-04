@@ -1,0 +1,173 @@
+{
+  "Project": "COOP26",
+  "AtUtc": "2026-12-04T01:17:06.109262+00:00",
+  "Level": "Real same-local-PRI material authorization experiment; no playable PVE and runtime branch reachability unproved",
+  "Run": "admin-ordinary-20261204-090806-040",
+  "ControllerPid": 49424,
+  "EntryPid": 51792,
+  "Game": {
+    "parent_pid": 51792,
+    "pid": 39436,
+    "image_path_visible": true,
+    "process_handle_held": true,
+    "created": "2026-12-04T09:08:06.8783210+08:00",
+    "logged_executable": "D:\\work\\nz2026-multiplayer\\sandbox\\host-pve-01\\Client\\Binaries\\Win64\\TGame.exe",
+    "mapping_verified": true
+  },
+  "WindowId": 462796,
+  "CandidateSha256": "722e4fcf49927bdda137a74b6420373ea70c8b0347422505877c3cbf80b7588f",
+  "FunctionalDelta": "Only configured ByPRI PCC guard permits current localPRI NM2 into the original NM0 material-processing path; native API parameters/actions/watchdog retained",
+  "EffectiveZonePort": 55206,
+  "BaseInitialConnectTimeout": 180,
+  "ObserverEnabled": false,
+  "SingleOwnerScope": {
+    "experimentalSingleOwnerUi": true,
+    "authenticated_uins": [
+      "100001"
+    ],
+    "start_count": 1,
+    "single_member_smoke_owner_verified": true,
+    "checked_utc": "2026-12-04T01:15:58.5957475Z"
+  },
+  "Room": {
+    "CreatedLocal": "2026-12-04T09:09:09+08:00",
+    "StartLocal": "2026-12-04T09:09:13+08:00",
+    "Map": 540,
+    "Mode": 260,
+    "SubMode": 4097,
+    "OwnerUin": 100001,
+    "Members": 1
+  },
+  "ProbeObservations": [
+    {
+      "local_time": "2026/12/04 09:09:18+08:00",
+      "uin": 100001,
+      "item": 540,
+      "key": -220,
+      "value": -1
+    },
+    {
+      "local_time": "2026/12/04 09:09:18+08:00",
+      "uin": 100001,
+      "item": 540,
+      "key": -229,
+      "value": 260
+    },
+    {
+      "local_time": "2026/12/04 09:09:18+08:00",
+      "uin": 100001,
+      "item": 540,
+      "key": -222,
+      "value": 4097
+    },
+    {
+      "local_time": "2026/12/04 09:09:19+08:00",
+      "uin": 100001,
+      "item": 0,
+      "key": -230,
+      "value": 2
+    },
+    {
+      "local_time": "2026/12/04 09:09:24+08:00",
+      "uin": 100001,
+      "item": 257,
+      "key": -239,
+      "value": 1
+    },
+    {
+      "local_time": "2026/12/04 09:12:13+08:00",
+      "uin": 100001,
+      "item": 100001,
+      "key": -232,
+      "value": 2
+    },
+    {
+      "local_time": "2026/12/04 09:12:13+08:00",
+      "uin": 100001,
+      "item": 100001,
+      "key": -233,
+      "value": 2
+    },
+    {
+      "local_time": "2026/12/04 09:12:13+08:00",
+      "uin": 100001,
+      "item": 257,
+      "key": -239,
+      "value": 3
+    }
+  ],
+  "Protocol": [
+    {
+      "local_time": "2026/12/04 09:12:16+08:00",
+      "command": "0x423d",
+      "body_len": 92,
+      "body_sha256": "8e728c175f3035766b000105ef36e597cf338a7de0dde1e710359b13b02a4190"
+    }
+  ],
+  "GateSnapshots": [
+    {
+      "local_time": "2026/12/04 09:09:24+08:00",
+      "PRIPlayerID": 257,
+      "value": 1,
+      "replication_ready": true,
+      "texture_cache": false
+    },
+    {
+      "local_time": "2026/12/04 09:12:13+08:00",
+      "PRIPlayerID": 257,
+      "value": 3,
+      "replication_ready": true,
+      "texture_cache": true
+    }
+  ],
+  "Schema": "key239 is two-bit preload gate mask/PID, not historical seven-bit object state",
+  "Outcome": {
+    "EarlyGateLocal": "2026-12-04T09:09:24+08:00",
+    "EarlySecondsAfterStart": 11,
+    "EarlyPlayerID": 257,
+    "EarlyValue": 1,
+    "LateGateLocal": "2026-12-04T09:12:13+08:00",
+    "LateSecondsAfterStart": 180,
+    "LatePlayerID": 257,
+    "LateValue": 3,
+    "StatsLocal": "2026-12-04T09:12:16+08:00",
+    "StatsSecondsAfterStart": 183,
+    "Owned7777AbsentLocal": "2026-12-04T09:15:53+08:00",
+    "FinalFrameLocal": "2026-12-04T09:14:45+08:00",
+    "FinalFrame": "Returned to sameMap540 ordinary room; no playable scene/HUD or advancing gameplay timer",
+    "ScreenshotPrivate": "local-material-returned-room.png",
+    "A213Observed": false
+  },
+  "SampleCount": 428,
+  "Target55108Samples": 0,
+  "Stop": {
+    "RequestedLocal": "2026-12-04T09:15:53+08:00",
+    "ExactHeldLocal": "2026-12-04T09:15:54.9977319+08:00",
+    "Controlled": true,
+    "ControllerElapsedSeconds": 474.116,
+    "GameExited": true,
+    "EntryExited": true,
+    "Errors": [],
+    "OwnershipUnresolved": false
+  },
+  "PostRun": {
+    "At": "2026-12-04T09:16:20.3268208+08:00",
+    "Run": "admin-ordinary-20261204-090806-040",
+    "RuntimeProcesses": [],
+    "Udp7777_55108_55181_65008": 0,
+    "Tcp55105_55206_55180_55181": 0,
+    "WorkspaceBase180Sha256": "39A3596B894B1DE4247950AC6581E48694A4F61BF1F973AB442A8A3EDE4750A7",
+    "OverlaySha256": "722E4FCF49927BDDA137A74B6420373EA70C8B0347422505877C3CBF80B7588F",
+    "OriginalPackageSha256": "3CB93B6907601755CEA433A6BC7406E7F5AD64D89353F355F38DFC93FFAF748B",
+    "OriginalSaveSha256": "DD125005BBAE5F124ACFE8BEA5EC5172AC5CA50036F8618A72C4A4521D17ADED"
+  },
+  "Interpretation": [
+    "The material permission candidate produces the same earlyPID257 gate1, late samePID257 gate3,180s character callbacks and183s statistics as the previous diagnostic baseline.",
+    "No actual runtime signal establishes which PCC implementation executed, whether the ByPRI branch was selected in-process, whether IsLocalPlayerPRI returned true at that point, or whether its native material API ran. Static correctness is not branch-hit evidence.",
+    "The copied selector bUsePRIComparingDuringPlayerPreload=true and exact startup package hash were checked, but activeGRI subclass/virtual dispatch and current AvatarCharStatus iteration remain unobserved.",
+    "Readiness/cache eventually true and the existing UI path suppresses a213, yet the listener releases and game returns to room. No loading completion/Pawn/HUD/peer synchronization was observed.",
+    "0xab92 was independently decoded as ID_C2ZN_REQ_FORBID_TALK, not evidence of character initialization or gameplay progress."
+  ],
+  "Next": "Trace actual GameInfo/GRI subclass selection and virtual PCC/StartProcessing/SendNotification overrides before another functional guard change; obtain a minimal real branch association if necessary.",
+  "TwoClientPveVerified": false
+}

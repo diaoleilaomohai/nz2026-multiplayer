@@ -42,6 +42,7 @@
 | D36 | 窄arm fallback未改变失败后，先前置数据/缓存可达性区分，不逐guard盲加 | 实测跨日仍180s人物/183s统计、lateID257mask27无Pawn位、无HUD，428.325s精确清理/原Base180/hash不变。实际fallback/DynamicLoad未标记，不能判加载本身失败；先ProcessCharacterCreation replication/cache/PRI数据到达与最小reach信号，形成有证据修复方案，再完整审阅。保watchdog/本地身份/资源真实加载，不多个guard齐放或让用户无区分空轮，当前只读会诊/未新候选GUI |
 | D37 | 前置gate诊断先解决native参数类型边界，独立通过后才部署 | 旧c45e72validcase未测None/wrongPRI，native接受未知，复制前阻断不抹失败。v2入口TGPRI非None/否则voidReturn无queryreport，216core+72独立/全结构通过，08:30:51停机部署a461。两位schema与七bit分开，Owner/GRI缺错与asyncfalse/同PID限制保留，原资源序/门槛/watchdog不动；实际信号/PVE待单轮，不逐guard盲放 |
 | D38 | readiness同PID晚两真仍失败后，撤一直未就绪推论，不继续纯probe空轮 | 有效ZONE55206实验13s PID257 gate1→180s同257 gate3/183s统计，失败结算无HUD，473.865s全清/原hash不变。cache最终真但首次转真与watchdog/PCC/ARMhit先后未知，不能绕cache或认late3整加载完成；下一专家会诊一条原Standalone合法资源路径同PRI本地listen适配或最小reach证据，必须有信息量和真实修复可能，不逐guard盲扩/让用户无限点击，未新候选GUI |
+| D39 | material权限未变结果后，先实际类选择/继承/override/activebody，不叠新guard | 722e实测同PID257早1→晚3、180/183秒后回Map540普通房，无HUD，474.116s全清/原hash。实际PCC/selector/LocalPRI/Avatar/nativehit未知，不能把结构通过当执行或判native失败；先mode540 GameInfo/GRI/PVEGame/TGAD43压缩包exports限域核查、必要最小关联信号，当前假设非根因，不新GUI/无限无区分空轮 |
 
 ## 当前待验证假设
 
